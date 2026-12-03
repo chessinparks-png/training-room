@@ -18,7 +18,9 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `src/full-lessons.html` → `dist/full-lessons.html` | Older, wordier version with the map, rules lists, quiz and stats table. Kept for reference. |
 | `src/omap.html` → `dist/opening-map.html` | **Opening → Endgame map**: per opening, the structures at move 15 and the endgames reached, with scores and example positions. |
 | `scripts/` | Game analysis: `sortgames.js` + `classify.js` (rook endings), `eg.js` (all endgames vs overall), `omap.js` + `omapdata.js` (opening map data), `validate.js` (every lesson move legal), `build.js` (inline everything into `dist/`). |
-| `src/finish-data.js` | **Generated** "Finish it" drills (47) from my own endings. Do not edit by hand: edit `scripts/finishbuild.js`. |
+| `src/finish-data.js` | **Generated** "Finish it" drills (46) from my own endings. Do not edit: the text lives in `scripts/finish-text.js`. |
+| `scripts/finish-text.js` | **Hand-written** drill text, idea tags and hand review (`tactic:` moves a position to Endgame tactics, `drop:` leaves it out), keyed by game id + ply. The main move is the one the shown line opens with and must be in the checked accepted set. |
+| `src/tactics-data.js` | **Generated** optional "Endgame tactics" set (56) by `scripts/tacticsbuild.js` from the positions the filter set aside. Text built from the stored lines only. Clock always on. |
 | `scripts/annotate.js` | Stockfish over every game (100 ms/position) → `analysis/evals.json`: eval per ply, turning move, eval at endgame entry. Resumable (saves every 5 games, skips done games). |
 | `scripts/tablebase.js` | Lichess tablebase for every ≤7-piece position → `analysis/tablebase_games.json` (+ `tablebase_cache.json`). `--report` rebuilds without network. |
 | `scripts/evalsummary.js` | `analysis/eval_summary.json`: scores by entry eval, turning-move phase, tablebase errors, per opening group. |
@@ -30,7 +32,9 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 Build: `node scripts/build.js`. Check: `npm test` (validate, then all Puppeteer tests incl. `tests/testfinish.js`).
 In the cloud container: `apt-get install stockfish` (native, at /usr/games/stockfish), `PUPPETEER_SKIP_DOWNLOAD=1 npm i`,
 and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
-Rebuild the drills: `node scripts/finishit.js 1000 && node scripts/finishbuild.js && node scripts/build.js`.
+Rebuild the drills: `node scripts/finishbuild.js && node scripts/tacticsbuild.js && node scripts/build.js` (no engine).
+Only re-run `node scripts/finishit.js 1000` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
+top-3 set can shift. `validate.js` then flags every hand-written line or verdict that no longer matches; fix the text.
 Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Opening to Endgame") but the source of truth is now this folder.
 
 ## Rules that must not break
@@ -44,10 +48,14 @@ Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Op
 - Explanations: one casual line shown, longer reason behind "why?". Wrong moves: piece shakes back, "Not that one."
   No scores or red X's. Keep the voice plain and kind.
 - **Finish it drills are technical only.** A position is dropped if my move loses ≥1 pawn of material by the end of the
-  opponent's best reply + 3 half-moves or allows mate, if the best move is a check/capture that wins material, if the best
-  line is a mate, or if material moves by more than a pawn in its first 6 half-moves. Kept positions are re-checked
+  opponent's best reply + 3 half-moves or allows mate in ≤5, if the best move is a check/capture that wins material, if the best
+  line is a mate in ≤5, or if material moves by more than a pawn in its first 6 half-moves. Kept positions are re-checked
   (Stockfish 1 s, top 3; tablebase with ≤7 pieces) and every move within 3 win% (or the same tablebase result) is accepted.
-  My game move is never accepted. Drills are grouped by idea, not by game. Texts are built from checked lines, not memory.
+  My game move is never accepted. Drills are grouped by idea, not by game. Then a hand review: tactics that land just past
+  the window go to Endgame tactics, positions that are lost anyway are dropped.
+- **Drill text is hand-written and checked.** Every quoted run of 3+ moves must appear in the stored line, and every verdict
+  word must match the eval (winning ≥+3, clearly better ≥+1.2, a little better ≥+0.4, about level, a little worse,
+  clearly worse, losing ≤−3; tablebase win/draw/loss). `validate.js` enforces this. No generic filler lines.
 - Design: one centered column, stone/sage palette, Figtree, board is the picture. Mobile first (I use the phone app).
 
 ## What the data says (so far, no engine)
@@ -66,7 +74,8 @@ Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Op
 - King's Indian as Black: already −0.69 at move 15, losses turn in the middlegame (30 of 36).
 
 ## Next: what to build (priority order)
-0. Done: Stockfish annotation (step 1) and Part A of step 2/3: "Finish it" drills in Two Pictures (`#fin-<idea>`, `#fin-all`), with fingertips mode.
+0. Done: Stockfish annotation (step 1) and Part A of step 2/3: "Finish it" drills in Two Pictures (`#fin-<idea>`, `#fin-all`), with fingertips mode,
+   hand-written text (rook ideas first), and the optional Endgame tactics set (`#tac-<motif>`, `#tac-all`).
    Next is Part B: Queen's Pawn middlegame lessons (moves 15–25 where the eval slid), by structure, same technical-only filter.
 1. **Add Stockfish** (e.g. `brew install stockfish` or the npm `stockfish` package) and annotate every game:
    eval per move, the move where the eval swung, and the eval at endgame entry. Cache results in `analysis/`.

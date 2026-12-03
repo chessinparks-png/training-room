@@ -63,6 +63,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
   <div class="go"><a class="pill" href="#lucena">Lucena</a></div></div>
  <div class="pic"><div class="mini board" id="m3"></div><h2>Finish it</h2><p>Positions from your own endings where the game slipped. Find the quiet move.</p>
   <div class="go" id="fgo"></div></div>
+ <div class="pic"><div class="mini board" id="m4"></div><h2>Endgame tactics</h2><p>Optional. The tactical moments from your endings, against the clock.</p>
+  <div class="go" id="tgo"></div></div>
  <div class="links"><a href="#which">Which picture?</a><a href="#games">Your games</a></div>
 </section>
 <section class="view" id="v-lesson">
@@ -98,6 +100,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <script>/*DATA*/</script>
 <script>/*ZEN*/</script>
 <script>/*FINISH*/</script>
+<script>/*TACTICS*/</script>
 <script>
 {
 const G=MiniChess.Game,$=id=>document.getElementById(id);
@@ -151,25 +154,27 @@ $('lb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||!Z||
 $('bw').onclick=()=>{deep=deep?'':(window._why||'');rend();};
 
 /* finish it: one quiet move per position, from my own endings */
-{const go=$('fgo');go.innerHTML=Object.entries(FINISH_IDEAS).map(([k,v])=>`<a class="pill" href="#fin-${k}">${esc(v.name)}</a>`).join('')+'<a class="pill" href="#fin-all">All of them</a>';
- draw($('m3'),new G(FINISH[0].fen),{mini:1,flip:FINISH[0].side==='b'});}
+const SETS={fin:{drills:FINISH,ideas:FINISH_IDEAS,title:'Finish it',clock:false,go:'fgo',mini:'m3'},tac:{drills:TACTICS,ideas:TACTIC_IDEAS,title:'Endgame tactics',clock:true,go:'tgo',mini:'m4'}};
+for(const [pre,S] of Object.entries(SETS)){$(S.go).innerHTML=Object.entries(S.ideas).map(([k,v])=>`<a class="pill" href="#${pre}-${k}">${esc(v.name)}</a>`).join('')+`<a class="pill" href="#${pre}-all">All of them</a>`;
+ draw($(S.mini),new G(S.drills[0].fen),{mini:1,flip:S.drills[0].side==='b'});}
+let SRC=SETS.fin,spre='fin';
 let FS=[],fset='',fi=0,fg,fsel=-1,flast=null,fgood=-1,fno=-1,fhint=-1,fsolved=false,fline='',fdeep='',fwhy='',ffast=false,ft0=0,ftick=null,fmiss=0,ftok=0;
 const fd=()=>FS[fi];
-function fstart(set){ftok++;fset=set;FS=set==='all'?FINISH.slice():FINISH.filter(d=>d.idea===set);fi=0;fmiss=0;clearInterval(ftick);$('fclock').textContent='';
- if(ffast){ft0=Date.now();ftick=setInterval(()=>{$('fclock').textContent=Math.floor((Date.now()-ft0)/1000)+'s'},250);}
+function fstart(set,pre){if(pre){spre=pre;SRC=SETS[pre];}ftok++;fset=set;FS=set==='all'?SRC.drills.slice():SRC.drills.filter(d=>d.idea===set);fi=0;fmiss=0;clearInterval(ftick);$('fclock').textContent='';
+ if(ffast||SRC.clock){ft0=Date.now();ftick=setInterval(()=>{$('fclock').textContent=Math.floor((Date.now()-ft0)/1000)+'s'},250);}
  fload();}
 function fload(){const d=fd();fg=new G(d.fen);fsel=-1;flast=null;fgood=-1;fno=-1;fhint=-1;fsolved=false;fdeep='';fwhy='';
  fline=`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.side==='w'?'White':'Black'} to move.`;
  const a=$('flink');a.href=d.link;a.textContent='Open the game ↗';frend();}
 function fend(){clearInterval(ftick);fsolved=true;
- if(ffast){const sec=Math.round((Date.now()-ft0)/1000),k='fbest-'+fset,b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
+ if(ffast||SRC.clock){const sec=Math.round((Date.now()-ft0)/1000),k=(spre==='fin'?'fbest-':'tbest-')+fset+(ffast?'':'-calm'),b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
   fline=`Done in ${sec}s`+(fmiss?`, ${fmiss} miss${fmiss>1?'es':''}`:'')+'.'+(b?` Best ${Math.min(b,sec)}s.`:'');}
  else fline='That\'s the set. Again tomorrow.';fi=FS.length;frend();}
 function fnext(){if(fi+1>=FS.length){fend();return;}fi++;fload();}
 function frend(){const over=fi>=FS.length,d=over?FS[FS.length-1]:fd();
  draw($('fb'),fg,{flip:d.side==='b',last:flast,sel:fsel,hint:fhint,good:fgood,no:fno,tg:fsel>=0?fg.moves().filter(m=>m.from===fsel).map(m=>m.to):[]});
- $('fname').textContent=(fset==='all'?'Finish it':FINISH_IDEAS[fset].name)+(over?'':` · ${fi+1}/${FS.length}`);
- $('fsay').textContent=ffast&&!over&&!fsolved?'':fline;$('fmantra').textContent=FINISH_IDEAS[d.idea].mantra;
+ $('fname').textContent=(fset==='all'?SRC.title:SRC.ideas[fset].name)+(over?'':` · ${fi+1}/${FS.length}`);
+ $('fsay').textContent=ffast&&!over&&!fsolved?'':fline;$('fmantra').textContent=SRC.ideas[d.idea].mantra;
  $('fdeep').textContent=fdeep;$('fdeep').classList.toggle('on',!!fdeep&&!ffast);$('ff').classList.toggle('on',ffast);
  $('fw').style.display=ffast?'none':'';$('fh').style.display=$('fs').style.display=(ffast||fsolved||over)?'none':'';
  $('fn').style.display=(over||(ffast))?'none':'';$('flink').style.display=over?'none':'';}
@@ -204,7 +209,7 @@ function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$
 /* routing */
 function route(){const h=(location.hash||'#home').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
  if(ZEN.some(z=>z.id===h)){$('v-lesson').classList.add('on');window._why='';start(h);}
- else if(h.startsWith('fin-')&&(h==='fin-all'||FINISH_IDEAS[h.slice(4)])){$('v-fin').classList.add('on');fstart(h.slice(4));}
+ else if(/^(fin|tac)-/.test(h)&&(h.slice(4)==='all'||SETS[h.slice(0,3)].ideas[h.slice(4)])){$('v-fin').classList.add('on');fstart(h.slice(4),h.slice(0,3));}
  else if(h==='which'){$('v-which').classList.add('on');which();}
  else if(h==='games'){$('v-games').classList.add('on');}
  else{$('v-home').classList.add('on');tok++;ftok++;clearInterval(tick);clearInterval(ftick);}

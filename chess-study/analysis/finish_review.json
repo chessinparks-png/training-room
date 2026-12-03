@@ -1,0 +1,35 @@
+{
+ "movedToTactics": [
+  {
+   "key": "https://www.chess.com/game/live/164477793472#93",
+   "why": "Rg1+ Kh3 Rh7+ Rh4 Rh1+ Kg3 R7xh4: the checks win their rook.",
+   "motif": "shot"
+  },
+  {
+   "key": "https://www.chess.com/game/live/173079014928#70",
+   "why": "Ng4+ walks into a fork: Kg3 Ne5 Nf6+, and Nxe8 takes the rook.",
+   "motif": "threat"
+  },
+  {
+   "key": "https://www.chess.com/game/live/173407051856#88",
+   "why": "a3 allows Re7+ Kd8 Rd7+ Kxd7, and it's stalemate.",
+   "motif": "threat"
+  },
+  {
+   "key": "https://www.chess.com/game/live/173505220326#60",
+   "why": "Re5 allows d7, then Rg8+ Kxg8 d8=Q+: the rook pulls your king away and the pawn queens.",
+   "motif": "threat"
+  },
+  {
+   "key": "https://www.chess.com/game/live/173505220326#62",
+   "why": "Rc2 allows d7, then Rg8+ Kxg8 d8=Q+: the rook pulls your king away and the pawn queens.",
+   "motif": "threat"
+  }
+ ],
+ "dropped": [
+  {
+   "key": "https://www.chess.com/game/live/172398710584#71",
+   "why": "Lost anyway: Stockfish has the best move at about −3.1."
+  }
+ ]
+}

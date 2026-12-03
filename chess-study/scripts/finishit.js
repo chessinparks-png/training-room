@@ -5,7 +5,7 @@
 // For (b) and (c) a candidate is any of my moves from endgame entry on that cost ≥12 win% in the 100 ms pass.
 // Filter (technical only):
 //   tactical if my move loses ≥1 pawn of material by the end of the opponent's best reply + 3 more half-moves,
-//   or allows a forced mate; or if the best move is a check/capture that wins ≥1 pawn of material within 5 half-moves,
+//   or allows a forced mate in 5 or fewer; or if the best move is a check/capture that wins ≥1 pawn of material within 5 half-moves,
 //   or the best line ends in mate; or material changes by more than 1 pawn in the first 6 half-moves of the best line.
 //   Also dropped: positions where my move is not really worse at the deeper check (<8 win% for Stockfish,
 //   same result for the tablebase).
@@ -50,11 +50,11 @@ console.log(`${list.length} candidate positions`);
     // my move loses material within the reply + 3 half-moves, or allows mate
     const pl = [{ fen: afterFen }, ...replyLine]; const endP = pl[Math.min(4, pl.length - 1)];
     if (S.material(endP.fen, me) - m0 <= -1) reasons.push('my move loses material');
-    if (after.cp >= 9000) reasons.push('my move allows mate');
+    if (after.cp >= 9990) reasons.push('my move allows mate'); // mate in ≤5 moves (10 plies); longer mates come from queening and are left to the other tests
     // best move: check/capture that wins material, or mate, or material not stable
     const bl = bestLine.slice(0, 6), gain5 = S.material(bl[Math.min(4, bl.length - 1)].fen, me) - m0;
     if (/[x+]/.test(c.best) && gain5 >= 1) reasons.push('best move wins material by force');
-    if (bestCp >= 9000) reasons.push('best line is a mate');
+    if (bestCp >= 9990) reasons.push('best line is a mate');
     if (bl.some(x => Math.abs(S.material(x.fen, me) - m0) > 1)) reasons.push('material swings on the best line');
     // deeper check of the error itself, and the accepted moves
     if (S.pieces(fen) <= 7) { const t = S.tablebase(fen); c.check = 'tablebase';

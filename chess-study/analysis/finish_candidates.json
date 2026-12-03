@@ -1,18 +1,18 @@
 {
  "meta": {
-  "generated": "2026-12-03T04:22:32.126Z",
+  "generated": "2026-12-03T04:48:37.619Z",
   "ms": 1000,
   "summary": {
    "candidates": 112,
-   "kept": 47,
-   "filteredAsTactical": 63,
+   "kept": 52,
+   "filteredAsTactical": 58,
    "filteredOther": 2,
    "reasons": {
     "my move loses material": 26,
-    "my move allows mate": 10,
-    "material swings on the best line": 28,
+    "my move allows mate": 6,
+    "material swings on the best line": 27,
     "not really worse at the deeper check": 3,
-    "best move wins material by force": 15,
+    "best move wins material by force": 14,
     "my move keeps the tablebase result": 3,
     "best line is a mate": 6
    }
@@ -126,9 +126,9 @@
    "sources": [
     "tablebase error"
    ],
-   "bestCp": -4,
+   "bestCp": -6,
    "playedCp": -9993,
-   "depth": 31,
+   "depth": 32,
    "best": "Kg3",
    "bestLine": [
     "Kg3",
@@ -153,7 +153,7 @@
    "lines": [
     {
      "san": "Kg3",
-     "cp": -4,
+     "cp": -6,
      "line": [
       "Kg3",
       "Ra2",
@@ -165,7 +165,7 @@
     },
     {
      "san": "Kg5",
-     "cp": -5,
+     "cp": -6,
      "line": [
       "Kg5",
       "Ra2",
@@ -413,9 +413,9 @@
     "tablebase error",
     "winning endgame not won"
    ],
-   "bestCp": 3773,
+   "bestCp": 3778,
    "playedCp": 3,
-   "depth": 19,
+   "depth": 20,
    "best": "Nf2",
    "bestLine": [
     "Nf2",
@@ -440,7 +440,7 @@
    "lines": [
     {
      "san": "Nf2",
-     "cp": 3773,
+     "cp": 3778,
      "line": [
       "Nf2",
       "Kc4",
@@ -452,11 +452,11 @@
     },
     {
      "san": "Ne5",
-     "cp": 3696,
+     "cp": 3778,
      "line": [
       "Ne5",
-      "c2",
-      "Nd3",
+      "Kb4",
+      "Nd3+",
       "Kc4",
       "e7",
       "Kd5"
@@ -464,14 +464,14 @@
     },
     {
      "san": "e7",
-     "cp": 37,
+     "cp": 31,
      "line": [
       "e7",
       "c2",
       "e8=Q",
       "c1=Q+",
       "Kf3",
-      "Qd1+"
+      "Qf1+"
      ]
     }
    ],
@@ -856,10 +856,8 @@
     "Qd8"
    ],
    "tbMain": "Qh2",
-   "filtered": [
-    "my move allows mate"
-   ],
-   "kept": false
+   "filtered": [],
+   "kept": true
   },
   {
    "key": "https://www.chess.com/game/live/172627047134#95",
@@ -917,7 +915,7 @@
     },
     {
      "san": "Ra7",
-     "cp": -457,
+     "cp": -462,
      "line": [
       "Ra7",
       "Ka4",
@@ -1102,7 +1100,7 @@
     },
     {
      "san": "Kd8",
-     "cp": 10,
+     "cp": 8,
      "line": [
       "Kd8",
       "Kf7",
@@ -1227,10 +1225,8 @@
     "Rh7"
    ],
    "tbMain": "Rb6",
-   "filtered": [
-    "my move allows mate"
-   ],
-   "kept": false
+   "filtered": [],
+   "kept": true
   },
   {
    "key": "https://www.chess.com/game/live/173084563048#161",
@@ -1456,11 +1452,15 @@
      ]
     },
     {
-     "san": "Kh6",
+     "san": "Qf4+",
      "cp": -5,
      "line": [
-      "Kh6",
-      "Qf6+"
+      "Qf4+",
+      "Qb4",
+      "Qc7",
+      "Kb5",
+      "Qb8+",
+      "Kc4"
      ]
     },
     {
@@ -1497,10 +1497,8 @@
     "Kh6"
    ],
    "tbMain": "Qe1",
-   "filtered": [
-    "my move allows mate"
-   ],
-   "kept": false
+   "filtered": [],
+   "kept": true
   },
   {
    "key": "https://www.chess.com/game/live/184676974990#77",
@@ -1609,7 +1607,7 @@
    ],
    "bestCp": 199,
    "playedCp": 0,
-   "depth": 17,
+   "depth": 18,
    "best": "Nc4+",
    "bestLine": [
     "Nc4+",
@@ -1778,7 +1776,7 @@
    "sources": [
     "winning endgame not won"
    ],
-   "bestCp": 209,
+   "bestCp": 220,
    "playedCp": 0,
    "depth": 21,
    "best": "Ke2",
@@ -1805,7 +1803,7 @@
    "lines": [
     {
      "san": "Ke2",
-     "cp": 209,
+     "cp": 220,
      "line": [
       "Ke2",
       "Ra2",
@@ -2313,7 +2311,7 @@
    ],
    "bestCp": 536,
    "playedCp": -335,
-   "depth": 18,
+   "depth": 19,
    "best": "Rc1",
    "bestLine": [
     "Rc1",
@@ -2362,7 +2360,7 @@
     },
     {
      "san": "Rd1",
-     "cp": -461,
+     "cp": -466,
      "line": [
       "Rd1",
       "Rb1",
@@ -2399,7 +2397,7 @@
    ],
    "bestCp": -3,
    "playedCp": -9998,
-   "depth": 20,
+   "depth": 21,
    "best": "Kxc2",
    "bestLine": [
     "Kxc2",
@@ -2431,7 +2429,7 @@
     },
     {
      "san": "Rxb1",
-     "cp": -485,
+     "cp": -532,
      "line": [
       "Rxb1",
       "cxb1=Q",
@@ -2482,9 +2480,9 @@
    "sources": [
     "level endgame lost"
    ],
-   "bestCp": -21,
+   "bestCp": -23,
    "playedCp": -424,
-   "depth": 17,
+   "depth": 18,
    "best": "Ra4",
    "bestLine": [
     "Ra4",
@@ -2509,7 +2507,7 @@
    "lines": [
     {
      "san": "Ra4",
-     "cp": -21,
+     "cp": -23,
      "line": [
       "Ra4",
       "h3",
@@ -2532,22 +2530,23 @@
      ]
     },
     {
-     "san": "f3",
-     "cp": -76,
+     "san": "Rb7",
+     "cp": -33,
      "line": [
-      "f3",
-      "Rg3",
-      "a4",
-      "Rxf3+",
-      "Kg4",
-      "h3"
+      "Rb7",
+      "h3",
+      "Ke3",
+      "Re1+",
+      "Kd2",
+      "Rh1"
      ]
     }
    ],
    "check": "stockfish 1000 ms, top 3",
    "accept": [
     "Ra4",
-    "Ke3"
+    "Ke3",
+    "Rb7"
    ],
    "filtered": [],
    "kept": true
@@ -2742,19 +2741,19 @@
    "sources": [
     "level endgame lost"
    ],
-   "bestCp": 43,
+   "bestCp": 46,
    "playedCp": -156,
    "depth": 16,
    "best": "Rf1",
    "bestLine": [
     "Rf1",
-    "Rd8",
+    "Rc7",
     "Kd3",
-    "dxe4+",
-    "fxe4",
-    "Nd7",
-    "Ke3",
-    "Rc8"
+    "g5",
+    "Nf5",
+    "Kg6",
+    "a4",
+    "Nc8"
    ],
    "replyLine": [
     "Rxc1",
@@ -2769,14 +2768,14 @@
    "lines": [
     {
      "san": "Rf1",
-     "cp": 43,
+     "cp": 46,
      "line": [
       "Rf1",
-      "Rd8",
+      "Rc7",
       "Kd3",
-      "dxe4+",
-      "fxe4",
-      "Nd7"
+      "g5",
+      "Nf5",
+      "Kg6"
      ]
     },
     {
@@ -2831,7 +2830,7 @@
     "level endgame lost"
    ],
    "bestCp": -310,
-   "playedCp": -514,
+   "playedCp": -473,
    "depth": 22,
    "best": "Kb5",
    "bestLine": [
@@ -2850,9 +2849,9 @@
     "b6",
     "Kc4",
     "Ke5",
-    "Kd3",
+    "Kb5",
     "Kxd5",
-    "Ke3"
+    "Kxb6"
    ],
    "lines": [
     {
@@ -2920,7 +2919,7 @@
    ],
    "bestCp": -371,
    "playedCp": -593,
-   "depth": 21,
+   "depth": 20,
    "best": "fxg4",
    "bestLine": [
     "fxg4",
@@ -2956,24 +2955,24 @@
      ]
     },
     {
-     "san": "Kd3",
-     "cp": -598,
-     "line": [
-      "Kd3",
-      "gxf3",
-      "Ke3",
-      "Kxd5",
-      "Kxf3",
-      "Ke5"
-     ]
-    },
-    {
      "san": "Ke3",
      "cp": -602,
      "line": [
       "Ke3",
       "g3",
       "f4",
+      "g2",
+      "Kf2",
+      "Kxd5"
+     ]
+    },
+    {
+     "san": "f4",
+     "cp": -578,
+     "line": [
+      "f4",
+      "g3",
+      "Ke3",
       "g2",
       "Kf2",
       "Kxd5"
@@ -3131,7 +3130,7 @@
     },
     {
      "san": "R6b5+",
-     "cp": -347,
+     "cp": -351,
      "line": [
       "R6b5+",
       "Kd6",
@@ -3179,7 +3178,7 @@
     "winning endgame not won"
    ],
    "bestCp": 9998,
-   "playedCp": 279,
+   "playedCp": 296,
    "depth": 21,
    "best": "e5+",
    "bestLine": [
@@ -3192,10 +3191,10 @@
     "c4",
     "Nd4",
     "Kxe4",
-    "Ne6",
-    "Ke3",
-    "Nd4",
-    "Be8"
+    "Ne2",
+    "Be8",
+    "Ng3+",
+    "Kd3"
    ],
    "lines": [
     {
@@ -3506,9 +3505,9 @@
    "sources": [
     "level endgame lost"
    ],
-   "bestCp": -66,
+   "bestCp": -62,
    "playedCp": -267,
-   "depth": 20,
+   "depth": 19,
    "best": "Rc1",
    "bestLine": [
     "Rc1",
@@ -3533,7 +3532,7 @@
    "lines": [
     {
      "san": "Rc1",
-     "cp": -66,
+     "cp": -62,
      "line": [
       "Rc1",
       "a4",
@@ -3597,7 +3596,7 @@
    ],
    "bestCp": -28,
    "playedCp": -257,
-   "depth": 16,
+   "depth": 17,
    "best": "Rb7",
    "bestLine": [
     "Rb7",
@@ -3645,11 +3644,15 @@
      ]
     },
     {
-     "san": "Bd5",
-     "cp": -69,
+     "san": "Rb3",
+     "cp": -64,
      "line": [
-      "Bd5",
-      "Rd2"
+      "Rb3",
+      "a4",
+      "Rf3",
+      "a3",
+      "Rxf7+",
+      "Kh6"
      ]
     }
    ],
@@ -3719,7 +3722,7 @@
     },
     {
      "san": "h5",
-     "cp": -7,
+     "cp": -10,
      "line": [
       "h5",
       "a5",
@@ -3809,7 +3812,7 @@
     },
     {
      "san": "Kg5",
-     "cp": -361,
+     "cp": -355,
      "line": [
       "Kg5",
       "Rh6",
@@ -3858,7 +3861,7 @@
    ],
    "bestCp": 70,
    "playedCp": -585,
-   "depth": 18,
+   "depth": 19,
    "best": "Rc5",
    "bestLine": [
     "Rc5",
@@ -4032,7 +4035,7 @@
    "sources": [
     "winning endgame not won"
    ],
-   "bestCp": 178,
+   "bestCp": 189,
    "playedCp": 35,
    "depth": 20,
    "best": "Kd5",
@@ -4052,7 +4055,7 @@
    "lines": [
     {
      "san": "Kd5",
-     "cp": 178,
+     "cp": 189,
      "line": [
       "Kd5"
      ]
@@ -4108,7 +4111,7 @@
     "winning endgame not won"
    ],
    "bestCp": 614,
-   "playedCp": 16,
+   "playedCp": 19,
    "depth": 19,
    "best": "Rc5",
    "bestLine": [
@@ -4124,12 +4127,12 @@
    "replyLine": [
     "Kg6",
     "Rb6",
-    "Bd2",
-    "Rb2",
-    "Be3",
-    "Rb5",
+    "Bg3",
+    "Kc6",
     "Kxf6",
-    "Kd6"
+    "Kd7+",
+    "Kg7",
+    "Ke8"
    ],
    "lines": [
     {
@@ -4194,19 +4197,19 @@
    "sources": [
     "level endgame lost"
    ],
-   "bestCp": -154,
+   "bestCp": -196,
    "playedCp": -372,
-   "depth": 15,
+   "depth": 16,
    "best": "Ke2",
    "bestLine": [
     "Ke2",
     "Kc5",
-    "Re7",
+    "Kd3",
     "b5",
     "g4",
     "a5",
-    "Rxh7",
-    "a4"
+    "gxf5",
+    "gxf5"
    ],
    "replyLine": [
     "d3",
@@ -4221,11 +4224,11 @@
    "lines": [
     {
      "san": "Ke2",
-     "cp": -154,
+     "cp": -196,
      "line": [
       "Ke2",
       "Kc5",
-      "Re7",
+      "Kd3",
       "b5",
       "g4",
       "a5"
@@ -4282,7 +4285,7 @@
    ],
    "bestCp": -229,
    "playedCp": -492,
-   "depth": 17,
+   "depth": 16,
    "best": "Ke2",
    "bestLine": [
     "Ke2",
@@ -4331,7 +4334,7 @@
     },
     {
      "san": "Ra7",
-     "cp": -444,
+     "cp": -439,
      "line": [
       "Ra7",
       "d3",
@@ -4759,7 +4762,7 @@
     },
     {
      "san": "Rh8",
-     "cp": 100,
+     "cp": 101,
      "line": [
       "Rh8",
       "a5",
@@ -4856,15 +4859,15 @@
      ]
     },
     {
-     "san": "Re1",
-     "cp": -113,
+     "san": "h4",
+     "cp": -112,
      "line": [
-      "Re1",
-      "Ne3",
-      "Rc1",
+      "h4",
       "e5",
-      "Rc8",
-      "Nc4"
+      "fxe5",
+      "fxe5",
+      "g4",
+      "hxg4"
      ]
     }
    ],
@@ -5428,7 +5431,7 @@
    ],
    "bestCp": -10,
    "playedCp": -434,
-   "depth": 19,
+   "depth": 18,
    "best": "a4",
    "bestLine": [
     "a4",
@@ -5477,14 +5480,14 @@
     },
     {
      "san": "Kxd5",
-     "cp": -350,
+     "cp": -352,
      "line": [
       "Kxd5",
       "a4",
-      "h7",
-      "Kg7",
-      "h8=Q+",
-      "Kxh8"
+      "Kc5",
+      "Be2",
+      "Kd4",
+      "Bc4"
      ]
     }
    ],
@@ -5512,7 +5515,7 @@
    "sources": [
     "winning endgame not won"
    ],
-   "bestCp": 428,
+   "bestCp": 438,
    "playedCp": 245,
    "depth": 18,
    "best": "b4",
@@ -5539,7 +5542,7 @@
    "lines": [
     {
      "san": "b4",
-     "cp": 428,
+     "cp": 438,
      "line": [
       "b4",
       "d4",
@@ -5602,7 +5605,7 @@
    ],
    "bestCp": 324,
    "playedCp": 42,
-   "depth": 16,
+   "depth": 17,
    "best": "Rhf7+",
    "bestLine": [
     "Rhf7+",
@@ -5651,7 +5654,7 @@
     },
     {
      "san": "Raf7+",
-     "cp": 270,
+     "cp": 313,
      "line": [
       "Raf7+",
       "Kg4",
@@ -5665,7 +5668,8 @@
    "check": "stockfish 1000 ms, top 3",
    "accept": [
     "Rhf7+",
-    "Rab7"
+    "Rab7",
+    "Raf7+"
    ],
    "filtered": [
     "my move loses material"
@@ -5691,7 +5695,7 @@
    ],
    "bestCp": 218,
    "playedCp": -7,
-   "depth": 18,
+   "depth": 19,
    "best": "Kc5",
    "bestLine": [
     "Kc5",
@@ -5988,14 +5992,14 @@
     },
     {
      "san": "Ra7",
-     "cp": -153,
+     "cp": -145,
      "line": [
       "Ra7",
       "Kg5",
-      "Re1",
-      "Kf6",
       "Ra8",
-      "Rb6+"
+      "Re4",
+      "Rg1+",
+      "Kf4"
      ]
     },
     {
@@ -6037,19 +6041,19 @@
    "sources": [
     "winning endgame not won"
    ],
-   "bestCp": 322,
+   "bestCp": 323,
    "playedCp": -465,
    "depth": 18,
-   "best": "Rb8+",
+   "best": "Ke2",
    "bestLine": [
-    "Rb8+",
-    "Kh7",
     "Ke2",
     "Bh6",
     "Nb1",
     "Bc1",
-    "Rb7",
-    "Kg8"
+    "b3",
+    "g5",
+    "Rxa7",
+    "gxh4"
    ],
    "replyLine": [
     "Bd4+",
@@ -6063,6 +6067,18 @@
    ],
    "lines": [
     {
+     "san": "Ke2",
+     "cp": 323,
+     "line": [
+      "Ke2",
+      "Bh6",
+      "Nb1",
+      "Bc1",
+      "b3",
+      "g5"
+     ]
+    },
+    {
      "san": "Rb8+",
      "cp": 322,
      "line": [
@@ -6072,14 +6088,6 @@
       "Bh6",
       "Nb1",
       "Bc1"
-     ]
-    },
-    {
-     "san": "Ke2",
-     "cp": 298,
-     "line": [
-      "Ke2",
-      "Bh6"
      ]
     },
     {
@@ -6097,8 +6105,8 @@
    ],
    "check": "stockfish 1000 ms, top 3",
    "accept": [
-    "Rb8+",
-    "Ke2"
+    "Ke2",
+    "Rb8+"
    ],
    "filtered": [
     "my move loses material"
@@ -6213,7 +6221,7 @@
    ],
    "bestCp": 0,
    "playedCp": -442,
-   "depth": 19,
+   "depth": 18,
    "best": "Rc3",
    "bestLine": [
     "Rc3",
@@ -6262,7 +6270,7 @@
     },
     {
      "san": "Rxf2+",
-     "cp": -277,
+     "cp": -282,
      "line": [
       "Rxf2+",
       "Rxf2",
@@ -6297,9 +6305,9 @@
    "sources": [
     "level endgame lost"
    ],
-   "bestCp": -459,
+   "bestCp": -433,
    "playedCp": -9999,
-   "depth": 20,
+   "depth": 19,
    "best": "Kh2",
    "bestLine": [
     "Kh2",
@@ -6317,7 +6325,7 @@
    "lines": [
     {
      "san": "Kh2",
-     "cp": -459,
+     "cp": -433,
      "line": [
       "Kh2",
       "Rg4",
@@ -6453,7 +6461,7 @@
     "winning endgame not won"
    ],
    "bestCp": 3343,
-   "playedCp": 315,
+   "playedCp": 314,
    "depth": 19,
    "best": "Nc6+",
    "bestLine": [
@@ -6561,7 +6569,7 @@
    ],
    "bestCp": 3382,
    "playedCp": 300,
-   "depth": 18,
+   "depth": 19,
    "best": "Nc6+",
    "bestLine": [
     "Nc6+",
@@ -6759,7 +6767,7 @@
     "winning endgame not won"
    ],
    "bestCp": 2,
-   "playedCp": -721,
+   "playedCp": -709,
    "depth": 29,
    "best": "Kd7",
    "bestLine": [
@@ -7021,19 +7029,19 @@
    "sources": [
     "winning endgame not won"
    ],
-   "bestCp": 314,
+   "bestCp": 290,
    "playedCp": 124,
-   "depth": 17,
+   "depth": 16,
    "best": "Rxg2",
    "bestLine": [
     "Rxg2",
-    "Rd6",
-    "Kxg7",
-    "Ng5",
+    "Rb6",
+    "Be6",
+    "Rxb7",
     "d3",
-    "Ne4",
-    "c4",
-    "Rd8"
+    "Rb2",
+    "Rg4",
+    "Kc1"
    ],
    "replyLine": [
     "Rb6",
@@ -7048,14 +7056,14 @@
    "lines": [
     {
      "san": "Rxg2",
-     "cp": 314,
+     "cp": 290,
      "line": [
       "Rxg2",
-      "Rd6",
-      "Kxg7",
-      "Ng5",
+      "Rb6",
+      "Be6",
+      "Rxb7",
       "d3",
-      "Ne4"
+      "Rb2"
      ]
     },
     {
@@ -7085,13 +7093,12 @@
    ],
    "check": "stockfish 1000 ms, top 3",
    "accept": [
-    "Rxg2"
+    "Rxg2",
+    "Re2",
+    "Rf2"
    ],
-   "filtered": [
-    "best move wins material by force",
-    "material swings on the best line"
-   ],
-   "kept": false
+   "filtered": [],
+   "kept": true
   },
   {
    "key": "https://www.chess.com/game/live/172627421582#64",
@@ -7374,7 +7381,7 @@
     "winning endgame not won"
    ],
    "bestCp": -7,
-   "playedCp": -289,
+   "playedCp": -271,
    "depth": 19,
    "best": "Ke8",
    "bestLine": [
@@ -7394,8 +7401,8 @@
     "Ra7",
     "Nc6",
     "Ra8",
-    "Rd7+",
-    "Kf8"
+    "Nb4",
+    "a3"
    ],
    "lines": [
     {
@@ -7412,7 +7419,7 @@
     },
     {
      "san": "Kg6",
-     "cp": -175,
+     "cp": -164,
      "line": [
       "Kg6",
       "Nxb7",
@@ -7552,19 +7559,19 @@
    "sources": [
     "winning endgame not won"
    ],
-   "bestCp": 313,
+   "bestCp": 310,
    "playedCp": 14,
    "depth": 19,
    "best": "Re5",
    "bestLine": [
     "Re5",
-    "Nf4",
+    "Ng3",
     "Ng4+",
     "Kf3",
-    "Rg5",
-    "Ne6",
-    "Ne5+",
-    "Kf4"
+    "Nf6",
+    "c5",
+    "Kf8",
+    "Nge2"
    ],
    "replyLine": [
     "Kg3",
@@ -7579,14 +7586,14 @@
    "lines": [
     {
      "san": "Re5",
-     "cp": 313,
+     "cp": 310,
      "line": [
       "Re5",
-      "Nf4",
+      "Ng3",
       "Ng4+",
       "Kf3",
-      "Rg5",
-      "Ne6"
+      "Nf6",
+      "c5"
      ]
     },
     {
@@ -7640,7 +7647,7 @@
    ],
    "bestCp": -194,
    "playedCp": -544,
-   "depth": 16,
+   "depth": 17,
    "best": "Kf7",
    "bestLine": [
     "Kf7",
@@ -7689,14 +7696,14 @@
     },
     {
      "san": "h4",
-     "cp": -332,
+     "cp": -370,
      "line": [
       "h4",
       "d6",
-      "c6",
-      "Ke3",
-      "Rb2",
-      "d7"
+      "Rxd6",
+      "cxd6",
+      "cxd6",
+      "Ng1"
      ]
     }
    ],
@@ -7811,7 +7818,7 @@
     "winning endgame not won"
    ],
    "bestCp": -12,
-   "playedCp": -233,
+   "playedCp": -192,
    "depth": 17,
    "best": "h4",
    "bestLine": [
@@ -7986,12 +7993,19 @@
    "sources": [
     "level endgame lost"
    ],
-   "bestCp": -68,
+   "bestCp": -74,
    "playedCp": -414,
    "depth": 27,
-   "best": "Bb2",
+   "best": "Bc3",
    "bestLine": [
-    "Bb2"
+    "Bc3",
+    "Bxf7",
+    "Kc5",
+    "Kf5",
+    "Be1",
+    "Kg6",
+    "Kd4",
+    "Bg8"
    ],
    "replyLine": [
     "c5",
@@ -8004,13 +8018,6 @@
     "f6"
    ],
    "lines": [
-    {
-     "san": "Bb2",
-     "cp": -68,
-     "line": [
-      "Bb2"
-     ]
-    },
     {
      "san": "Bc3",
      "cp": -74,
@@ -8034,13 +8041,25 @@
       "Be1",
       "Kg6"
      ]
+    },
+    {
+     "san": "Bf6",
+     "cp": -76,
+     "line": [
+      "Bf6",
+      "Bxf7",
+      "Bc3",
+      "Kf5",
+      "Be1",
+      "Kg6"
+     ]
     }
    ],
    "check": "stockfish 1000 ms, top 3",
    "accept": [
-    "Bb2",
     "Bc3",
-    "Kc5"
+    "Kc5",
+    "Bf6"
    ],
    "filtered": [],
    "kept": true
@@ -8279,14 +8298,14 @@
     },
     {
      "san": "Kg6",
-     "cp": 244,
+     "cp": 236,
      "line": [
       "Kg6",
       "Ke4",
       "Kf6",
-      "Ra2",
-      "Rb5",
-      "Ra4"
+      "Rf2+",
+      "Ke6",
+      "Rf8"
      ]
     },
     {
@@ -8331,7 +8350,7 @@
    "stalemate": true,
    "bestCp": 9996,
    "playedCp": 0,
-   "depth": 158,
+   "depth": 153,
    "best": "Bc5",
    "bestLine": [
     "Bc5",
@@ -8462,7 +8481,7 @@
     },
     {
      "san": "Rc1",
-     "cp": 244,
+     "cp": 275,
      "line": [
       "Rc1",
       "Rxa4",
@@ -8511,7 +8530,7 @@
    ],
    "bestCp": 299,
    "playedCp": 70,
-   "depth": 18,
+   "depth": 17,
    "best": "Kf8",
    "bestLine": [
     "Kf8",
@@ -9270,10 +9289,8 @@
     "Kh6"
    ],
    "tbMain": "Kh6",
-   "filtered": [
-    "my move allows mate"
-   ],
-   "kept": false
+   "filtered": [],
+   "kept": true
   },
   {
    "key": "https://www.chess.com/game/live/164291064740#78",
@@ -9293,7 +9310,7 @@
     "level endgame lost"
    ],
    "bestCp": 201,
-   "playedCp": 14,
+   "playedCp": 17,
    "depth": 18,
    "best": "Ra1+",
    "bestLine": [
@@ -9420,14 +9437,14 @@
     },
     {
      "san": "Kh6",
-     "cp": -157,
+     "cp": -85,
      "line": [
       "Kh6",
-      "Kf5",
-      "g4",
-      "Kxg4",
-      "Nd5",
-      "Kf5"
+      "Rf6+",
+      "Kg7",
+      "Kxg5",
+      "Rxc2",
+      "g4"
      ]
     },
     {
@@ -9550,7 +9567,7 @@
    ],
    "bestCp": 168,
    "playedCp": 0,
-   "depth": 19,
+   "depth": 20,
    "best": "Bh3",
    "bestLine": [
     "Bh3",
@@ -9599,14 +9616,14 @@
     },
     {
      "san": "Bf1",
-     "cp": -357,
+     "cp": -339,
      "line": [
       "Bf1",
       "Bf5+",
       "Ke8",
-      "Ke6",
-      "Be2",
-      "Bg6+"
+      "Kc6",
+      "Kd8",
+      "Kb7"
      ]
     }
    ],
@@ -9685,14 +9702,14 @@
     },
     {
      "san": "a5",
-     "cp": -346,
+     "cp": -362,
      "line": [
       "a5",
       "Kg6",
-      "a4",
+      "h5",
       "Kxg7",
       "Ke5",
-      "Kxh6"
+      "Kg6"
      ]
     }
    ],
@@ -9724,7 +9741,7 @@
    ],
    "bestCp": 345,
    "playedCp": -313,
-   "depth": 18,
+   "depth": 19,
    "best": "c4",
    "bestLine": [
     "c4",
@@ -9773,7 +9790,7 @@
     },
     {
      "san": "Nd3",
-     "cp": 238,
+     "cp": 256,
      "line": [
       "Nd3",
       "Bxd6",

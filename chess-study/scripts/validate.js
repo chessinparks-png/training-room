@@ -11,7 +11,7 @@ for(const l of L){const g=new Game(l.fen);
 for(const q of Q){new Game(q.fen);}
 console.log('bad',bad);
 // Finish it drills: position legal, side to move right, main/eq/played moves legal, my game move never accepted.
-{const {FINISH,FINISH_IDEAS}=require('../src/finish-data.js');let fb=0;const c=s=>s.replace(/[+#]/g,'');
+for(const [name,FINISH,FINISH_IDEAS] of [['finish',require('../src/finish-data.js').FINISH,require('../src/finish-data.js').FINISH_IDEAS],['tactics',require('../src/tactics-data.js').TACTICS,require('../src/tactics-data.js').TACTIC_IDEAS]]){let fb=0;const c=s=>s.replace(/[+#]/g,'');
  for(const d of FINISH){const g=new Game(d.fen);const legal=g.moves().map(m=>c(m.san));
   if(g.turn!==d.side){console.log(d.id,'side mismatch');fb++;}
   for(const x of [d.m,...d.eq,d.played])if(!legal.includes(c(x))){console.log(d.id,'not legal:',x);fb++;}
@@ -19,4 +19,20 @@ console.log('bad',bad);
   if(!FINISH_IDEAS[d.idea]){console.log(d.id,'unknown idea',d.idea);fb++;}
   if(!/^https:\/\/www\.chess\.com\/game\//.test(d.link)){console.log(d.id,'bad link');fb++;}
   if(!d.say||!d.why||!d.hint||!d.wrong){console.log(d.id,'missing text');fb++;}}
- console.log('finish drills',FINISH.length,'bad',fb);if(fb)process.exitCode=1;}
+ console.log(name,'drills',FINISH.length,'bad',fb);if(fb)process.exitCode=1;}
+// Hand-written drill text must match the checked lines: every quoted run of 3+ moves (not broken by commas or
+// brackets) appears in order in one of the stored lines, and every Stockfish/tablebase verdict word matches the eval.
+{const d=require('../analysis/finish_candidates.json').positions;const {TEXT}=require('./finish-text.js');const c=s=>s.replace(/[+#]/g,'');let tb=0;
+ const SAN=/^(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8](?:=Q)?)[+#]?$/;
+ const word=cp=>cp>=300?'winning':cp>=120?'clearly better':cp>=40?'a little better':cp>-40?'about level':cp>-120?'a little worse':cp>-300?'clearly worse':'losing';
+ for(const [k,t] of Object.entries(TEXT)){if(!t.say)continue;const p=d.find(p=>p.key.endsWith(k));if(!p||!p.kept){console.log(k,'text for a position that is not kept');tb++;continue;}
+  const lines=[p.bestLine,[p.played,...p.replyLine],...(p.lines||[]).map(l=>l.line)].map(l=>' '+l.map(c).join(' ')+' ');
+  for(const txt of [t.why,t.wrong]){let cur=[];const runs=[];
+   for(const w of txt.split(/(\s+|[,():;])/)){const x=w.replace(/\.$/,'');if(SAN.test(x)){cur.push(c(x));if(w.endsWith('.')){runs.push(cur);cur=[];}}else if(!/^\s+$/.test(w)&&w!==''){runs.push(cur);cur=[];}}
+   runs.push(cur);for(const r of runs.filter(r=>r.length>=3))if(!lines.some(l=>l.includes(' '+r.join(' ')+' '))){console.log(k,'quoted line not in the checked lines:',r.join(' '));tb++;}}
+  if(p.check==='tablebase'){const n={W:'win',D:'draw',L:'loss'};if(!t.why.includes('Tablebase: '+n[p.tbBest])&&!t.why.includes('tablebase')){console.log(k,'why missing tablebase verdict');tb++;}
+   if(!t.wrong.includes(n[p.tbPlayed])){console.log(k,'wrong move verdict should be',n[p.tbPlayed]);tb++;}continue;}
+  const vb=(t.why.match(/Stockfish: (?:still )?([a-z ]+?)(?:\.|,| but)/)||[])[1],vp=(t.wrong.match(/Stockfish: (?:still |only )?([a-z ]+?)(?:\.|,| but)/)||[])[1];
+  if(vb&&vb!==word(p.bestCp)){console.log(k,'why says',vb,'but eval is',p.bestCp,word(p.bestCp));tb++;}
+  if(vp&&vp!==word(p.playedCp)){console.log(k,'wrong says',vp,'but eval is',p.playedCp,word(p.playedCp));tb++;}}
+ console.log('finish text checks bad',tb);if(tb)process.exitCode=1;}
