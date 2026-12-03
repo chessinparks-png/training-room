@@ -1,0 +1,112 @@
+{
+ "bands": {
+  "much": {
+   "games": 90,
+   "record": "61–11–18",
+   "slipped": 29,
+   "slippedOnTime": 10
+  },
+  "slight": {
+   "games": 27,
+   "record": "13–5–9",
+   "slipped": 9,
+   "slippedOnTime": 2
+  },
+  "equal": {
+   "games": 52,
+   "record": "15–15–22",
+   "slipped": 22,
+   "slippedOnTime": 7
+  },
+  "worse": {
+   "games": 75,
+   "record": "12–5–58",
+   "slipped": 58,
+   "slippedOnTime": 12
+  }
+ },
+ "kinds": {
+  "late rushing": {
+   "n": 36,
+   "winPct": 864
+  },
+  "tactical": {
+   "n": 111,
+   "winPct": 2778
+  },
+  "overpressing": {
+   "n": 18,
+   "winPct": 372
+  },
+  "technical": {
+   "n": 79,
+   "winPct": 1617
+  }
+ },
+ "byBand": {
+  "much": {
+   "late rushing": 13,
+   "tactical": 28,
+   "overpressing": 9,
+   "technical": 14
+  },
+  "slight": {
+   "late rushing": 2,
+   "tactical": 12,
+   "overpressing": 2,
+   "technical": 6
+  },
+  "equal": {
+   "late rushing": 8,
+   "tactical": 16,
+   "overpressing": 2,
+   "technical": 14
+  },
+  "worse": {
+   "late rushing": 13,
+   "tactical": 55,
+   "overpressing": 5,
+   "technical": 45
+  }
+ },
+ "decisive": {
+  "late rushing": 15,
+  "tactical": 53,
+  "overpressing": 4,
+  "technical": 28
+ },
+ "overlaps": {
+  "late": 36,
+  "lateTactical": 15,
+  "lateOverpress": 4,
+  "pressingAttack": 55,
+  "pressingAttackTactical": 33,
+  "pressingAll": 96,
+  "pushes": 26,
+  "checks": 12
+ },
+ "trades": {
+  "games": 44,
+  "record": "16–11–17",
+  "slipped": 22,
+  "slipBefore": 6,
+  "slipAfter": 15,
+  "avgBefore": 9.2,
+  "avgAfter": 28.7,
+  "byBandAtTrade": {
+   "equal": "2–5–3",
+   "lost": "0–0–6",
+   "much": "12–4–1",
+   "worse": "1–1–6",
+   "slight": "1–1–1"
+  }
+ },
+ "errors": {
+  "found": 266,
+  "notReal": 22,
+  "real": 244,
+  "tablebase": 19
+ },
+ "decisiveGames": 100,
+ "slippedNoRealError": 18
+}
