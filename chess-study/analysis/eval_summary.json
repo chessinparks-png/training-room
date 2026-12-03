@@ -1,0 +1,649 @@
+{
+ "meta": {
+  "engine": "Stockfish 16 (native, 1 thread, 32 MB hash)",
+  "movetimeMs": 100,
+  "generated": "2026-12-03T03:23:14.113Z",
+  "evalUnits": "centipawns, White POV in evals[]; mate = ±(10000 - plies to mate); *Mine fields are from my side",
+  "turningMove": "largest win% drop (Lichess win% model) by the side that did not win; in draws the largest drop by either side",
+  "endgame": "same test as scripts/omap.js (queenless and ≤2 pieces each, or ≤1 piece each, lasting 3 plies); ply = first ply of that run",
+  "tablebase": "not used: tablebase.lichess.ovh was blocked by the network policy. eg.tablebaseCandidate marks ≤7-piece entries to recheck."
+ },
+ "groups": [
+  {
+   "name": "All games",
+   "games": 1165,
+   "score": 47,
+   "wdl": "517-55-593",
+   "medianEvalAtMove15": 0.03,
+   "medianEvalAtMove25": 0,
+   "reachedEndgame": 325,
+   "endgameScore": 39,
+   "medianEvalAtEndgameEntry": -0.15,
+   "endgameByEntryEval": {
+    "better (+0.5..+1.5)": {
+     "n": 23,
+     "wdl": "12-3-8",
+     "score": 59,
+     "lostOnTime": 2
+    },
+    "level (±0.5)": {
+     "n": 60,
+     "wdl": "17-17-26",
+     "score": 43,
+     "lostOnTime": 8
+    },
+    "losing (≤-1.5)": {
+     "n": 118,
+     "wdl": "10-4-104",
+     "score": 10,
+     "lostOnTime": 14
+    },
+    "winning (≥+1.5)": {
+     "n": 90,
+     "wdl": "61-11-18",
+     "score": 74,
+     "lostOnTime": 10
+    },
+    "worse (-0.5..-1.5)": {
+     "n": 34,
+     "wdl": "8-2-24",
+     "score": 26,
+     "lostOnTime": 7
+    }
+   },
+   "endgameByType": {
+    "Rook + minor endings": {
+     "n": 203,
+     "score": 40,
+     "medianEntryEval": -0.31
+    },
+    "Rook endings": {
+     "n": 50,
+     "score": 28,
+     "medianEntryEval": -0.5
+    },
+    "Minor-piece endings": {
+     "n": 50,
+     "score": 40,
+     "medianEntryEval": 0
+    },
+    "Queen endings": {
+     "n": 21,
+     "score": 55,
+     "medianEntryEval": 0
+    },
+    "Pawn endings": {
+     "n": 1,
+     "score": 0,
+     "medianEntryEval": -3.71
+    }
+   },
+   "winningEndgamesNotWon": 29,
+   "losingEndgamesSaved": 14,
+   "gamesWhereIWasUp3PlusButDidNotWin": 185,
+   "turningMoveInLossesByPhase": {
+    "middlegame": 359,
+    "opening (≤move 15)": 160,
+    "endgame": 74
+   },
+   "avgWinPctIGaveAwayPerGame": {
+    "opening": 40,
+    "middlegame": 59.1,
+    "endgame": 14.1
+   },
+   "tablebase": {
+    "gamesReaching7Pieces": 107,
+    "resultByTbAtFirst7": {
+     "W": "28-6-2",
+     "L": "0-1-35",
+     "D": "7-16-12"
+    },
+    "myTbErrors": 40,
+    "oppTbErrors": 31,
+    "gamesIThrewTbResult": 30,
+    "finishedWorseThanTb": 4,
+    "ofThoseOnTime": 3
+   },
+   "myBlundersPerGame": 0.9,
+   "oppBlundersPerGame": 0.9
+  },
+  {
+   "name": "Queen's Pawn as White",
+   "games": 343,
+   "score": 46,
+   "wdl": "146-22-175",
+   "medianEvalAtMove15": 0.49,
+   "medianEvalAtMove25": 0.23,
+   "reachedEndgame": 99,
+   "endgameScore": 32,
+   "medianEvalAtEndgameEntry": -0.12,
+   "endgameByEntryEval": {
+    "better (+0.5..+1.5)": {
+     "n": 7,
+     "wdl": "4-0-3",
+     "score": 57,
+     "lostOnTime": 0
+    },
+    "level (±0.5)": {
+     "n": 24,
+     "wdl": "4-9-11",
+     "score": 35,
+     "lostOnTime": 5
+    },
+    "losing (≤-1.5)": {
+     "n": 39,
+     "wdl": "4-2-33",
+     "score": 13,
+     "lostOnTime": 6
+    },
+    "winning (≥+1.5)": {
+     "n": 25,
+     "wdl": "12-4-9",
+     "score": 56,
+     "lostOnTime": 7
+    },
+    "worse (-0.5..-1.5)": {
+     "n": 4,
+     "wdl": "0-0-4",
+     "score": 0,
+     "lostOnTime": 1
+    }
+   },
+   "endgameByType": {
+    "Rook + minor endings": {
+     "n": 57,
+     "score": 33,
+     "medianEntryEval": -0.12
+    },
+    "Rook endings": {
+     "n": 23,
+     "score": 17,
+     "medianEntryEval": -0.41
+    },
+    "Minor-piece endings": {
+     "n": 12,
+     "score": 42,
+     "medianEntryEval": 1.18
+    },
+    "Queen endings": {
+     "n": 6,
+     "score": 58,
+     "medianEntryEval": 0
+    },
+    "Pawn endings": {
+     "n": 1,
+     "score": 0,
+     "medianEntryEval": -3.71
+    }
+   },
+   "winningEndgamesNotWon": 13,
+   "losingEndgamesSaved": 6,
+   "gamesWhereIWasUp3PlusButDidNotWin": 67,
+   "turningMoveInLossesByPhase": {
+    "middlegame": 102,
+    "opening (≤move 15)": 46,
+    "endgame": 27
+   },
+   "avgWinPctIGaveAwayPerGame": {
+    "opening": 38.8,
+    "middlegame": 55.6,
+    "endgame": 15.6
+   },
+   "tablebase": {
+    "gamesReaching7Pieces": 34,
+    "resultByTbAtFirst7": {
+     "W": "6-3-2",
+     "L": "0-1-12",
+     "D": "0-5-5"
+    },
+    "myTbErrors": 16,
+    "oppTbErrors": 9,
+    "gamesIThrewTbResult": 12,
+    "finishedWorseThanTb": 2,
+    "ofThoseOnTime": 2
+   },
+   "myBlundersPerGame": 0.93,
+   "oppBlundersPerGame": 0.89
+  },
+  {
+   "name": "Other openings as White",
+   "games": 237,
+   "score": 53,
+   "wdl": "120-12-105",
+   "medianEvalAtMove15": 0.76,
+   "medianEvalAtMove25": 0.52,
+   "reachedEndgame": 56,
+   "endgameScore": 42,
+   "medianEvalAtEndgameEntry": -0.5,
+   "endgameByEntryEval": {
+    "better (+0.5..+1.5)": {
+     "n": 3,
+     "wdl": "1-1-1",
+     "score": 50,
+     "lostOnTime": 1
+    },
+    "level (±0.5)": {
+     "n": 6,
+     "wdl": "1-4-1",
+     "score": 50,
+     "lostOnTime": 0
+    },
+    "losing (≤-1.5)": {
+     "n": 20,
+     "wdl": "2-0-18",
+     "score": 10,
+     "lostOnTime": 2
+    },
+    "winning (≥+1.5)": {
+     "n": 18,
+     "wdl": "14-1-3",
+     "score": 81,
+     "lostOnTime": 0
+    },
+    "worse (-0.5..-1.5)": {
+     "n": 9,
+     "wdl": "2-1-6",
+     "score": 28,
+     "lostOnTime": 1
+    }
+   },
+   "endgameByType": {
+    "Rook + minor endings": {
+     "n": 34,
+     "score": 40,
+     "medianEntryEval": -0.6
+    },
+    "Rook endings": {
+     "n": 11,
+     "score": 50,
+     "medianEntryEval": -0.5
+    },
+    "Minor-piece endings": {
+     "n": 9,
+     "score": 33,
+     "medianEntryEval": -0.65
+    },
+    "Queen endings": {
+     "n": 2,
+     "score": 75,
+     "medianEntryEval": 4.84
+    }
+   },
+   "winningEndgamesNotWon": 4,
+   "losingEndgamesSaved": 2,
+   "gamesWhereIWasUp3PlusButDidNotWin": 40,
+   "turningMoveInLossesByPhase": {
+    "opening (≤move 15)": 32,
+    "middlegame": 64,
+    "endgame": 9
+   },
+   "avgWinPctIGaveAwayPerGame": {
+    "opening": 42.1,
+    "middlegame": 63.3,
+    "endgame": 13
+   },
+   "tablebase": {
+    "gamesReaching7Pieces": 23,
+    "resultByTbAtFirst7": {
+     "W": "9-1-0",
+     "L": "0-0-6",
+     "D": "3-3-1"
+    },
+    "myTbErrors": 7,
+    "oppTbErrors": 8,
+    "gamesIThrewTbResult": 5,
+    "finishedWorseThanTb": 1,
+    "ofThoseOnTime": 0
+   },
+   "myBlundersPerGame": 0.9,
+   "oppBlundersPerGame": 0.95
+  },
+  {
+   "name": "All Black",
+   "games": 585,
+   "score": 45,
+   "wdl": "251-21-313",
+   "medianEvalAtMove15": -0.41,
+   "medianEvalAtMove25": -0.35,
+   "reachedEndgame": 170,
+   "endgameScore": 42,
+   "medianEvalAtEndgameEntry": -0.09,
+   "endgameByEntryEval": {
+    "better (+0.5..+1.5)": {
+     "n": 13,
+     "wdl": "7-2-4",
+     "score": 62,
+     "lostOnTime": 1
+    },
+    "level (±0.5)": {
+     "n": 30,
+     "wdl": "12-4-14",
+     "score": 47,
+     "lostOnTime": 3
+    },
+    "losing (≤-1.5)": {
+     "n": 59,
+     "wdl": "4-2-53",
+     "score": 8,
+     "lostOnTime": 6
+    },
+    "winning (≥+1.5)": {
+     "n": 47,
+     "wdl": "35-6-6",
+     "score": 81,
+     "lostOnTime": 3
+    },
+    "worse (-0.5..-1.5)": {
+     "n": 21,
+     "wdl": "6-1-14",
+     "score": 31,
+     "lostOnTime": 5
+    }
+   },
+   "endgameByType": {
+    "Rook + minor endings": {
+     "n": 112,
+     "score": 43,
+     "medianEntryEval": -0.03
+    },
+    "Minor-piece endings": {
+     "n": 29,
+     "score": 41,
+     "medianEntryEval": -0.32
+    },
+    "Rook endings": {
+     "n": 16,
+     "score": 28,
+     "medianEntryEval": -1.15
+    },
+    "Queen endings": {
+     "n": 13,
+     "score": 50,
+     "medianEntryEval": 0
+    }
+   },
+   "winningEndgamesNotWon": 12,
+   "losingEndgamesSaved": 6,
+   "gamesWhereIWasUp3PlusButDidNotWin": 78,
+   "turningMoveInLossesByPhase": {
+    "middlegame": 193,
+    "opening (≤move 15)": 82,
+    "endgame": 38
+   },
+   "avgWinPctIGaveAwayPerGame": {
+    "opening": 39.9,
+    "middlegame": 59.5,
+    "endgame": 13.7
+   },
+   "tablebase": {
+    "gamesReaching7Pieces": 50,
+    "resultByTbAtFirst7": {
+     "L": "0-0-17",
+     "W": "13-2-0",
+     "D": "4-8-6"
+    },
+    "myTbErrors": 17,
+    "oppTbErrors": 14,
+    "gamesIThrewTbResult": 13,
+    "finishedWorseThanTb": 1,
+    "ofThoseOnTime": 1
+   },
+   "myBlundersPerGame": 0.88,
+   "oppBlundersPerGame": 0.89
+  },
+  {
+   "name": "King's Indian as Black",
+   "games": 61,
+   "score": 35,
+   "wdl": "18-7-36",
+   "medianEvalAtMove15": -0.69,
+   "medianEvalAtMove25": -0.83,
+   "reachedEndgame": 17,
+   "endgameScore": 38,
+   "medianEvalAtEndgameEntry": 0.42,
+   "endgameByEntryEval": {
+    "better (+0.5..+1.5)": {
+     "n": 2,
+     "wdl": "0-1-1",
+     "score": 25,
+     "lostOnTime": 0
+    },
+    "level (±0.5)": {
+     "n": 2,
+     "wdl": "1-1-0",
+     "score": 75,
+     "lostOnTime": 0
+    },
+    "losing (≤-1.5)": {
+     "n": 5,
+     "wdl": "0-0-5",
+     "score": 0,
+     "lostOnTime": 0
+    },
+    "winning (≥+1.5)": {
+     "n": 6,
+     "wdl": "3-2-1",
+     "score": 67,
+     "lostOnTime": 0
+    },
+    "worse (-0.5..-1.5)": {
+     "n": 2,
+     "wdl": "0-1-1",
+     "score": 25,
+     "lostOnTime": 0
+    }
+   },
+   "endgameByType": {
+    "Rook + minor endings": {
+     "n": 9,
+     "score": 33,
+     "medianEntryEval": 0.55
+    },
+    "Rook endings": {
+     "n": 4,
+     "score": 50,
+     "medianEntryEval": 0.86
+    },
+    "Minor-piece endings": {
+     "n": 3,
+     "score": 17,
+     "medianEntryEval": -1.23
+    },
+    "Queen endings": {
+     "n": 1,
+     "score": 100,
+     "medianEntryEval": 20
+    }
+   },
+   "winningEndgamesNotWon": 3,
+   "losingEndgamesSaved": 0,
+   "gamesWhereIWasUp3PlusButDidNotWin": 10,
+   "turningMoveInLossesByPhase": {
+    "middlegame": 30,
+    "endgame": 3,
+    "opening (≤move 15)": 3
+   },
+   "avgWinPctIGaveAwayPerGame": {
+    "opening": 33.6,
+    "middlegame": 66.8,
+    "endgame": 13.8
+   },
+   "tablebase": {
+    "gamesReaching7Pieces": 7,
+    "resultByTbAtFirst7": {
+     "D": "1-3-1",
+     "L": "0-0-1",
+     "W": "1-0-0"
+    },
+    "myTbErrors": 3,
+    "oppTbErrors": 3,
+    "gamesIThrewTbResult": 2,
+    "finishedWorseThanTb": 0,
+    "ofThoseOnTime": 0
+   },
+   "myBlundersPerGame": 0.87,
+   "oppBlundersPerGame": 0.77
+  }
+ ],
+ "qpWorstEndgameTurns": [
+  {
+   "link": "https://www.chess.com/game/live/174345014170",
+   "opp": "Bobby_Luna",
+   "type": "Rook + minor endings",
+   "entryEval": 1.78,
+   "turn": "36.Kd2",
+   "before": 5.35,
+   "after": -2.34,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/184877711414",
+   "opp": "pirayan",
+   "tbErrors": [
+    "67.Ke3 D→L (best Kg3)"
+   ],
+   "type": "Rook endings",
+   "entryEval": -0.73,
+   "turn": "51.Rh7",
+   "before": 5.55,
+   "after": -1.89,
+   "onTime": true
+  },
+  {
+   "link": "https://www.chess.com/game/live/163919574660",
+   "opp": "Rewki12345",
+   "type": "Rook + minor endings",
+   "entryEval": 3.29,
+   "turn": "25.Rde2",
+   "before": 2.04,
+   "after": -4.86,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/174298593994",
+   "opp": "tatopdm",
+   "tbErrors": [
+    "52.Kc1 D→L (best Ra8)",
+    "61.Rb8 D→L (best Kd3)"
+   ],
+   "type": "Rook endings",
+   "entryEval": -0.12,
+   "turn": "52.Kc1",
+   "before": 0,
+   "after": -20,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/173026247126",
+   "opp": "mrhadi0987",
+   "tbErrors": [
+    "54.Kb8 W→D (best Rc7)",
+    "61.Ka7 D→L (best Rb6)"
+   ],
+   "type": "Rook endings",
+   "entryEval": 0,
+   "turn": "61.Ka7",
+   "before": 0,
+   "after": -20,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/173750053632",
+   "opp": "RSChess2050",
+   "tbErrors": [
+    "73.Qe8+ D→L (best Qe1)"
+   ],
+   "type": "Rook + minor endings",
+   "entryEval": -0.56,
+   "turn": "73.Qe8+",
+   "before": 0,
+   "after": -20,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/172398710584",
+   "opp": "nbasescu",
+   "tbErrors": [
+    "51.Qd1 D→L (best Qh2)"
+   ],
+   "type": "Rook + minor endings",
+   "entryEval": 0,
+   "turn": "51.Qd1",
+   "before": -0.04,
+   "after": -20,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/173275457310",
+   "opp": "franzjosephIT",
+   "type": "Rook + minor endings",
+   "entryEval": 0.46,
+   "turn": "37.Nd8",
+   "before": 0.95,
+   "after": -5.67,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/173596764242",
+   "opp": "TomasCele",
+   "tbErrors": [],
+   "type": "Rook + minor endings",
+   "entryEval": 0.8,
+   "turn": "44.Bd2",
+   "before": 1.67,
+   "after": -3.03,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/164254229756",
+   "opp": "KashinadhMG",
+   "type": "Minor-piece endings",
+   "entryEval": 0.21,
+   "turn": "42.h6",
+   "before": 5.23,
+   "after": 0,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/173411797142",
+   "opp": "SixthEd",
+   "type": "Rook endings",
+   "entryEval": 1.32,
+   "turn": "35.Kd1",
+   "before": 0.06,
+   "after": -4.39,
+   "onTime": false
+  },
+  {
+   "link": "https://www.chess.com/game/live/172767809856",
+   "opp": "Calros_Magnusen",
+   "tbErrors": [],
+   "type": "Minor-piece endings",
+   "entryEval": 2.33,
+   "turn": "37.b4",
+   "before": 20,
+   "after": 2.17,
+   "onTime": true
+  },
+  {
+   "link": "https://www.chess.com/game/live/184042829156",
+   "opp": "Moreoneplayer0",
+   "type": "Rook + minor endings",
+   "entryEval": -0.12,
+   "turn": "40.Bf8",
+   "before": -0.17,
+   "after": -4.01,
+   "onTime": true
+  },
+  {
+   "link": "https://www.chess.com/game/live/184928062628",
+   "opp": "NunuDerekLina",
+   "type": "Rook + minor endings",
+   "entryEval": 0.06,
+   "turn": "41.Rc5",
+   "before": -0.66,
+   "after": -3.69,
+   "onTime": true
+  }
+ ]
+}
