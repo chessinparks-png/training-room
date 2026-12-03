@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Pictures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, casual, one thought at a time — a coach murmuring at the board.
+   IDEA: a stone garden: two pictures, everything else raked away.
+   PICTURE: the board alone, centered, with a single line beneath it.
+   COLOUR and TYPE: stone white / night slate, sage board, one moss accent; Figtree only.
+   LAYOUT: one centered column, max 520px; nothing beside the board. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3ef,#121513);--ink:light-dark(#1d221f,#e6ebe7);--mute:light-dark(#7a837d,#8d9891);--faint:light-dark(#b9bfba,#46504a);--acc:light-dark(#3f6b4c,#8fc7a0);--lt:light-dark(#ebe8df,#c9c6bb);--dk:light-dark(#9fae98,#7d8c77);--card:light-dark(#fff,#1a1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:22px 18px 56px}
+.view{display:none}.view.on{display:block}
+h1{font-size:clamp(34px,9vw,46px);line-height:1.05;font-weight:700;margin:18px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 26px}
+a{color:inherit}
+.pic{display:block;text-decoration:none;background:var(--card);border-radius:18px;padding:16px;margin-bottom:16px}
+.pic .mini{width:132px;float:right;margin:0 0 6px 12px;border-radius:6px}
+.pic h2{font-size:24px;margin:2px 0 4px;font-weight:700}
+.pic p{margin:0;color:var(--mute)}
+.pic .go{clear:both;display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--bg);text-decoration:none;font-weight:500}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:var(--mute)}
+.links a{min-height:44px;display:inline-flex;align-items:center}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--mute);margin-bottom:10px}
+.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding-right:12px}
+.clock{font-variant-numeric:tabular-nums}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border-radius:8px;overflow:hidden;user-select:none;touch-action:manipulation}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;min-height:0;padding:0;margin:0;cursor:pointer;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif;font-size:clamp(26px,9.4vw,52px);line-height:1;overflow:hidden}
+.sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
+.sq.last{box-shadow:inset 0 0 0 999px #ffffff2e}.sq.sel{box-shadow:inset 0 0 0 999px #3f6b4c55}
+.sq.hint{box-shadow:inset 0 0 0 4px var(--acc)}
+.sq.tg::after{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:#1d3a2766}
+.sq.tg.cap::after{width:86%;height:86%;background:none;border:4px solid #1d3a2766}
+.sq.good{animation:glow .9s ease-out}
+@keyframes glow{0%{box-shadow:inset 0 0 0 999px #7fd19a99}100%{box-shadow:inset 0 0 0 999px #7fd19a00}}
+.sq.no .pc{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-12%)}75%{transform:translateX(12%)}}
+.mini .sq{font-size:15px;cursor:default}.pc{pointer-events:none}.pc.w{color:#fff;text-shadow:0 0 1px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}.pc.b{color:#161a17}
+.co{position:absolute;font:500 10px/1 Figtree,sans-serif;opacity:.55;pointer-events:none}.co.f{right:3px;bottom:2px}.co.r{left:3px;top:3px}
+.say{font-size:22px;line-height:1.3;margin:22px 0 6px;min-height:58px;text-wrap:balance}
+.mantra{color:var(--faint);margin:0 0 14px;font-weight:500}
+.deep{color:var(--mute);font-size:16px;margin:0 0 12px;display:none}.deep.on{display:block}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+button{font:500 15px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:99px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+button:hover{color:var(--ink)}button.on{color:var(--acc)}
+button.big{background:var(--card);color:var(--ink);font-size:17px;padding:0 22px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stat{font-size:clamp(40px,12vw,60px);font-weight:700;line-height:1}
+.st{margin:0 0 26px}.st p{margin:6px 0 0;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.sq.good,.sq.no .pc{animation:none}}
+</style></head><body><main>
+<section class="view" id="v-home">
+ <h1>Two pictures.</h1>
+ <p class="sub">When it gets hectic, forget everything else. Ask one question: which picture am I heading for?</p>
+ <div class="pic"><div class="mini board" id="m1"></div><h2>Defending</h2><p>Get your king in front of the pawn. Block it.</p>
+  <div class="go"><a class="pill" href="#philidor">Philidor</a><a class="pill" href="#shortside">Short side</a><a class="pill" href="#passive">Back rank</a></div></div>
+ <div class="pic"><div class="mini board" id="m2"></div><h2>Attacking</h2><p>Walk your king down with the pawn. Your rook keeps theirs away.</p>
+  <div class="go"><a class="pill" href="#lucena">Lucena</a></div></div>
+ <div class="links"><a href="#which">Which picture?</a><a href="#games">Your games</a></div>
+</section>
+<section class="view" id="v-lesson">
+ <div class="top"><a href="#home">← Two pictures</a><span id="lname"></span><span class="clock" id="clock"></span></div>
+ <div class="board" id="lb"></div>
+ <p class="say" id="say"></p><p class="deep" id="deep"></p><p class="mantra" id="mantra"></p>
+ <div class="row"><button id="bw">why?</button><button id="bh">hint</button><button id="bs">show</button><button id="bb">back</button><button id="br">again</button><button id="bf">fingertips</button></div>
+</section>
+<section class="view" id="v-which">
+ <div class="top"><a href="#home">← Two pictures</a><span id="wn"></span><span></span></div>
+ <div class="board" id="wb"></div>
+ <p class="say" id="wsay"></p><p class="mantra" id="wsub"></p>
+ <div class="row" id="wrow"></div>
+</section>
+<section class="view" id="v-games">
+ <div class="top"><a href="#home">← Two pictures</a><span></span><span></span></div>
+ <h1 style="font-size:32px">Your endgames</h1>
+ <p class="sub">From 1,165 blitz games. Not a talent problem. A speed-and-pictures problem.</p>
+ <div class="st"><div class="stat">47% → 38%</div><p>Your score overall, then once a lasting queenless ending appears (two pieces or fewer each).</p></div>
+ <div class="st"><div class="stat">33%</div><p>From level endings. The trouble starts before the textbook positions.</p></div>
+ <div class="st"><div class="stat">0 wins</div><p>In 11 rook endings where they had a passed pawn. Next lesson: rook against pawns.</p></div>
+ <div class="st"><div class="stat">40</div><p>Endgame losses on time. That's what fingertips mode is for.</p></div>
+</section>
+</main>
+<script>/*CHESS*/</script>
+<script>/*DATA*/</script>
+<script>/*ZEN*/</script>
+<script>
+{
+const G=MiniChess.Game,$=id=>document.getElementById(id);
+const GL={K:'♚',R:'♜',P:'♟',Q:'♛',N:'♞',B:'♝'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>s.replace(/[+#]/g,'');
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function draw(el,g,o){o=o||{};let h='';
+ for(let k=0;k<64;k++){const i=o.flip?63-k:k,f=i&7,r=i>>3,p=g.b[i],c=['sq',(f+r)%2?'d':'l'];
+  if(o.last&&o.last.includes(i))c.push('last');if(o.sel===i)c.push('sel');if(o.hint===i)c.push('hint');if(o.good===i)c.push('good');if(o.no===i)c.push('no');
+  if(o.tg&&o.tg.includes(i)){c.push('tg');if(p)c.push('cap');}
+  h+=`<button class="${c.join(' ')}" data-i="${i}" aria-label="${MiniChess.name(i)}" ${o.mini?'tabindex="-1"':''}>${p?`<span class="pc ${p===p.toUpperCase()?'w':'b'}">${GL[p.toUpperCase()]}︎</span>`:''}${!o.mini&&k>=56?`<span class="co f">${'abcdefgh'[f]}</span>`:''}${!o.mini&&k%8===0?`<span class="co r">${8-r}</span>`:''}</button>`;}
+ el.innerHTML=h;}
+draw($('m1'),new G('4k3/1R6/r7/3KP3/8/8/8/8 w - - 0 1'),{mini:1});draw($('m2'),new G('3K4/3P2k1/8/8/5R2/8/2r5/8 w - - 0 1'),{mini:1});
+
+/* lesson */
+let Z,g,si,sel,last,hint,good,no,busy,tok=0,deep='',fast=false,t0=0,tick=null,line='';
+function start(id,keep){tok++;Z=ZEN.find(z=>z.id===id);g=new G(Z.fen);si=0;sel=-1;last=null;hint=-1;good=-1;no=-1;deep='';line=Z.say;
+ for(let k=0;k<(keep||0);k++)apply(Z.steps[k]);if(keep)line='Try that again.';
+ clearInterval(tick);$('clock').textContent='';if(fast&&!keep){t0=Date.now();tick=setInterval(()=>{$('clock').textContent=Math.floor((Date.now()-t0)/1000)+'s'},250);}
+ auto();}
+function step(){return Z.steps[si]}
+function apply(s){const m=g.move(s.m);if(!m){line='Something slipped. Tap again.';si=Z.steps.length;return;}last=[m.from,m.to];si++;return m;}
+function auto(){busy=false;
+ if(si<Z.steps.length&&!step().you){busy=true;rend();const t=tok;setTimeout(()=>{if(t!==tok)return;const s=step();apply(s);if(!fast)line=s.say;deep='';good=-1;auto();},fast?300:700);return;}
+ if(si>=Z.steps.length){clearInterval(tick);if(fast){const sec=Math.round((Date.now()-t0)/1000),k='best-'+Z.id,b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);line=`Done in ${sec}s.`+(b?` Best ${Math.min(b,sec)}s.`:'');}else line=line+' Done.';}
+ rend();}
+function rend(){const done=si>=Z.steps.length;
+ draw($('lb'),g,{flip:Z.side==='b',last,sel,hint,good,no,tg:sel>=0?g.moves().filter(m=>m.from===sel).map(m=>m.to):[]});
+ $('lname').textContent=Z.name;$('say').textContent=fast&&!done?'':line;
+ $('mantra').textContent=Z.mantra;$('deep').textContent=deep;$('deep').classList.toggle('on',!!deep&&!fast);
+ $('bf').classList.toggle('on',fast);
+ $('bw').style.display=fast?'none':'';$('bh').style.display=$('bs').style.display=(fast||done)?'none':'';}
+$('bh').onclick=()=>{if(busy)return;const m=g.moves().find(x=>clean(x.san)===clean(step().m));hint=m?m.from:-1;line=step().hint||'Think about the picture.';window._why='';rend();};
+$('bs').onclick=()=>{if(busy)return;const s=step();hint=-1;sel=-1;const m=apply(s);good=m?m.to:-1;line=s.say;deep='';window._why=s.why;auto();};
+$('bb').onclick=()=>{if(busy||si===0)return;let t=si-1;while(t>0&&!Z.steps[t].you)t--;start(Z.id,t);};
+$('br').onclick=()=>start(Z.id);
+$('bf').onclick=()=>{fast=!fast;start(Z.id);};
+$('lb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||!Z||busy)return;const s=step();if(!s||!s.you)return;
+ const i=+b.dataset.i,p=g.b[i],mine=p&&((p===p.toUpperCase())===(g.turn==='w'));no=-1;good=-1;
+ if(sel<0||(mine&&i!==sel)){if(mine){sel=i;hint=-1;rend();}return;}
+ if(i===sel){sel=-1;rend();return;}
+ const m=g.moves().find(x=>x.from===sel&&x.to===i&&(!x.promo||x.promo==='Q'));const from=sel;sel=-1;if(!m){rend();return;}
+ const san=clean(m.san);hint=-1;deep='';
+ if(san===clean(s.m)||(s.eq||[]).map(clean).includes(san)){const eq=san!==clean(s.m);const mm=apply(s);good=mm.to;line=s.say+(eq?` (${m.san} works too.)`:'');window._why=s.why;auto();return;}
+ no=from;const w=s.wrong&&Object.keys(s.wrong).find(k=>clean(k)===san);
+ if(w){line='Not that one.';window._why=s.wrong[w];}
+ else if((s.alt||[]).map(clean).includes(san)){line='That works too. Stay with the picture.';window._why=s.altMsg;}
+ else{line='Not that one.';window._why=s.hint||'';}
+ rend();setTimeout(()=>{no=-1;},400);});
+$('bw').onclick=()=>{deep=deep?'':(window._why||'');rend();};
+
+/* which picture */
+let wi=0,wa=null;
+function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$('wn').textContent=`${wi+1} / ${PICS.length}`;
+ if(!wa){$('wsay').textContent=`${q.to==='w'?'White':'Black'} to move. Who gets their picture?`;$('wsub').textContent='';
+  $('wrow').innerHTML='<button class="big" id="wh">Defender holds</button><button class="big" id="ww">Attacker wins</button>';
+  $('wh').onclick=()=>{wa='hold';which();};$('ww').onclick=()=>{wa='win';which();};}
+ else{$('wsay').textContent=(wa===q.a?'Yes. ':'Not quite. ')+q.pic+'.';$('wsub').textContent=q.say;
+  $('wrow').innerHTML='<button class="big" id="wn2">Next</button>';$('wn2').onclick=()=>{wa=null;wi=(wi+1)%PICS.length;which();};}}
+
+/* routing */
+function route(){const h=(location.hash||'#home').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+ if(ZEN.some(z=>z.id===h)){$('v-lesson').classList.add('on');window._why='';start(h);}
+ else if(h==='which'){$('v-which').classList.add('on');which();}
+ else if(h==='games'){$('v-games').classList.add('on');}
+ else{$('v-home').classList.add('on');tok++;clearInterval(tick);}
+ scrollTo(0,0);}
+addEventListener('hashchange',route);route();
+}
+</script></body></html>
