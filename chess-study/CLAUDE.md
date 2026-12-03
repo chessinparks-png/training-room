@@ -14,7 +14,7 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `src/chess.js` | Own rules engine (FEN, legal moves, SAN in/out). Passes standard perft tests (start pos d4=197281, Kiwipete d3=97862, pos3 d5=674624, pos4 d3=9467). |
 | `src/data.js` | The four lessons (Philidor, Back rank, Lucena, Short side) with every alternative and wrong move, plus the quiz. Long-form explanations. |
 | `src/zen-data.js` | The calm version's one-line "say" text, mantras, and the "Which picture?" positions. Merges the checked move data from `data.js`. |
-| `src/zen.html` → `dist/two-pictures.html` | **Main app ("Two Pictures")**: home asks one question ("What's the imbalance?") and offers **Today** (`#today`, `#today-new`): 5 drills from the ideas I miss most, at least one middlegame, endgame and tactics drill. Everything else (lessons, Finish it, Endgame tactics, Queen's Pawn plans, Which picture?, your games) sits in a collapsible **Library**. In Today and "All" modes the idea and mantra stay hidden until after my move. |
+| `src/zen.html` → `dist/two-pictures.html` | **Main app ("Two Pictures")**: home asks one question ("What's the imbalance?") and offers **Today** (`#today`, `#today-new`): 5 drills from the ideas I miss most, at least one middlegame, endgame and tactics drill. Everything else (lessons, Finish it, Endgame tactics, Queen's Pawn plans, Rook + minor endings, Which picture?, your games) sits in a collapsible **Library**. In Today and "All" modes the idea and mantra stay hidden until after my move. |
 | `src/full-lessons.html` → `dist/full-lessons.html` | Older, wordier version with the map, rules lists, quiz and stats table. Kept for reference. |
 | `src/omap.html` → `dist/opening-map.html` | **Opening → Endgame map**: per opening, the structures at move 15 and the endgames reached, with scores and example positions. |
 | `scripts/` | Game analysis: `sortgames.js` + `classify.js` (rook endings), `eg.js` (all endgames vs overall), `omap.js` + `omapdata.js` (opening map data), `validate.js` (every lesson move legal), `build.js` (inline everything into `dist/`). |
@@ -24,6 +24,9 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `src/qp-data.js` | **Generated** Queen's Pawn plans (Part B) by `scripts/qpbuild.js`: one plan page per structure (`#plan-<structure>`) and 19 "find the plan move" drills (`#qp-<structure>`, `#qp-all`). Do not edit. |
 | `scripts/qp-text.js` | **Hand-written** plans (Silman: what's different, where to play, the dream; for both sides, plus rules from my games) and drill text, keyed by game id + ply. Only positions listed here become drills. |
 | `scripts/qpcollect.js` | Part B candidates: Queen's Pawn as White, my moves 15–25 that cost ≥10 win%, labelled with the `omap.js` structure, run through the same filter → `analysis/qp_candidates.json`. `scripts/drillcheck.js` holds the shared filter and re-check (also used by `finishit.js`). |
+| `src/rm-data.js` | **Generated** Rook + minor endings by `scripts/rmbuild.js`: one plan page per imbalance (`#rplan-<k>`, with a steppable Stockfish-checked model line), 21 drills (`#rm-<k>`, `#rm-all`) and the "when to trade" set (`#rm-trade`, drills with `trade: true`). Do not edit. |
+| `scripts/rm-text.js` | **Hand-written** plans (both sides, named in `sides`; game counts; model text) and drill text for rook + minor, keyed by game id + ply. |
+| `scripts/rmimb.js` + `rmcollect.js` + `rmmodels.js` | Rook + minor phase and imbalance labels (pawn up, active rook, bad bishop / bishop vs knight on both wings, opposite bishops); candidates from all 203 games that reach the ending → `analysis/rm_candidates.json` (filter with `{trades: true}`: material counted after the reply, so an even trade is not a swing); model lines (Stockfish 2 s) → `analysis/rm_models.json`. |
 | `scripts/annotate.js` | Stockfish over every game (100 ms/position) → `analysis/evals.json`: eval per ply, turning move, eval at endgame entry. Resumable (saves every 5 games, skips done games). |
 | `scripts/tablebase.js` | Lichess tablebase for every ≤7-piece position → `analysis/tablebase_games.json` (+ `tablebase_cache.json`). `--report` rebuilds without network. |
 | `scripts/evalsummary.js` | `analysis/eval_summary.json`: scores by entry eval, turning-move phase, tablebase errors, per opening group. |
@@ -35,8 +38,8 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 Build: `node scripts/build.js` (creates `dist/` if missing; runs from any folder). Check: `npm test` (validate, then all Puppeteer tests incl. `tests/testfinish.js`).
 In the cloud container: `apt-get install stockfish` (native, at /usr/games/stockfish), `PUPPETEER_SKIP_DOWNLOAD=1 npm i`,
 and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
-Rebuild the drills: `node scripts/finishbuild.js && node scripts/tacticsbuild.js && node scripts/qpbuild.js && node scripts/build.js` (no engine).
-Only re-run `node scripts/finishit.js 1000` or `node scripts/qpcollect.js 1000` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
+Rebuild the drills: `node scripts/finishbuild.js && node scripts/tacticsbuild.js && node scripts/qpbuild.js && node scripts/rmbuild.js && node scripts/build.js` (no engine).
+Only re-run `node scripts/finishit.js 1000`, `node scripts/qpcollect.js 1000`, `node scripts/rmcollect.js 1000` or `node scripts/rmmodels.js` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
 top-3 set can shift. `validate.js` then flags every hand-written line or verdict that no longer matches; fix the text.
 `sf.js` reads the last complete MultiPV batch whose lines start with different moves: when the clock stops Stockfish it prints
 a mixed batch, and the old reader once listed a move twice and hid a real top-3 move. `validate.js` fails on any repeated top-3 move.
@@ -45,7 +48,7 @@ Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Op
 Results stay on the device (localStorage, read and written through the `store` try/catch wrapper; the page works without it):
 `tp-results` = {"<set>:<game id#ply>": {n, ok, last}}, where right means solved first try with no hint or show; a miss, hint, show,
 or skipping after a miss is wrong, and skipping untouched records nothing. `tp-today` = today's picks {date, keys, done}, `tp-lib` = Library open.
-Today ranks ideas by (misses+1)/(tries+2), takes the weakest idea in each phase, then the next weakest ideas overall, one drill
+Today ranks ideas by (misses+1)/(tries+2), takes the weakest idea in each phase (middlegame = Queen's Pawn; endgame = Finish it and Rook + minor; tactics), then the next weakest ideas overall, one drill
 per idea (unseen first, then the lowest right rate, then the longest ago), in a phase-mixed order; the set stays fixed for the day.
 `tests/testtoday.js` covers it.
 
@@ -90,6 +93,9 @@ per idea (unseen first, then the lowest right rate, then the longest ago), in a 
    hand-written text (rook ideas first), and the optional Endgame tactics set (`#tac-<motif>`, `#tac-all`).
    Part B done too: Queen's Pawn plans (`#plan-<structure>`), 334 positions → 233 tactical, 7 not real errors, 94 kept → 19 hand-picked
    drills (standoff 5, fluid 4, locked 4, open 4, isolated d-pawn 2: only 3 IQP positions passed and one was really a tactic).
+   Rook + minor endings done (all games): 203 games, 225 positions → 103 tactical, 14 not real errors, 108 kept → 34 already Finish it/tactics
+   drills, 74 fresh → 21 hand-picked (pawn up 4, active rook 6, when to trade the rooks 3, bishop vs knight 4, opposite bishops 4), 9 of them
+   "when to trade". Games per imbalance: pawn up 57, active rook 52, last rooks traded 52, bishop vs knight 38, opposite bishops 15.
    Waiting on: my list of tag fixes for Finish it. Then King's Indian as Black (locked center) the same way.
 1. **Add Stockfish** (e.g. `brew install stockfish` or the npm `stockfish` package) and annotate every game:
    eval per move, the move where the eval swung, and the eval at endgame entry. Cache results in `analysis/`.

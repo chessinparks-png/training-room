@@ -2,8 +2,9 @@
 // a collapsible Library, results kept in localStorage, and idea + mantra hidden until after the move in Today and All modes.
 // Run from the project root after node scripts/build.js.
 const puppeteer = require('puppeteer'); const { Game } = require('../src/chess.js');
-const SETS = { fin: require('../src/finish-data.js').FINISH, tac: require('../src/tactics-data.js').TACTICS, qp: require('../src/qp-data.js').QP };
-const IDEAS = { fin: require('../src/finish-data.js').FINISH_IDEAS, tac: require('../src/tactics-data.js').TACTIC_IDEAS, qp: require('../src/qp-data.js').QP_PLANS };
+const SETS = { fin: require('../src/finish-data.js').FINISH, tac: require('../src/tactics-data.js').TACTICS, qp: require('../src/qp-data.js').QP, rm: require('../src/rm-data.js').RM };
+const IDEAS = { fin: require('../src/finish-data.js').FINISH_IDEAS, tac: require('../src/tactics-data.js').TACTIC_IDEAS, qp: require('../src/qp-data.js').QP_PLANS, rm: require('../src/rm-data.js').RM_PLANS };
+const PHASE = { qp: 'middlegame', fin: 'endgame', rm: 'endgame', tac: 'tactics' };
 const byKey = k => { const [s, key] = [k.split(':')[0], k.slice(k.indexOf(':') + 1)]; const d = SETS[s].find(x => x.key === key); return d && { ...d, set: s }; };
 const U = 'file://' + process.cwd() + '/dist/two-pictures.html#'; const sl = ms => new Promise(r => setTimeout(r, ms));
 const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).moves().find(x => c(x.san) === c(san));
@@ -23,7 +24,7 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   await p.screenshot({ path: 'tests/shots/home.png', fullPage: true });
   let T = await today(); const D = T.keys.map(byKey);
   if (D.length !== 5 || D.some(x => !x)) errs.push('today set ' + T.keys.join(','));
-  for (const s of ['qp', 'fin', 'tac']) if (!D.some(d => d.set === s)) errs.push('today misses phase ' + s);
+  for (const s of ['middlegame', 'endgame', 'tactics']) if (!D.some(d => PHASE[d.set] === s)) errs.push('today misses phase ' + s);
   if (new Set(D.map(d => d.set + d.idea)).size !== 5) errs.push('today repeats an idea');
   if (!/No results yet/.test(await txt('tsub'))) errs.push('first-run note: ' + await txt('tsub'));
   await p.click('#lib summary'); await sl(50); await go('home'); if (!(await p.$eval('#lib', e => e.open))) errs.push('library state not kept');
@@ -37,7 +38,7 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     if (await p.$eval('#fback', e => e.getAttribute('href')) !== '#home') errs.push('today back link');
     if (i === 0) { const w = mv(d.fen, d.played); await tap(w.from, w.to); await sl(420); if (await txt('fmantra') !== '') errs.push('mantra shown after a miss'); }
     const m = mv(d.fen, d.m); await tap(m.from, m.to);
-    const want = { fin: 'Finish it', tac: 'Endgame tactics', qp: "Queen's Pawn plans" }[d.set] + ' · ' + IDEAS[d.set][d.idea].name + '. ' + IDEAS[d.set][d.idea].mantra;
+    const want = { fin: 'Finish it', tac: 'Endgame tactics', qp: "Queen's Pawn plans", rm: 'Rook + minor endings' }[d.set] + ' · ' + IDEAS[d.set][d.idea].name + '. ' + IDEAS[d.set][d.idea].mantra;
     if (await txt('fmantra') !== want) errs.push(`today ${i} mantra after: ${await txt('fmantra')}`);
     if (i === 0) await p.screenshot({ path: 'tests/shots/today-right.png' });
     await p.click('#fn'); await sl(20); }
@@ -68,6 +69,12 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   await p.evaluate((keys) => { const R = {}; for (const k of keys) R[k] = { n: 3, ok: 0, last: 1 }; localStorage.setItem('tp-results', JSON.stringify(R)); localStorage.removeItem('tp-today'); },
     SETS.fin.filter(d => d.idea === weak).map(d => 'fin:' + d.key));
   await go('home'); const T3 = await today(); if (!T3.keys.map(byKey).some(d => d.set === 'fin' && d.idea === weak)) errs.push('weak idea not picked: ' + weak);
+  // rook + minor results feed Today the same way: miss every drill of one imbalance and it comes in as the endgame pick
+  await p.evaluate((keys) => { const R = {}; for (const k of keys) R[k] = { n: 3, ok: 0, last: 1 }; localStorage.setItem('tp-results', JSON.stringify(R)); localStorage.removeItem('tp-today'); },
+    SETS.rm.filter(d => d.idea === 'bn').map(d => 'rm:' + d.key));
+  await go('home'); const T4 = await today(); if (!T4.keys.map(byKey).some(d => d.set === 'rm' && d.idea === 'bn')) errs.push('weak rook + minor idea not picked');
+  await go('today'); { const d = byKey(T4.keys[0]); const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.click('#fn'); await sl(20);
+    const R4 = JSON.parse(await ls('tp-results')); if (!R4[T4.keys[0]] || R4[T4.keys[0]].ok !== 1) errs.push('today result after rook + minor run ' + T4.keys[0]); }
 
   // All mode hides the mantra until the move; an idea set shows it from the start
   await go('fin-all'); if (await txt('fmantra') !== '') errs.push('all mode mantra shown');

@@ -8,7 +8,7 @@
 //   best line. Also dropped: my move is not really worse at the deeper check (<8 win% for Stockfish, same tablebase result).
 // Accepted moves: Stockfish top 3 at ms, every move within 3 win% of the best; with <=7 pieces the tablebase decides.
 const { Game } = require('../src/chess.js'); const S = require('./sf.js');
-async function check(e, c, MS) {
+async function check(e, c, MS, opts = {}) { // opts.trades: count material only after the opponent's reply, so an even trade is not a swing
   const me = c.me, fen = c.fen, playedUci = S.sanToUci(fen, c.played); const m0 = S.material(fen, me);
   const top = await e.search(fen, MS, 3);
   const afterFen = S.playLine(fen, [playedUci])[0].fen; let after = (await e.search(afterFen, MS, 1))[0];
@@ -23,10 +23,10 @@ async function check(e, c, MS) {
   if (S.material(endP.fen, me) - m0 <= -1) reasons.push('my move loses material');
   if (after.cp >= 9990) reasons.push('my move allows mate'); // mate in ≤5 moves (10 plies); longer mates come from queening and are left to the other tests
   // best move: check/capture that wins material, or mate, or material not stable
-  const bl = bestLine.slice(0, 6), gain5 = S.material(bl[Math.min(4, bl.length - 1)].fen, me) - m0;
+  const bl = bestLine.slice(0, 6), gain5 = S.material(bl[Math.min(opts.trades ? 5 : 4, bl.length - 1)].fen, me) - m0;
   if (/[x+]/.test(c.best) && gain5 >= 1) reasons.push('best move wins material by force');
   if (bestCp >= 9990) reasons.push('best line is a mate');
-  if (bl.some(x => Math.abs(S.material(x.fen, me) - m0) > 1)) reasons.push('material swings on the best line');
+  if (bl.some((x, i) => (!opts.trades || i % 2 === 1 || i === bl.length - 1) && Math.abs(S.material(x.fen, me) - m0) > 1)) reasons.push('material swings on the best line');
   // deeper check of the error itself, and the accepted moves
   if (S.pieces(fen) <= 7) { const t = S.tablebase(fen); c.check = 'tablebase';
     if (!t || !t.moves) reasons.push('no tablebase answer');

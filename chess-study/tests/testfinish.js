@@ -1,10 +1,11 @@
-// Finish it, Endgame tactics and Queen's Pawn plan drills (same view), plus the plan pages: every drill, the game move and another wrong move are refused (board unchanged, "Not that one."),
+// Finish it, Endgame tactics, Queen's Pawn plan and Rook + minor drills (same view), plus the plan pages (with the rook + minor model line and "when to trade" set): every drill, the game move and another wrong move are refused (board unchanged, "Not that one."),
 // why? shows text, the main move (or an equally good one) is accepted, link points at the game, black drills are flipped,
 // hint/show work, fingertips mode finishes with a time. Run from the project root after node scripts/build.js.
 const puppeteer = require('puppeteer'); const { Game } = require('../src/chess.js');
 const SETS = [['fin', require('../src/finish-data.js').FINISH, require('../src/finish-data.js').FINISH_IDEAS, 'fgo'],
   ['tac', require('../src/tactics-data.js').TACTICS, require('../src/tactics-data.js').TACTIC_IDEAS, 'tgo'],
-  ['qp', require('../src/qp-data.js').QP, require('../src/qp-data.js').QP_PLANS, 'qgo']];
+  ['qp', require('../src/qp-data.js').QP, require('../src/qp-data.js').QP_PLANS, 'qgo'],
+  ['rm', require('../src/rm-data.js').RM, require('../src/rm-data.js').RM_PLANS, 'rgo']];
 const U = 'file://' + process.cwd() + '/dist/two-pictures.html#'; const sl = ms => new Promise(r => setTimeout(r, ms));
 const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).moves().find(x => c(x.san) === c(san));
 (async () => {
@@ -18,7 +19,7 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   await go('home'); await p.screenshot({ path: 'tests/shots/f-home.png', fullPage: true });
   for (const [pre, FINISH, FINISH_IDEAS, goId] of SETS) {
   const pills = await p.$$eval(`#${goId} .pill`, e => e.length);
-  if (pills !== Object.keys(FINISH_IDEAS).length + 1) errs.push(pre + ' home pills ' + pills);
+  if (pills !== Object.keys(FINISH_IDEAS).length + 1 + (pre === 'rm' ? 1 : 0)) errs.push(pre + ' home pills ' + pills);
 
   // every drill, in the All set
   await go(pre + '-all');
@@ -60,17 +61,41 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   if (pre === 'tac') { await go('tac-all'); const d = FINISH[0]; const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.screenshot({ path: 'tests/shots/tac-right.png' }); }
   }
 
-  // Queen's Pawn plan pages: title, both sides' three steps, the drill button leads to that structure's drills and back
-  const { QP, QP_PLANS } = require('../src/qp-data.js');
-  for (const [k, P] of Object.entries(QP_PLANS)) { await go('home'); if (!(await p.$eval('#lib', e => e.open))) await p.click('#lib summary'); await p.click(`#qgo a[href="#plan-${k}"]`); await sl(200);
+  // Plan pages (Queen's Pawn structures, rook + minor imbalances): title, both sides' three steps, the drill button leads to that plan's drills and back
+  for (const [pre, QP, QP_PLANS, goId, ph] of [[...SETS[2], 'plan'], [...SETS[3], 'rplan']])
+  for (const [k, P] of Object.entries(QP_PLANS)) { await go('home'); if (!(await p.$eval('#lib', e => e.open))) await p.click('#lib summary'); await p.click(`#${goId} a[href="#${ph}-${k}"]`); await sl(200);
     if (await p.$eval('#pname', e => e.textContent) !== P.name) errs.push('plan title ' + k);
     const li = await p.$$eval('#pbody ol li', e => e.map(x => x.textContent)); if (li.length !== 6 || !li[0].includes(P.white[0]) || !li[5].includes(P.black[2])) errs.push('plan steps ' + k);
     if ((await p.$$('#pb .sq .pc')).length < 10) errs.push('plan board ' + k);
     if (k === 'standoff') await p.screenshot({ path: 'tests/shots/qp-plan.png', fullPage: true });
+    if (P.sides) { const h2 = await p.$$eval('#pbody h2', e => e.map(x => x.textContent)); if (h2[0] !== P.sides[0] || h2[1] !== P.sides[1] || h2[2] !== `From your games (${P.games})`) errs.push('plan sides ' + k + ' ' + h2); }
+    // rook + minor: the model line steps forward and back, the board follows it, and the end leaves "next" off
+    if (P.model) { const M = P.model; if (await p.$eval('#pmsay', e => e.textContent) !== M.say) errs.push('model text ' + k);
+      const g = new Game(M.fen); for (const x of M.line) g.move(g.moves().find(y => c(y.san) === c(x)));
+      for (let i = 0; i < M.line.length; i++) await p.click('#pmn');
+      const board = await p.evaluate(() => [...document.querySelectorAll('#pb .sq')].map(s => s.dataset.i + (s.querySelector('.pc') ? s.querySelector('.pc').textContent : '')).sort().join());
+      const n0 = await p.$$eval('#pb .sq .pc', e => e.length), want = g.b.filter(Boolean).length; if (n0 !== want) errs.push(`model end board ${k}: ${n0} pieces, want ${want}`);
+      if (!(await p.$eval('#pmn', e => e.disabled))) errs.push('model next not off at the end ' + k);
+      if ((await p.$$eval('#pmv b', e => e.length)) !== M.line.length) errs.push('model line marks ' + k);
+      await p.click('#pmb'); if ((await p.$$eval('#pmv b', e => e.length)) !== M.line.length - 1) errs.push('model back ' + k);
+      if (await p.$eval('#pml', e => e.href) !== M.link) errs.push('model link ' + k);
+      if (k === 'pawnup') await p.screenshot({ path: 'tests/shots/rm-plan.png', fullPage: true }); }
+    else if (await p.$eval('#pmodel', e => e.style.display) !== 'none') errs.push('qp plan shows a model ' + k);
     await p.click('#pgo'); await sl(250); const n = QP.filter(d => d.idea === k).length;
     if (!(await p.$eval('#fname', e => e.textContent)).endsWith(`1/${n}`)) errs.push('plan drills ' + k);
-    if (await p.$eval('#fback', e => e.getAttribute('href')) !== '#plan-' + k) errs.push('drill back link ' + k);
+    if (await p.$eval('#fback', e => e.getAttribute('href')) !== `#${ph}-${k}`) errs.push('drill back link ' + k);
     await p.click('#fback'); await sl(200); if (!(await p.$eval('#v-plan', e => e.classList.contains('on')))) errs.push('back to plan ' + k); }
+
+  // "when to trade": every trade-decision drill across the imbalances, idea hidden until the move, back goes home
+  { const RM = SETS[3][1], RP = SETS[3][2], T = RM.filter(d => d.trade); await go('home'); if (!(await p.$eval('#lib', e => e.open))) await p.click('#lib summary');
+    await p.click('#rgo a[href="#rm-trade"]'); await sl(250);
+    if (await p.$eval('#fname', e => e.textContent) !== `When to trade · 1/${T.length}`) errs.push('trade set ' + await p.$eval('#fname', e => e.textContent));
+    if (new Set(T.map(d => d.idea)).size !== Object.keys(RP).length) errs.push('trade drills miss an imbalance');
+    if (await p.$eval('#fmantra', e => e.textContent) !== '') errs.push('trade set shows the idea before the move');
+    if (await p.$eval('#fback', e => e.getAttribute('href')) !== '#home') errs.push('trade back link');
+    const d = T[0], m = mv(d.fen, d.m); await tap(m.from, m.to);
+    if (await p.$eval('#fmantra', e => e.textContent) !== RP[d.idea].name + '. ' + RP[d.idea].mantra) errs.push('trade set idea after the move');
+    await p.screenshot({ path: 'tests/shots/rm-trade.png' }); }
 
   await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]); await go('plan-iqp'); await p.screenshot({ path: 'tests/shots/qp-dark.png', fullPage: true }); await go('fin-all'); await p.screenshot({ path: 'tests/shots/f-dark.png' });
   const sw = await p.evaluate(() => document.documentElement.scrollWidth); if (sw > 390) errs.push('overflow ' + sw);
