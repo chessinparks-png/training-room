@@ -51,6 +51,7 @@ button.big{background:var(--card);color:var(--ink);font-size:17px;padding:0 22px
 button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .stat{font-size:clamp(40px,12vw,60px);font-weight:700;line-height:1}
 .fgame{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:15px}
+.plan h2{font-size:20px;margin:26px 0 8px;font-weight:700}.plan ol{margin:0;padding-left:20px;color:var(--mute)}.plan li{margin:0 0 10px}.plan li b{color:var(--ink,inherit);font-weight:600}.plan .rules{list-style:none;padding:0}
 .st{margin:0 0 26px}.st p{margin:6px 0 0;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.sq.good,.sq.no .pc{animation:none}}
 </style></head><body><main>
@@ -65,6 +66,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
   <div class="go" id="fgo"></div></div>
  <div class="pic"><div class="mini board" id="m4"></div><h2>Endgame tactics</h2><p>Optional. The tactical moments from your endings, against the clock.</p>
   <div class="go" id="tgo"></div></div>
+ <div class="pic"><div class="mini board" id="m5"></div><h2>Queen's Pawn plans</h2><p>Your d4 games, moves 15 to 25. What each structure asks for, then find the plan move.</p>
+  <div class="go" id="qgo"></div></div>
  <div class="links"><a href="#which">Which picture?</a><a href="#games">Your games</a></div>
 </section>
 <section class="view" id="v-lesson">
@@ -73,8 +76,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
  <p class="say" id="say"></p><p class="deep" id="deep"></p><p class="mantra" id="mantra"></p>
  <div class="row"><button id="bw">why?</button><button id="bh">hint</button><button id="bs">show</button><button id="bb">back</button><button id="br">again</button><button id="bf">fingertips</button></div>
 </section>
+<section class="view" id="v-plan">
+ <div class="top"><a href="#home">← Two pictures</a><span></span><span></span></div>
+ <h1 id="pname" style="font-size:32px"></h1><p class="sub" id="plook"></p>
+ <div class="board" id="pb"></div><p class="mantra" id="pmantra" style="margin-top:14px"></p>
+ <div class="plan" id="pbody"></div>
+ <div class="row"><a class="pill" id="pgo" style="background:var(--card);margin-top:8px">Find the plan move</a></div>
+</section>
 <section class="view" id="v-fin">
- <div class="top"><a href="#home">← Two pictures</a><span id="fname"></span><span class="clock" id="fclock"></span></div>
+ <div class="top"><a href="#home" id="fback">← Two pictures</a><span id="fname"></span><span class="clock" id="fclock"></span></div>
  <div class="board" id="fb"></div>
  <p class="say" id="fsay"></p><p class="deep" id="fdeep"></p><p class="mantra" id="fmantra"></p>
  <div class="row"><button id="fw">why?</button><button id="fh">hint</button><button id="fs">show</button><button id="fn">next</button><button id="fa">again</button><button id="ff">fingertips</button></div>
@@ -101,6 +111,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <script>/*ZEN*/</script>
 <script>/*FINISH*/</script>
 <script>/*TACTICS*/</script>
+<script>/*QP*/</script>
 <script>
 {
 const G=MiniChess.Game,$=id=>document.getElementById(id);
@@ -154,20 +165,21 @@ $('lb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||!Z||
 $('bw').onclick=()=>{deep=deep?'':(window._why||'');rend();};
 
 /* finish it: one quiet move per position, from my own endings */
-const SETS={fin:{drills:FINISH,ideas:FINISH_IDEAS,title:'Finish it',clock:false,go:'fgo',mini:'m3'},tac:{drills:TACTICS,ideas:TACTIC_IDEAS,title:'Endgame tactics',clock:true,go:'tgo',mini:'m4'}};
-for(const [pre,S] of Object.entries(SETS)){$(S.go).innerHTML=Object.entries(S.ideas).map(([k,v])=>`<a class="pill" href="#${pre}-${k}">${esc(v.name)}</a>`).join('')+`<a class="pill" href="#${pre}-all">All of them</a>`;
+const SETS={fin:{drills:FINISH,ideas:FINISH_IDEAS,title:'Finish it',clock:false,go:'fgo',mini:'m3'},tac:{drills:TACTICS,ideas:TACTIC_IDEAS,title:'Endgame tactics',clock:true,go:'tgo',mini:'m4'},
+ qp:{drills:QP,ideas:QP_PLANS,title:'Queen\'s Pawn plans',clock:false,go:'qgo',mini:'m5',plan:true}};
+for(const [pre,S] of Object.entries(SETS)){$(S.go).innerHTML=Object.entries(S.ideas).map(([k,v])=>`<a class="pill" href="#${S.plan?'plan':pre}-${k}">${esc(v.name)}</a>`).join('')+`<a class="pill" href="#${pre}-all">${S.plan?'All drills':'All of them'}</a>`;
  draw($(S.mini),new G(S.drills[0].fen),{mini:1,flip:S.drills[0].side==='b'});}
 let SRC=SETS.fin,spre='fin';
 let FS=[],fset='',fi=0,fg,fsel=-1,flast=null,fgood=-1,fno=-1,fhint=-1,fsolved=false,fline='',fdeep='',fwhy='',ffast=false,ft0=0,ftick=null,fmiss=0,ftok=0;
 const fd=()=>FS[fi];
-function fstart(set,pre){if(pre){spre=pre;SRC=SETS[pre];}ftok++;fset=set;FS=set==='all'?SRC.drills.slice():SRC.drills.filter(d=>d.idea===set);fi=0;fmiss=0;clearInterval(ftick);$('fclock').textContent='';
+function fstart(set,pre){if(pre){spre=pre;SRC=SETS[pre];}$('fback').href=SRC.plan&&set!=='all'?'#plan-'+set:'#home';$('fback').textContent=SRC.plan&&set!=='all'?'← The plan':'← Two pictures';ftok++;fset=set;FS=set==='all'?SRC.drills.slice():SRC.drills.filter(d=>d.idea===set);fi=0;fmiss=0;clearInterval(ftick);$('fclock').textContent='';
  if(ffast||SRC.clock){ft0=Date.now();ftick=setInterval(()=>{$('fclock').textContent=Math.floor((Date.now()-ft0)/1000)+'s'},250);}
  fload();}
 function fload(){const d=fd();fg=new G(d.fen);fsel=-1;flast=null;fgood=-1;fno=-1;fhint=-1;fsolved=false;fdeep='';fwhy='';
  fline=`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.side==='w'?'White':'Black'} to move.`;
  const a=$('flink');a.href=d.link;a.textContent='Open the game ↗';frend();}
 function fend(){clearInterval(ftick);fsolved=true;
- if(ffast||SRC.clock){const sec=Math.round((Date.now()-ft0)/1000),k=(spre==='fin'?'fbest-':'tbest-')+fset+(ffast?'':'-calm'),b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
+ if(ffast||SRC.clock){const sec=Math.round((Date.now()-ft0)/1000),k={fin:'fbest-',tac:'tbest-',qp:'qbest-'}[spre]+fset+(ffast?'':'-calm'),b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
   fline=`Done in ${sec}s`+(fmiss?`, ${fmiss} miss${fmiss>1?'es':''}`:'')+'.'+(b?` Best ${Math.min(b,sec)}s.`:'');}
  else fline='That\'s the set. Again tomorrow.';fi=FS.length;frend();}
 function fnext(){if(fi+1>=FS.length){fend();return;}fi++;fload();}
@@ -197,6 +209,13 @@ $('fn').onclick=()=>fnext();
 $('fa').onclick=()=>fstart(fset);
 $('ff').onclick=()=>{ffast=!ffast;fstart(fset);};
 
+/* queen's pawn plans: one page per structure (Silman: imbalances, side, dream), then its drills */
+function plan(k){const P=QP_PLANS[k],d=QP.find(x=>x.idea===k);$('pname').textContent=P.name;$('plook').textContent=P.look;$('pmantra').textContent=P.mantra;
+ draw($('pb'),new G(d.fen),{flip:d.side==='b'});
+ const steps=a=>'<ol>'+['What\'s different','Where to play','The dream'].map((t,i)=>`<li><b>${t}.</b> ${esc(a[i])}</li>`).join('')+'</ol>';
+ $('pbody').innerHTML=`<h2>You (White)</h2>${steps(P.white)}<h2>Them</h2>${steps(P.black)}<h2>From your games</h2><ul class="rules">${P.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+ const n=QP.filter(x=>x.idea===k).length;$('pgo').href='#qp-'+k;$('pgo').textContent=`Find the plan move (${n})`;}
+
 /* which picture */
 let wi=0,wa=null;
 function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$('wn').textContent=`${wi+1} / ${PICS.length}`;
@@ -209,7 +228,8 @@ function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$
 /* routing */
 function route(){const h=(location.hash||'#home').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
  if(ZEN.some(z=>z.id===h)){$('v-lesson').classList.add('on');window._why='';start(h);}
- else if(/^(fin|tac)-/.test(h)&&(h.slice(4)==='all'||SETS[h.slice(0,3)].ideas[h.slice(4)])){$('v-fin').classList.add('on');fstart(h.slice(4),h.slice(0,3));}
+ else if(/^(fin|tac|qp)-./.test(h)&&(()=>{const [p,k]=[h.split('-')[0],h.slice(h.indexOf('-')+1)];return k==='all'||SETS[p].ideas[k];})()){$('v-fin').classList.add('on');fstart(h.slice(h.indexOf('-')+1),h.split('-')[0]);}
+ else if(/^plan-/.test(h)&&QP_PLANS[h.slice(5)]){$('v-plan').classList.add('on');plan(h.slice(5));}
  else if(h==='which'){$('v-which').classList.add('on');which();}
  else if(h==='games'){$('v-games').classList.add('on');}
  else{$('v-home').classList.add('on');tok++;ftok++;clearInterval(tick);clearInterval(ftick);}

@@ -12,7 +12,7 @@
 // Accepted moves: Stockfish top-3 at ms per position, every move within 3 win% of the best; with ≤7 pieces the
 // tablebase decides instead: every move that keeps the best result.
 const fs = require('fs'); const { Game } = require('../src/chess.js');
-const S = require('./sf.js');
+const S = require('./sf.js'); const { check, summarize } = require('./drillcheck.js');
 const MS = +process.argv[2] || 1000, OUT = 'analysis/finish_candidates.json';
 const ev = JSON.parse(fs.readFileSync('analysis/evals.json', 'utf8')).games;
 const tbg = Object.fromEntries(JSON.parse(fs.readFileSync('analysis/tablebase_games.json', 'utf8')).games.map(r => [r.link, r]));
@@ -38,41 +38,11 @@ console.log(`${list.length} candidate positions`);
 (async () => {
   const pool = await S.pool(4); let n = 0;
   await S.runAll(pool, list, async (e, c) => {
-    const me = c.me, fen = c.fen, playedUci = S.sanToUci(fen, c.played); const m0 = S.material(fen, me);
-    const top = await e.search(fen, MS, 3);
-    const afterFen = S.playLine(fen, [playedUci])[0].fen; let after = (await e.search(afterFen, MS, 1))[0];
-    if (!after) { const ag = new Game(afterFen); const mated = ag.inCheck(); after = { cp: mated ? -10000 : 0, pv: [] }; c.stalemate = !mated; }
-    const playedCp = -after.cp, bestCp = top[0].cp; c.bestCp = bestCp; c.playedCp = playedCp; c.depth = top[0].depth;
-    const bestLine = S.playLine(fen, top[0].pv); c.best = bestLine[0].san; c.bestLine = bestLine.slice(0, 8).map(x => x.san);
-    const replyLine = S.playLine(afterFen, after.pv); c.replyLine = replyLine.slice(0, 8).map(x => x.san);
-    c.lines = top.map(t => ({ san: S.uciToSan(fen, t.uci), cp: t.cp, line: S.playLine(fen, t.pv).slice(0, 6).map(x => x.san) }));
-    const reasons = [];
-    // my move loses material within the reply + 3 half-moves, or allows mate
-    const pl = [{ fen: afterFen }, ...replyLine]; const endP = pl[Math.min(4, pl.length - 1)];
-    if (S.material(endP.fen, me) - m0 <= -1) reasons.push('my move loses material');
-    if (after.cp >= 9990) reasons.push('my move allows mate'); // mate in ≤5 moves (10 plies); longer mates come from queening and are left to the other tests
-    // best move: check/capture that wins material, or mate, or material not stable
-    const bl = bestLine.slice(0, 6), gain5 = S.material(bl[Math.min(4, bl.length - 1)].fen, me) - m0;
-    if (/[x+]/.test(c.best) && gain5 >= 1) reasons.push('best move wins material by force');
-    if (bestCp >= 9990) reasons.push('best line is a mate');
-    if (bl.some(x => Math.abs(S.material(x.fen, me) - m0) > 1)) reasons.push('material swings on the best line');
-    // deeper check of the error itself, and the accepted moves
-    if (S.pieces(fen) <= 7) { const t = S.tablebase(fen); c.check = 'tablebase';
-      if (!t || !t.moves) reasons.push('no tablebase answer');
-      else { const res = t.moves.map(m => ({ san: m.san, r: S.moverResult(m.category), dtz: m.dtz }));
-        const rank = { W: 2, D: 1, L: 0 }; const bestR = res[0].r; const pr = res.find(m => m.san.replace(/[+#]/g, '') === c.played.replace(/[+#]/g, ''));
-        c.tbBest = bestR; c.tbPlayed = pr && pr.r; c.accept = res.filter(m => m.r === bestR).map(m => m.san); c.tbMain = res[0].san;
-        if (!pr || rank[pr.r] >= rank[bestR]) reasons.push('my move keeps the tablebase result'); } }
-    else { c.check = 'stockfish ' + MS + ' ms, top 3';
-      const wb = S.wp(bestCp); c.accept = top.filter(t => S.wp(t.cp) >= wb - 3).map(t => S.uciToSan(fen, t.uci));
-      if (wb - S.wp(playedCp) < 8 || c.accept.some(s => s.replace(/[+#]/g, '') === c.played.replace(/[+#]/g, ''))) reasons.push('not really worse at the deeper check'); }
-    c.filtered = reasons; c.kept = reasons.length === 0;
+    await check(e, c, MS);
     if (++n % 20 === 0) console.log(`${n}/${list.length}`);
   });
   pool.forEach(e => e.quit());
-  const kept = list.filter(c => c.kept), why = {}; for (const c of list) for (const r of c.filtered) why[r] = (why[r] || 0) + 1;
-  const tactical = list.filter(c => c.filtered.some(r => /material|mate/.test(r))).length;
-  const summary = { candidates: list.length, kept: kept.length, filteredAsTactical: tactical, filteredOther: list.length - kept.length - tactical, reasons: why };
+  const summary = summarize(list);
   fs.writeFileSync(OUT, JSON.stringify({ meta: { generated: new Date().toISOString(), ms: MS, summary }, positions: list }, null, 1));
   console.log(summary);
 })();

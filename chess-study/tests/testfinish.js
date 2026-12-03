@@ -1,9 +1,10 @@
-// Finish it and Endgame tactics drills (same view): every drill, the game move and another wrong move are refused (board unchanged, "Not that one."),
+// Finish it, Endgame tactics and Queen's Pawn plan drills (same view), plus the plan pages: every drill, the game move and another wrong move are refused (board unchanged, "Not that one."),
 // why? shows text, the main move (or an equally good one) is accepted, link points at the game, black drills are flipped,
 // hint/show work, fingertips mode finishes with a time. Run from the project root after node scripts/build.js.
 const puppeteer = require('puppeteer'); const { Game } = require('../src/chess.js');
 const SETS = [['fin', require('../src/finish-data.js').FINISH, require('../src/finish-data.js').FINISH_IDEAS, 'fgo'],
-  ['tac', require('../src/tactics-data.js').TACTICS, require('../src/tactics-data.js').TACTIC_IDEAS, 'tgo']];
+  ['tac', require('../src/tactics-data.js').TACTICS, require('../src/tactics-data.js').TACTIC_IDEAS, 'tgo'],
+  ['qp', require('../src/qp-data.js').QP, require('../src/qp-data.js').QP_PLANS, 'qgo']];
 const U = 'file://' + process.cwd() + '/dist/two-pictures.html#'; const sl = ms => new Promise(r => setTimeout(r, ms));
 const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).moves().find(x => c(x.san) === c(san));
 (async () => {
@@ -59,7 +60,19 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   if (pre === 'tac') { await go('tac-all'); const d = FINISH[0]; const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.screenshot({ path: 'tests/shots/tac-right.png' }); }
   }
 
-  await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]); await go('fin-all'); await p.screenshot({ path: 'tests/shots/f-dark.png' });
+  // Queen's Pawn plan pages: title, both sides' three steps, the drill button leads to that structure's drills and back
+  const { QP, QP_PLANS } = require('../src/qp-data.js');
+  for (const [k, P] of Object.entries(QP_PLANS)) { await go('home'); await p.click(`#qgo a[href="#plan-${k}"]`); await sl(200);
+    if (await p.$eval('#pname', e => e.textContent) !== P.name) errs.push('plan title ' + k);
+    const li = await p.$$eval('#pbody ol li', e => e.map(x => x.textContent)); if (li.length !== 6 || !li[0].includes(P.white[0]) || !li[5].includes(P.black[2])) errs.push('plan steps ' + k);
+    if ((await p.$$('#pb .sq .pc')).length < 10) errs.push('plan board ' + k);
+    if (k === 'standoff') await p.screenshot({ path: 'tests/shots/qp-plan.png', fullPage: true });
+    await p.click('#pgo'); await sl(250); const n = QP.filter(d => d.idea === k).length;
+    if (!(await p.$eval('#fname', e => e.textContent)).endsWith(`1/${n}`)) errs.push('plan drills ' + k);
+    if (await p.$eval('#fback', e => e.getAttribute('href')) !== '#plan-' + k) errs.push('drill back link ' + k);
+    await p.click('#fback'); await sl(200); if (!(await p.$eval('#v-plan', e => e.classList.contains('on')))) errs.push('back to plan ' + k); }
+
+  await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]); await go('plan-iqp'); await p.screenshot({ path: 'tests/shots/qp-dark.png', fullPage: true }); await go('fin-all'); await p.screenshot({ path: 'tests/shots/f-dark.png' });
   const sw = await p.evaluate(() => document.documentElement.scrollWidth); if (sw > 390) errs.push('overflow ' + sw);
   console.log(errs.join('\n') || `no errors (${SETS.map(x => x[0] + ' ' + x[1].length).join(', ')} drills)`); await b.close(); if (errs.length) process.exitCode = 1;
 })();

@@ -21,6 +21,9 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `src/finish-data.js` | **Generated** "Finish it" drills (46) from my own endings. Do not edit: the text lives in `scripts/finish-text.js`. |
 | `scripts/finish-text.js` | **Hand-written** drill text, idea tags and hand review (`tactic:` moves a position to Endgame tactics, `drop:` leaves it out), keyed by game id + ply. The main move is the one the shown line opens with and must be in the checked accepted set. |
 | `src/tactics-data.js` | **Generated** optional "Endgame tactics" set (56) by `scripts/tacticsbuild.js` from the positions the filter set aside. Text built from the stored lines only. Clock always on. |
+| `src/qp-data.js` | **Generated** Queen's Pawn plans (Part B) by `scripts/qpbuild.js`: one plan page per structure (`#plan-<structure>`) and 19 "find the plan move" drills (`#qp-<structure>`, `#qp-all`). Do not edit. |
+| `scripts/qp-text.js` | **Hand-written** plans (Silman: what's different, where to play, the dream; for both sides, plus rules from my games) and drill text, keyed by game id + ply. Only positions listed here become drills. |
+| `scripts/qpcollect.js` | Part B candidates: Queen's Pawn as White, my moves 15–25 that cost ≥10 win%, labelled with the `omap.js` structure, run through the same filter → `analysis/qp_candidates.json`. `scripts/drillcheck.js` holds the shared filter and re-check (also used by `finishit.js`). |
 | `scripts/annotate.js` | Stockfish over every game (100 ms/position) → `analysis/evals.json`: eval per ply, turning move, eval at endgame entry. Resumable (saves every 5 games, skips done games). |
 | `scripts/tablebase.js` | Lichess tablebase for every ≤7-piece position → `analysis/tablebase_games.json` (+ `tablebase_cache.json`). `--report` rebuilds without network. |
 | `scripts/evalsummary.js` | `analysis/eval_summary.json`: scores by entry eval, turning-move phase, tablebase errors, per opening group. |
@@ -32,8 +35,8 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 Build: `node scripts/build.js`. Check: `npm test` (validate, then all Puppeteer tests incl. `tests/testfinish.js`).
 In the cloud container: `apt-get install stockfish` (native, at /usr/games/stockfish), `PUPPETEER_SKIP_DOWNLOAD=1 npm i`,
 and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
-Rebuild the drills: `node scripts/finishbuild.js && node scripts/tacticsbuild.js && node scripts/build.js` (no engine).
-Only re-run `node scripts/finishit.js 1000` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
+Rebuild the drills: `node scripts/finishbuild.js && node scripts/tacticsbuild.js && node scripts/qpbuild.js && node scripts/build.js` (no engine).
+Only re-run `node scripts/finishit.js 1000` or `node scripts/qpcollect.js 1000` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
 top-3 set can shift. `validate.js` then flags every hand-written line or verdict that no longer matches; fix the text.
 Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Opening to Endgame") but the source of truth is now this folder.
 
@@ -76,7 +79,9 @@ Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Op
 ## Next: what to build (priority order)
 0. Done: Stockfish annotation (step 1) and Part A of step 2/3: "Finish it" drills in Two Pictures (`#fin-<idea>`, `#fin-all`), with fingertips mode,
    hand-written text (rook ideas first), and the optional Endgame tactics set (`#tac-<motif>`, `#tac-all`).
-   Next is Part B: Queen's Pawn middlegame lessons (moves 15–25 where the eval slid), by structure, same technical-only filter.
+   Part B done too: Queen's Pawn plans (`#plan-<structure>`), 334 positions → 233 tactical, 7 not real errors, 94 kept → 19 hand-picked
+   drills (standoff 5, fluid 4, locked 4, open 4, isolated d-pawn 2: only 3 IQP positions passed and one was really a tactic).
+   Waiting on: my list of tag fixes for Finish it. Then King's Indian as Black (locked center) the same way.
 1. **Add Stockfish** (e.g. `brew install stockfish` or the npm `stockfish` package) and annotate every game:
    eval per move, the move where the eval swung, and the eval at endgame entry. Cache results in `analysis/`.
    Use tablebase (≤7 pieces) where possible; Stockfish otherwise.
