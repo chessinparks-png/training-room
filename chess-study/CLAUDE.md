@@ -18,11 +18,19 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `src/full-lessons.html` → `dist/full-lessons.html` | Older, wordier version with the map, rules lists, quiz and stats table. Kept for reference. |
 | `src/omap.html` → `dist/opening-map.html` | **Opening → Endgame map**: per opening, the structures at move 15 and the endgames reached, with scores and example positions. |
 | `scripts/` | Game analysis: `sortgames.js` + `classify.js` (rook endings), `eg.js` (all endgames vs overall), `omap.js` + `omapdata.js` (opening map data), `validate.js` (every lesson move legal), `build.js` (inline everything into `dist/`). |
+| `src/finish-data.js` | **Generated** "Finish it" drills (47) from my own endings. Do not edit by hand: edit `scripts/finishbuild.js`. |
+| `scripts/annotate.js` | Stockfish over every game (100 ms/position) → `analysis/evals.json`: eval per ply, turning move, eval at endgame entry. Resumable (saves every 5 games, skips done games). |
+| `scripts/tablebase.js` | Lichess tablebase for every ≤7-piece position → `analysis/tablebase_games.json` (+ `tablebase_cache.json`). `--report` rebuilds without network. |
+| `scripts/evalsummary.js` | `analysis/eval_summary.json`: scores by entry eval, turning-move phase, tablebase errors, per opening group. |
+| `scripts/finishit.js` + `finishbuild.js` | Finish it drills: collect candidates, technical-only filter, re-check (Stockfish 1 s top 3, or tablebase ≤7), then tag by idea and write `src/finish-data.js`. `scripts/sf.js` is the shared engine/tablebase helper. |
 | `tests/` | Puppeteer tests that play every lesson, every wrong/alternative move, buttons, both modes. Need `npm i puppeteer`. Paths assume you run from the project root. |
 | `analysis/` | JSON outputs of the scripts. |
 | `data/games-*.pgn` | My 1,165 Chess.com games (almost all 3+2 blitz), white and black. |
 
-Build: `node scripts/build.js`. Check: `node scripts/validate.js` then the tests.
+Build: `node scripts/build.js`. Check: `npm test` (validate, then all Puppeteer tests incl. `tests/testfinish.js`).
+In the cloud container: `apt-get install stockfish` (native, at /usr/games/stockfish), `PUPPETEER_SKIP_DOWNLOAD=1 npm i`,
+and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
+Rebuild the drills: `node scripts/finishit.js 1000 && node scripts/finishbuild.js && node scripts/build.js`.
 Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Opening to Endgame") but the source of truth is now this folder.
 
 ## Rules that must not break
@@ -35,6 +43,11 @@ Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Op
   (Re1+ instead of the slightly longer ...Kg6, noted in the text on purpose).
 - Explanations: one casual line shown, longer reason behind "why?". Wrong moves: piece shakes back, "Not that one."
   No scores or red X's. Keep the voice plain and kind.
+- **Finish it drills are technical only.** A position is dropped if my move loses ≥1 pawn of material by the end of the
+  opponent's best reply + 3 half-moves or allows mate, if the best move is a check/capture that wins material, if the best
+  line is a mate, or if material moves by more than a pawn in its first 6 half-moves. Kept positions are re-checked
+  (Stockfish 1 s, top 3; tablebase with ≤7 pieces) and every move within 3 win% (or the same tablebase result) is accepted.
+  My game move is never accepted. Drills are grouped by idea, not by game. Texts are built from checked lines, not memory.
 - Design: one centered column, stone/sage palette, Figtree, board is the picture. Mobile first (I use the phone app).
 
 ## What the data says (so far, no engine)
@@ -45,7 +58,16 @@ Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Op
   King's Indian as Black 35% (locked center 31%). English as Black 28%.
 - Structure labels in `omap.js` are rough (d4–d5 standoff, locked center, open center, isolated d-pawn, fluid).
 
+## What the engine says (Stockfish 16, 100 ms/position; tablebase ≤7 pieces)
+- Endgame score by eval at entry: winning 74%, level 43%, losing 10%. Losses mostly turn in the middlegame (359), then opening (160), then endgame (74).
+- Queen's Pawn as White: +0.49 at move 15, +0.23 at move 25, −0.12 at endgame entry; endgames 32%.
+  Winning endgames only 56% (12–4–9, 7 of the 9 losses on time) vs 81% in other White openings and as Black.
+  Level 35%. Rook endings start at −0.4 and score 17%. Tablebase: won 7-piece positions 6–3–2, drawn ones 0–5–5; 16 tablebase errors by me.
+- King's Indian as Black: already −0.69 at move 15, losses turn in the middlegame (30 of 36).
+
 ## Next: what to build (priority order)
+0. Done: Stockfish annotation (step 1) and Part A of step 2/3: "Finish it" drills in Two Pictures (`#fin-<idea>`, `#fin-all`), with fingertips mode.
+   Next is Part B: Queen's Pawn middlegame lessons (moves 15–25 where the eval slid), by structure, same technical-only filter.
 1. **Add Stockfish** (e.g. `brew install stockfish` or the npm `stockfish` package) and annotate every game:
    eval per move, the move where the eval swung, and the eval at endgame entry. Cache results in `analysis/`.
    Use tablebase (≤7 pieces) where possible; Stockfish otherwise.

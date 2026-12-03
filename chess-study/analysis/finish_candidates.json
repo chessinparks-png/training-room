@@ -1,0 +1,9886 @@
+{
+ "meta": {
+  "generated": "2026-12-03T04:22:32.126Z",
+  "ms": 1000,
+  "summary": {
+   "candidates": 112,
+   "kept": 47,
+   "filteredAsTactical": 63,
+   "filteredOther": 2,
+   "reasons": {
+    "my move loses material": 26,
+    "my move allows mate": 10,
+    "material swings on the best line": 28,
+    "not really worse at the deeper check": 3,
+    "best move wins material by force": 15,
+    "my move keeps the tablebase result": 3,
+    "best line is a mate": 6
+   }
+  }
+ },
+ "positions": [
+  {
+   "key": "https://www.chess.com/game/live/184676974990#125",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "DarklordWauron",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 375,
+   "ply": 125,
+   "moveNo": "63.",
+   "played": "Kc3",
+   "fen": "8/8/8/8/3K1p2/3RrP2/3N1k2/8 w - - 7 63",
+   "sources": [
+    "tablebase error",
+    "winning endgame not won"
+   ],
+   "bestCp": 279,
+   "playedCp": 0,
+   "depth": 19,
+   "best": "Kc4",
+   "bestLine": [
+    "Kc4",
+    "Kg3",
+    "Rd4",
+    "Ra3",
+    "Rd3",
+    "Ra7",
+    "Ne4+",
+    "Kg2"
+   ],
+   "replyLine": [
+    "Ke2",
+    "Rxe3+",
+    "fxe3",
+    "Nc4",
+    "Kxf3",
+    "Nxe3",
+    "Ke4",
+    "Kc4"
+   ],
+   "lines": [
+    {
+     "san": "Kc4",
+     "cp": 279,
+     "line": [
+      "Kc4",
+      "Kg3",
+      "Rd4",
+      "Ra3",
+      "Rd3",
+      "Ra7"
+     ]
+    },
+    {
+     "san": "Rc3",
+     "cp": 25,
+     "line": [
+      "Rc3",
+      "Ke2",
+      "Rc2",
+      "Re7",
+      "Ra2",
+      "Re8"
+     ]
+    },
+    {
+     "san": "Ne4+",
+     "cp": 0,
+     "line": [
+      "Ne4+",
+      "Kxf3",
+      "Rxe3+",
+      "fxe3",
+      "Ng5+",
+      "Kf2"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "D",
+   "accept": [
+    "Kc4"
+   ],
+   "tbMain": "Kc4",
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184877711414#133",
+   "link": "https://www.chess.com/game/live/184877711414",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "pirayan",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": -73,
+   "ply": 133,
+   "moveNo": "67.",
+   "played": "Ke3",
+   "fen": "8/6k1/4p3/4P3/r4K2/7R/7p/8 w - - 14 67",
+   "sources": [
+    "tablebase error"
+   ],
+   "bestCp": -4,
+   "playedCp": -9993,
+   "depth": 31,
+   "best": "Kg3",
+   "bestLine": [
+    "Kg3",
+    "Ra2",
+    "Kf4",
+    "Rg2",
+    "Kf3",
+    "Rc2",
+    "Kf4",
+    "Kf7"
+   ],
+   "replyLine": [
+    "Ra3+",
+    "Kd4",
+    "Rxh3",
+    "Kc5",
+    "h1=Q",
+    "Kd6",
+    "Qb7",
+    "Kxe6"
+   ],
+   "lines": [
+    {
+     "san": "Kg3",
+     "cp": -4,
+     "line": [
+      "Kg3",
+      "Ra2",
+      "Kf4",
+      "Rg2",
+      "Kf3",
+      "Rc2"
+     ]
+    },
+    {
+     "san": "Kg5",
+     "cp": -5,
+     "line": [
+      "Kg5",
+      "Ra2",
+      "Kf4",
+      "Rg2",
+      "Kf3",
+      "Rc2"
+     ]
+    },
+    {
+     "san": "Kf3",
+     "cp": -9988,
+     "line": [
+      "Kf3",
+      "Ra3+",
+      "Kg2",
+      "Rxh3",
+      "Kxh3",
+      "h1=Q+"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Kg3",
+    "Kg5"
+   ],
+   "tbMain": "Kg3",
+   "filtered": [
+    "my move loses material",
+    "my move allows mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174298593994#103",
+   "link": "https://www.chess.com/game/live/174298593994",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "tatopdm",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": -12,
+   "ply": 103,
+   "moveNo": "52.",
+   "played": "Kc1",
+   "fen": "7R/7P/1p6/8/1k6/1p6/7r/1K6 w - - 2 52",
+   "sources": [
+    "tablebase error",
+    "level endgame lost"
+   ],
+   "bestCp": 0,
+   "playedCp": -9996,
+   "depth": 29,
+   "best": "Rb8",
+   "bestLine": [
+    "Rb8",
+    "Rxh7",
+    "Rxb6+",
+    "Kc3",
+    "Rc6+",
+    "Kd4",
+    "Rd6+",
+    "Ke5"
+   ],
+   "replyLine": [
+    "b2+",
+    "Kb1",
+    "Kb3",
+    "Rg8",
+    "Rh1+",
+    "Rg1",
+    "Rxg1#"
+   ],
+   "lines": [
+    {
+     "san": "Rb8",
+     "cp": 0,
+     "line": [
+      "Rb8",
+      "Rxh7",
+      "Rxb6+",
+      "Kc3",
+      "Rc6+",
+      "Kd4"
+     ]
+    },
+    {
+     "san": "Ka1",
+     "cp": 0,
+     "line": [
+      "Ka1",
+      "Rh1+",
+      "Kb2",
+      "b5",
+      "Rb8",
+      "Rh2+"
+     ]
+    },
+    {
+     "san": "Rf8",
+     "cp": 0,
+     "line": [
+      "Rf8",
+      "Rxh7",
+      "Rb8",
+      "Rh1+",
+      "Kb2",
+      "Rh2+"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Ra8",
+    "Rb8",
+    "Rc8",
+    "Rd8",
+    "Re8",
+    "Rf8",
+    "Rg8",
+    "Ka1"
+   ],
+   "tbMain": "Ra8",
+   "filtered": [
+    "my move allows mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174298593994#121",
+   "link": "https://www.chess.com/game/live/174298593994",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "tatopdm",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": -12,
+   "ply": 121,
+   "moveNo": "61.",
+   "played": "Rb8",
+   "fen": "7R/7P/8/8/2K5/1p6/1k5r/8 w - - 0 61",
+   "sources": [
+    "tablebase error",
+    "level endgame lost"
+   ],
+   "bestCp": 0,
+   "playedCp": -503,
+   "depth": 28,
+   "best": "Kd5",
+   "bestLine": [
+    "Kd5",
+    "Kc3",
+    "Rc8+",
+    "Kd3",
+    "Rb8",
+    "Rh5+",
+    "Ke6",
+    "Kc3"
+   ],
+   "replyLine": [
+    "Rh4+",
+    "Kd5",
+    "Rxh7",
+    "Rxb3+",
+    "Kxb3",
+    "Ke6",
+    "Kc2",
+    "Kf6"
+   ],
+   "lines": [
+    {
+     "san": "Kd5",
+     "cp": 0,
+     "line": [
+      "Kd5",
+      "Kc3",
+      "Rc8+",
+      "Kd3",
+      "Rb8",
+      "Rh5+"
+     ]
+    },
+    {
+     "san": "Kd3",
+     "cp": 0,
+     "line": [
+      "Kd3",
+      "Rh4",
+      "Ke3",
+      "Rh6",
+      "Kf4",
+      "Kc3"
+     ]
+    },
+    {
+     "san": "Kd4",
+     "cp": 0,
+     "line": [
+      "Kd4",
+      "Rh5",
+      "Ke3",
+      "Rh4",
+      "Kd3",
+      "Rh1"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Kd3",
+    "Kb4",
+    "Kd4",
+    "Kb5",
+    "Kc5",
+    "Kd5"
+   ],
+   "tbMain": "Kd3",
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/174400312126#95",
+   "link": "https://www.chess.com/game/live/174400312126",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "x-9427857310",
+   "fam": "Queens Pawn Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 531,
+   "ply": 95,
+   "moveNo": "48.",
+   "played": "e7",
+   "fen": "8/8/4P3/8/6N1/1kp1K3/8/8 w - - 0 48",
+   "sources": [
+    "tablebase error",
+    "winning endgame not won"
+   ],
+   "bestCp": 3773,
+   "playedCp": 3,
+   "depth": 19,
+   "best": "Nf2",
+   "bestLine": [
+    "Nf2",
+    "Kc4",
+    "e7",
+    "c2",
+    "Kd2",
+    "c1=Q+",
+    "Kxc1",
+    "Kc5"
+   ],
+   "replyLine": [
+    "c2",
+    "e8=Q",
+    "c1=Q+",
+    "Kf3",
+    "Qd1+",
+    "Kg3",
+    "Qd6+",
+    "Kh3"
+   ],
+   "lines": [
+    {
+     "san": "Nf2",
+     "cp": 3773,
+     "line": [
+      "Nf2",
+      "Kc4",
+      "e7",
+      "c2",
+      "Kd2",
+      "c1=Q+"
+     ]
+    },
+    {
+     "san": "Ne5",
+     "cp": 3696,
+     "line": [
+      "Ne5",
+      "c2",
+      "Nd3",
+      "Kc4",
+      "e7",
+      "Kd5"
+     ]
+    },
+    {
+     "san": "e7",
+     "cp": 37,
+     "line": [
+      "e7",
+      "c2",
+      "e8=Q",
+      "c1=Q+",
+      "Kf3",
+      "Qd1+"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "D",
+   "accept": [
+    "Nf2",
+    "Ne5"
+   ],
+   "tbMain": "Nf2",
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174470509644#115",
+   "link": "https://www.chess.com/game/live/174470509644",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "Pier1000",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": -346,
+   "ply": 115,
+   "moveNo": "58.",
+   "played": "Rh7",
+   "fen": "8/R7/1P6/1K3p2/5k1p/8/8/2r5 w - - 5 58",
+   "sources": [
+    "tablebase error"
+   ],
+   "bestCp": 462,
+   "playedCp": 0,
+   "depth": 17,
+   "best": "Ra4+",
+   "bestLine": [
+    "Ra4+",
+    "Kg5",
+    "b7",
+    "Rb1+",
+    "Rb4",
+    "Rd1",
+    "b8=Q",
+    "Kg6"
+   ],
+   "replyLine": [
+    "Kg5",
+    "Rg7+",
+    "Kh6",
+    "Rg8",
+    "Kh5",
+    "Rh8+",
+    "Kg5",
+    "Rg8+"
+   ],
+   "lines": [
+    {
+     "san": "Ra4+",
+     "cp": 462,
+     "line": [
+      "Ra4+",
+      "Kg5",
+      "b7",
+      "Rb1+",
+      "Rb4",
+      "Rd1"
+     ]
+    },
+    {
+     "san": "Rh7",
+     "cp": -6,
+     "line": [
+      "Rh7",
+      "Kg5",
+      "Rg7+",
+      "Kh6",
+      "Rg8",
+      "Rb1+"
+     ]
+    },
+    {
+     "san": "Rg7",
+     "cp": -20,
+     "line": [
+      "Rg7",
+      "h3",
+      "Rh7",
+      "Rb1+",
+      "Kc6",
+      "Rb3"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "D",
+   "accept": [
+    "Ra4+"
+   ],
+   "tbMain": "Ra4+",
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/174470509644#123",
+   "link": "https://www.chess.com/game/live/174470509644",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "Pier1000",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": -346,
+   "ply": 123,
+   "moveNo": "62.",
+   "played": "Kc7",
+   "fen": "8/1P5R/1K6/8/5pk1/7p/8/r7 w - - 0 62",
+   "sources": [
+    "tablebase error"
+   ],
+   "bestCp": -30,
+   "playedCp": -279,
+   "depth": 20,
+   "best": "Rg7+",
+   "bestLine": [
+    "Rg7+",
+    "Kf3",
+    "Rh7",
+    "Rb1+",
+    "Kc6",
+    "Kg2",
+    "Rg7+",
+    "Kf2"
+   ],
+   "replyLine": [
+    "Rc1+",
+    "Kd7",
+    "Rb1",
+    "Kc8",
+    "f3",
+    "b8=Q",
+    "Rxb8+",
+    "Kxb8"
+   ],
+   "lines": [
+    {
+     "san": "Rg7+",
+     "cp": -30,
+     "line": [
+      "Rg7+",
+      "Kf3",
+      "Rh7",
+      "Rb1+",
+      "Kc6",
+      "Kg2"
+     ]
+    },
+    {
+     "san": "b8=B",
+     "cp": -254,
+     "line": [
+      "b8=B",
+      "Rb1+",
+      "Ka7",
+      "Rxb8",
+      "Rg7+",
+      "Kf3"
+     ]
+    },
+    {
+     "san": "b8=R",
+     "cp": -253,
+     "line": [
+      "b8=R",
+      "Rb1+",
+      "Ka7",
+      "Rxb8",
+      "Rg7+",
+      "Kf3"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Rg7+"
+   ],
+   "tbMain": "Rg7+",
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184168920706#99",
+   "link": "https://www.chess.com/game/live/184168920706",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "Kassu83",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 0,
+   "ply": 99,
+   "moveNo": "50.",
+   "played": "Qxh7",
+   "fen": "8/5Q1p/1p6/8/1K5p/6k1/5n2/8 w - - 5 50",
+   "sources": [
+    "tablebase error"
+   ],
+   "bestCp": 423,
+   "playedCp": 36,
+   "depth": 19,
+   "best": "Qg8+",
+   "bestLine": [
+    "Qg8+",
+    "Kf3",
+    "Qd5+",
+    "Kg3",
+    "Qe5+",
+    "Kf3",
+    "Kc3",
+    "h6"
+   ],
+   "replyLine": [
+    "h3",
+    "Qc7+",
+    "Kg2",
+    "Qg7+",
+    "Kf3",
+    "Qg1",
+    "Ng4",
+    "Qd1+"
+   ],
+   "lines": [
+    {
+     "san": "Qg8+",
+     "cp": 423,
+     "line": [
+      "Qg8+",
+      "Kf3",
+      "Qd5+",
+      "Kg3",
+      "Qe5+",
+      "Kf3"
+     ]
+    },
+    {
+     "san": "Qc7+",
+     "cp": 417,
+     "line": [
+      "Qc7+",
+      "Kg2",
+      "Qc6+",
+      "Kg3",
+      "Qd6+",
+      "Kg2"
+     ]
+    },
+    {
+     "san": "Qg7+",
+     "cp": 418,
+     "line": [
+      "Qg7+",
+      "Kf3",
+      "Qf6+",
+      "Kg3",
+      "Qe5+",
+      "Kg2"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "D",
+   "accept": [
+    "Kc4",
+    "Qb3+",
+    "Qc7+",
+    "Qg7+",
+    "Qg8+",
+    "Kc3"
+   ],
+   "tbMain": "Kc4",
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172398710584#101",
+   "link": "https://www.chess.com/game/live/172398710584",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "nbasescu",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 0,
+   "ply": 101,
+   "moveNo": "51.",
+   "played": "Qd1",
+   "fen": "6K1/8/3Q4/p7/1q6/k7/8/8 w - - 4 51",
+   "sources": [
+    "tablebase error",
+    "level endgame lost"
+   ],
+   "bestCp": -3,
+   "playedCp": -9983,
+   "depth": 19,
+   "best": "Qc7",
+   "bestLine": [
+    "Qc7",
+    "Kb3",
+    "Qg3+",
+    "Kc4",
+    "Qe5",
+    "Qc5",
+    "Qe4+",
+    "Qd4"
+   ],
+   "replyLine": [
+    "Qb3+",
+    "Qxb3+",
+    "Kxb3",
+    "Kf7",
+    "a4",
+    "Ke6",
+    "a3",
+    "Ke5"
+   ],
+   "lines": [
+    {
+     "san": "Qc7",
+     "cp": -3,
+     "line": [
+      "Qc7",
+      "Kb3",
+      "Qg3+",
+      "Kc4",
+      "Qe5",
+      "Qc5"
+     ]
+    },
+    {
+     "san": "Qc6",
+     "cp": -3,
+     "line": [
+      "Qc6",
+      "Kb3",
+      "Kh7",
+      "Qh4+",
+      "Kg6",
+      "Qc4"
+     ]
+    },
+    {
+     "san": "Qe5",
+     "cp": -4,
+     "line": [
+      "Qe5",
+      "Kb3",
+      "Qg3+",
+      "Kc4",
+      "Qe5",
+      "Qc5"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Qh2",
+    "Qe5",
+    "Qa6",
+    "Qc6",
+    "Qf6",
+    "Qg6",
+    "Qh6",
+    "Qc7",
+    "Qd7",
+    "Qd8"
+   ],
+   "tbMain": "Qh2",
+   "filtered": [
+    "my move allows mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172627047134#95",
+   "link": "https://www.chess.com/game/live/172627047134",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "ChessForever68",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": -235,
+   "ply": 95,
+   "moveNo": "48.",
+   "played": "Kf5",
+   "fen": "8/5RP1/8/pp6/5K2/k7/8/6r1 w - - 2 48",
+   "sources": [
+    "tablebase error"
+   ],
+   "bestCp": -4,
+   "playedCp": -528,
+   "depth": 17,
+   "best": "Rf5",
+   "bestLine": [
+    "Rf5",
+    "Rxg7",
+    "Rxb5",
+    "a4",
+    "Ke4",
+    "Rd7",
+    "Rb8",
+    "Rd1"
+   ],
+   "replyLine": [
+    "a4",
+    "Kf6",
+    "b4",
+    "Rd7",
+    "b3",
+    "Rd1",
+    "Rxg7",
+    "Kxg7"
+   ],
+   "lines": [
+    {
+     "san": "Rf5",
+     "cp": -4,
+     "line": [
+      "Rf5",
+      "Rxg7",
+      "Rxb5",
+      "a4",
+      "Ke4",
+      "Rd7"
+     ]
+    },
+    {
+     "san": "Ra7",
+     "cp": -457,
+     "line": [
+      "Ra7",
+      "Ka4",
+      "Ke3",
+      "b4",
+      "Kd2",
+      "Rg2+"
+     ]
+    },
+    {
+     "san": "Re7",
+     "cp": -482,
+     "line": [
+      "Re7",
+      "Ka4",
+      "Ke5",
+      "b4",
+      "Kf6",
+      "b3"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Rf5"
+   ],
+   "tbMain": "Rf5",
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172949134076#89",
+   "link": "https://www.chess.com/game/live/172949134076",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "JakaBang",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": 0,
+   "ply": 89,
+   "moveNo": "45.",
+   "played": "Ke6",
+   "fen": "4k3/7R/3K4/2P5/8/p7/8/r7 w - - 0 45",
+   "sources": [
+    "tablebase error"
+   ],
+   "bestCp": 0,
+   "playedCp": -513,
+   "depth": 27,
+   "best": "Rh8+",
+   "bestLine": [
+    "Rh8+",
+    "Kf7",
+    "Rh2",
+    "Rd1+",
+    "Kc6",
+    "Rd3",
+    "Rh7+",
+    "Ke6"
+   ],
+   "replyLine": [
+    "Re1+",
+    "Kd5",
+    "a2",
+    "Rh8+",
+    "Kf7",
+    "Ra8",
+    "a1=Q",
+    "Rxa1"
+   ],
+   "lines": [
+    {
+     "san": "Rh8+",
+     "cp": 0,
+     "line": [
+      "Rh8+",
+      "Kf7",
+      "Rh2",
+      "Rd1+",
+      "Kc6",
+      "Rd3"
+     ]
+    },
+    {
+     "san": "Rh2",
+     "cp": 0,
+     "line": [
+      "Rh2",
+      "Rd1+",
+      "Kc6",
+      "Rd3",
+      "Rh8+",
+      "Ke7"
+     ]
+    },
+    {
+     "san": "Kc6",
+     "cp": 0,
+     "line": [
+      "Kc6",
+      "Kd8",
+      "Rh8+",
+      "Ke7",
+      "Rh4",
+      "Ra2"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "c6",
+    "Rh2",
+    "Ra7",
+    "Re7+",
+    "Rh8+",
+    "Kc6",
+    "Kc7"
+   ],
+   "tbMain": "c6",
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173026247126#107",
+   "link": "https://www.chess.com/game/live/173026247126",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "mrhadi0987",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": 0,
+   "ply": 107,
+   "moveNo": "54.",
+   "played": "Kb8",
+   "fen": "2K2k2/R2P2p1/1p6/8/8/8/8/2r5 w - - 1 54",
+   "sources": [
+    "tablebase error",
+    "level endgame lost"
+   ],
+   "bestCp": 539,
+   "playedCp": 0,
+   "depth": 21,
+   "best": "Rc7",
+   "bestLine": [
+    "Rc7",
+    "Rd1",
+    "d8=Q+",
+    "Rxd8+",
+    "Kxd8",
+    "g5",
+    "Re7",
+    "g4"
+   ],
+   "replyLine": [
+    "Ke7",
+    "Rc7",
+    "Ra1",
+    "d8=Q+",
+    "Kxd8",
+    "Rxg7",
+    "Rc1",
+    "Kb7"
+   ],
+   "lines": [
+    {
+     "san": "Rc7",
+     "cp": 539,
+     "line": [
+      "Rc7",
+      "Rd1",
+      "d8=Q+",
+      "Rxd8+",
+      "Kxd8",
+      "g5"
+     ]
+    },
+    {
+     "san": "Kd8",
+     "cp": 10,
+     "line": [
+      "Kd8",
+      "Kf7",
+      "Rc7",
+      "Rd1",
+      "Kc8",
+      "Ke6"
+     ]
+    },
+    {
+     "san": "Kb8",
+     "cp": 0,
+     "line": [
+      "Kb8",
+      "Ke7",
+      "Rc7",
+      "Ra1",
+      "d8=Q+",
+      "Kxd8"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "D",
+   "accept": [
+    "Rc7"
+   ],
+   "tbMain": "Rc7",
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173026247126#121",
+   "link": "https://www.chess.com/game/live/173026247126",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "mrhadi0987",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": 0,
+   "ply": 121,
+   "moveNo": "61.",
+   "played": "Ka7",
+   "fen": "1K1k4/1R6/8/1pr5/8/8/8/8 w - - 4 61",
+   "sources": [
+    "tablebase error",
+    "level endgame lost"
+   ],
+   "bestCp": 0,
+   "playedCp": -9984,
+   "depth": 28,
+   "best": "Rb6",
+   "bestLine": [
+    "Rb6",
+    "Kd7",
+    "Kb7",
+    "Rc7+",
+    "Ka6",
+    "Rc6",
+    "Kxb5",
+    "Rxb6+"
+   ],
+   "replyLine": [
+    "Rc7",
+    "Rxc7",
+    "Kxc7",
+    "Ka6",
+    "b4",
+    "Kb5",
+    "b3",
+    "Kc4"
+   ],
+   "lines": [
+    {
+     "san": "Rb6",
+     "cp": 0,
+     "line": [
+      "Rb6",
+      "Kd7",
+      "Kb7",
+      "Rc7+",
+      "Ka6",
+      "Rc6"
+     ]
+    },
+    {
+     "san": "Rg7",
+     "cp": 0,
+     "line": [
+      "Rg7",
+      "b4",
+      "Kb7",
+      "b3",
+      "Rg1",
+      "Rc2"
+     ]
+    },
+    {
+     "san": "Rf7",
+     "cp": 0,
+     "line": [
+      "Rf7",
+      "b4",
+      "Kb7",
+      "b3",
+      "Rf1",
+      "Rc2"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Rb6",
+    "Rf7",
+    "Rg7",
+    "Rh7"
+   ],
+   "tbMain": "Rb6",
+   "filtered": [
+    "my move allows mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173084563048#161",
+   "link": "https://www.chess.com/game/live/173084563048",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "sam08spoilt",
+   "fam": "Queens Pawn Opening",
+   "egType": null,
+   "egEntry": null,
+   "ply": 161,
+   "moveNo": "81.",
+   "played": "Qg5+",
+   "fen": "6k1/4Q3/8/5p2/5P2/7r/2K5/7q w - - 6 81",
+   "sources": [
+    "tablebase error"
+   ],
+   "bestCp": 0,
+   "playedCp": -365,
+   "depth": 15,
+   "best": "Qe8+",
+   "bestLine": [
+    "Qe8+",
+    "Kg7",
+    "Qe7+",
+    "Kg6",
+    "Qe6+",
+    "Kg7"
+   ],
+   "replyLine": [
+    "Kf7",
+    "Qxf5+",
+    "Ke7",
+    "Qc5+",
+    "Kd7",
+    "Qf5+",
+    "Kd6",
+    "Qf8+"
+   ],
+   "lines": [
+    {
+     "san": "Qe8+",
+     "cp": 0,
+     "line": [
+      "Qe8+",
+      "Kg7",
+      "Qe7+",
+      "Kg6",
+      "Qe6+",
+      "Kg7"
+     ]
+    },
+    {
+     "san": "Qd8+",
+     "cp": 0,
+     "line": [
+      "Qd8+",
+      "Kf7",
+      "Qd7+",
+      "Kg6",
+      "Qe6+",
+      "Kh5"
+     ]
+    },
+    {
+     "san": "Qg5+",
+     "cp": -457,
+     "line": [
+      "Qg5+",
+      "Kf7",
+      "Qxf5+",
+      "Ke7",
+      "Qc5+",
+      "Kd7"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Qd8+",
+    "Qe8+"
+   ],
+   "tbMain": "Qd8+",
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173084563048#165",
+   "link": "https://www.chess.com/game/live/173084563048",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "sam08spoilt",
+   "fam": "Queens Pawn Opening",
+   "egType": null,
+   "egEntry": null,
+   "ply": 165,
+   "moveNo": "83.",
+   "played": "Qg6+",
+   "fen": "6k1/8/5Q2/5p2/5P2/7r/2K5/7q w - - 10 83",
+   "sources": [
+    "tablebase error"
+   ],
+   "bestCp": 0,
+   "playedCp": -342,
+   "depth": 14,
+   "best": "Qd8+",
+   "bestLine": [
+    "Qd8+",
+    "Kf7",
+    "Qd7+",
+    "Kf8",
+    "Qd8+"
+   ],
+   "replyLine": [
+    "Kf8",
+    "Qd6+",
+    "Ke8",
+    "Qe5+",
+    "Kd7",
+    "Qxf5+",
+    "Kd6",
+    "Qe5+"
+   ],
+   "lines": [
+    {
+     "san": "Qd8+",
+     "cp": 0,
+     "line": [
+      "Qd8+",
+      "Kf7",
+      "Qd7+",
+      "Kf8",
+      "Qd8+"
+     ]
+    },
+    {
+     "san": "Qg6+",
+     "cp": -425,
+     "line": [
+      "Qg6+",
+      "Kf8"
+     ]
+    },
+    {
+     "san": "Qg5+",
+     "cp": -428,
+     "line": [
+      "Qg5+",
+      "Kf7",
+      "Qxf5+",
+      "Ke7",
+      "Qc5+",
+      "Kd7"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Qd8+"
+   ],
+   "tbMain": "Qd8+",
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173750053632#145",
+   "link": "https://www.chess.com/game/live/173750053632",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "RSChess2050",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": -56,
+   "ply": 145,
+   "moveNo": "73.",
+   "played": "Qe8+",
+   "fen": "8/8/8/p5K1/k7/4Q3/1q6/8 w - - 32 73",
+   "sources": [
+    "tablebase error"
+   ],
+   "bestCp": -5,
+   "playedCp": -9985,
+   "depth": 18,
+   "best": "Qe6",
+   "bestLine": [
+    "Qe6",
+    "Qb3",
+    "Qd6",
+    "Qb4",
+    "Qc7",
+    "Kb5",
+    "Qb8+",
+    "Kc4"
+   ],
+   "replyLine": [
+    "Qb5+",
+    "Qxb5+",
+    "Kxb5",
+    "Kf4",
+    "a4",
+    "Ke3",
+    "a3",
+    "Kf4"
+   ],
+   "lines": [
+    {
+     "san": "Qe6",
+     "cp": -5,
+     "line": [
+      "Qe6",
+      "Qb3",
+      "Qd6",
+      "Qb4",
+      "Qc7",
+      "Kb5"
+     ]
+    },
+    {
+     "san": "Kh6",
+     "cp": -5,
+     "line": [
+      "Kh6",
+      "Qf6+"
+     ]
+    },
+    {
+     "san": "Qf4+",
+     "cp": -5,
+     "line": [
+      "Qf4+",
+      "Qb4",
+      "Qc7",
+      "Kb5",
+      "Qb8+",
+      "Kc4"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Qe1",
+    "Qf3",
+    "Qh3",
+    "Qe4+",
+    "Qf4+",
+    "Qe6",
+    "Qa7",
+    "Qe7",
+    "Kf4",
+    "Kg4",
+    "Kh4",
+    "Kf5",
+    "Kh5",
+    "Kg6",
+    "Kh6"
+   ],
+   "tbMain": "Qe1",
+   "filtered": [
+    "my move allows mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184676974990#77",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "DarklordWauron",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 375,
+   "ply": 77,
+   "moveNo": "39.",
+   "played": "Nf5+",
+   "fen": "8/8/p2k1p2/r2p4/3N4/7R/P2K1P2/8 w - - 2 39",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 371,
+   "playedCp": 184,
+   "depth": 19,
+   "best": "a3",
+   "bestLine": [
+    "a3",
+    "Ra4",
+    "Ne2",
+    "Ke5",
+    "Nc1",
+    "Kf5",
+    "Rb3",
+    "Ke4"
+   ],
+   "replyLine": [
+    "Ke5",
+    "Ne3",
+    "Rxa2+",
+    "Kd3",
+    "Kd6",
+    "Nc2",
+    "Ra4",
+    "Rh8"
+   ],
+   "lines": [
+    {
+     "san": "a3",
+     "cp": 371,
+     "line": [
+      "a3",
+      "Ra4",
+      "Ne2",
+      "Ke5",
+      "Nc1",
+      "Kf5"
+     ]
+    },
+    {
+     "san": "Rc3",
+     "cp": 312,
+     "line": [
+      "Rc3",
+      "Rxa2+",
+      "Ke3",
+      "a5",
+      "Rc6+",
+      "Kd7"
+     ]
+    },
+    {
+     "san": "Rb3",
+     "cp": 275,
+     "line": [
+      "Rb3",
+      "Rxa2+",
+      "Ke3",
+      "Kc5",
+      "Rc3+",
+      "Kb4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "a3"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184676974990#83",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "DarklordWauron",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 375,
+   "ply": 83,
+   "moveNo": "42.",
+   "played": "Rh5+",
+   "fen": "8/8/p4p2/4k3/3p4/4N2R/r4P2/4K3 w - - 0 42",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 199,
+   "playedCp": 0,
+   "depth": 17,
+   "best": "Nc4+",
+   "bestLine": [
+    "Nc4+",
+    "Ke6",
+    "Nd2",
+    "a5",
+    "Ke2",
+    "a4",
+    "Rh8",
+    "Kd6"
+   ],
+   "replyLine": [
+    "Ke4",
+    "Nd5",
+    "Ra1+",
+    "Kd2",
+    "Ra2+"
+   ],
+   "lines": [
+    {
+     "san": "Nc4+",
+     "cp": 199,
+     "line": [
+      "Nc4+",
+      "Ke6",
+      "Nd2",
+      "a5",
+      "Ke2",
+      "a4"
+     ]
+    },
+    {
+     "san": "Nf1",
+     "cp": 148,
+     "line": [
+      "Nf1",
+      "a5",
+      "Nd2",
+      "a4",
+      "Ke2",
+      "Rb2"
+     ]
+    },
+    {
+     "san": "Ng4+",
+     "cp": 76,
+     "line": [
+      "Ng4+",
+      "Ke6",
+      "Nh2",
+      "Ra1+",
+      "Ke2",
+      "Ra2+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Nc4+"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184676974990#91",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "DarklordWauron",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 375,
+   "ply": 91,
+   "moveNo": "46.",
+   "played": "f3",
+   "fen": "8/8/p4p2/3k4/7R/3p4/r2N1P2/4K3 w - - 0 46",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 106,
+   "playedCp": 1,
+   "depth": 16,
+   "best": "Nb3",
+   "bestLine": [
+    "Nb3",
+    "Re2+",
+    "Kf1",
+    "Re4",
+    "Rxe4",
+    "Kxe4",
+    "Nc5+",
+    "Kf3"
+   ],
+   "replyLine": [
+    "a5",
+    "Nc4",
+    "Kc5",
+    "Nxa5",
+    "Rxa5",
+    "Rh5+",
+    "Kb4",
+    "Rxa5"
+   ],
+   "lines": [
+    {
+     "san": "Nb3",
+     "cp": 106,
+     "line": [
+      "Nb3",
+      "Re2+",
+      "Kf1",
+      "Re4",
+      "Rxe4",
+      "Kxe4"
+     ]
+    },
+    {
+     "san": "Nc4",
+     "cp": 50,
+     "line": [
+      "Nc4",
+      "f5",
+      "Ne3+",
+      "Ke5",
+      "Rb4",
+      "Ra1+"
+     ]
+    },
+    {
+     "san": "Nf3",
+     "cp": 10,
+     "line": [
+      "Nf3",
+      "Ra1+",
+      "Kd2",
+      "Ra2+",
+      "Kxd3",
+      "Rxf2"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Nb3"
+   ],
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184676974990#109",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "DarklordWauron",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 375,
+   "ply": 109,
+   "moveNo": "55.",
+   "played": "Rd3",
+   "fen": "8/8/8/5p2/p2R4/r3KPk1/3N4/8 w - - 4 55",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 209,
+   "playedCp": 0,
+   "depth": 21,
+   "best": "Ke2",
+   "bestLine": [
+    "Ke2",
+    "Ra2",
+    "Rd5",
+    "Kf4",
+    "Rc5",
+    "Ra1",
+    "Rc4+",
+    "Ke5"
+   ],
+   "replyLine": [
+    "Rxd3+",
+    "Kxd3",
+    "Kf2",
+    "f4",
+    "a3",
+    "Kd4",
+    "Ke2",
+    "Nb3"
+   ],
+   "lines": [
+    {
+     "san": "Ke2",
+     "cp": 209,
+     "line": [
+      "Ke2",
+      "Ra2",
+      "Rd5",
+      "Kf4",
+      "Rc5",
+      "Ra1"
+     ]
+    },
+    {
+     "san": "Rd3",
+     "cp": 0,
+     "line": [
+      "Rd3",
+      "Rxd3+",
+      "Kxd3",
+      "Kf2",
+      "f4",
+      "a3"
+     ]
+    },
+    {
+     "san": "Nb3",
+     "cp": -539,
+     "line": [
+      "Nb3",
+      "Rxb3+",
+      "Ke2",
+      "a3",
+      "f4",
+      "a2"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ke2"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184676974990#115",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "DarklordWauron",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 375,
+   "ply": 115,
+   "moveNo": "58.",
+   "played": "Kb4",
+   "fen": "8/8/8/8/p1K2p2/3R1Pk1/2rN4/8 w - - 4 58",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 340,
+   "playedCp": 233,
+   "depth": 19,
+   "best": "Kd4",
+   "bestLine": [
+    "Kd4",
+    "Kf2",
+    "Ne4+",
+    "Ke2",
+    "Nc3+",
+    "Kf1",
+    "Nxa4",
+    "Rc8"
+   ],
+   "replyLine": [
+    "Kf2",
+    "Ne4+",
+    "Ke2",
+    "Ra3",
+    "Rc6",
+    "Nc5",
+    "Rc8",
+    "Kc4"
+   ],
+   "lines": [
+    {
+     "san": "Kd4",
+     "cp": 340,
+     "line": [
+      "Kd4",
+      "Kf2",
+      "Ne4+",
+      "Ke2",
+      "Nc3+",
+      "Kf1"
+     ]
+    },
+    {
+     "san": "Kd5",
+     "cp": 302,
+     "line": [
+      "Kd5",
+      "Kf2",
+      "Ne4+",
+      "Ke2",
+      "Ra3",
+      "Rc8"
+     ]
+    },
+    {
+     "san": "Kb5",
+     "cp": 172,
+     "line": [
+      "Kb5",
+      "Kf2",
+      "Ne4+",
+      "Ke2",
+      "Ra3",
+      "Rc8"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kd4",
+    "Kd5"
+   ],
+   "filtered": [
+    "not really worse at the deeper check"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184676974990#123",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "DarklordWauron",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 375,
+   "ply": 123,
+   "moveNo": "62.",
+   "played": "Kd4",
+   "fen": "8/8/8/8/5p2/2KRrPk1/3N4/8 w - - 5 62",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 523,
+   "playedCp": 293,
+   "depth": 19,
+   "best": "Nf1+",
+   "bestLine": [
+    "Nf1+",
+    "Kf2",
+    "Nxe3",
+    "fxe3",
+    "f4",
+    "e2",
+    "Rd2",
+    "Ke3"
+   ],
+   "replyLine": [
+    "Kf2",
+    "Kc4",
+    "Kg2",
+    "Rd4",
+    "Ra3",
+    "Rd3",
+    "Ra7",
+    "Nb3"
+   ],
+   "lines": [
+    {
+     "san": "Nf1+",
+     "cp": 523,
+     "line": [
+      "Nf1+",
+      "Kf2",
+      "Nxe3",
+      "fxe3",
+      "f4",
+      "e2"
+     ]
+    },
+    {
+     "san": "Kc2",
+     "cp": 321,
+     "line": [
+      "Kc2",
+      "Re8",
+      "Rd4",
+      "Re5",
+      "Kd1",
+      "Kf2"
+     ]
+    },
+    {
+     "san": "Kc4",
+     "cp": 290,
+     "line": [
+      "Kc4",
+      "Kf2",
+      "Rd4",
+      "Ra3",
+      "Kd5",
+      "Kg3"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "W",
+   "accept": [
+    "Nf1+",
+    "Kc2",
+    "Kc4",
+    "Kd4"
+   ],
+   "tbMain": "Nf1+",
+   "filtered": [
+    "best move wins material by force",
+    "material swings on the best line",
+    "my move keeps the tablebase result"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184928062628#77",
+   "link": "https://www.chess.com/game/live/184928062628",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "NunuDerekLina",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 6,
+   "ply": 77,
+   "moveNo": "39.",
+   "played": "Re5+",
+   "fen": "8/4R3/p1r3p1/1p1k1p1p/1P1p1P2/P2K2P1/2P3P1/8 w - - 4 39",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 208,
+   "playedCp": 0,
+   "depth": 20,
+   "best": "Rd7+",
+   "bestLine": [
+    "Rd7+",
+    "Ke6",
+    "Rxd4",
+    "Ke7",
+    "c4",
+    "bxc4+",
+    "Rxc4",
+    "Re6"
+   ],
+   "replyLine": [
+    "Kd6",
+    "a4",
+    "Rc3+",
+    "Kxd4",
+    "Rc4+",
+    "Kd3",
+    "Rxb4",
+    "axb5"
+   ],
+   "lines": [
+    {
+     "san": "Rd7+",
+     "cp": 208,
+     "line": [
+      "Rd7+",
+      "Ke6",
+      "Rxd4",
+      "Ke7",
+      "c4",
+      "bxc4+"
+     ]
+    },
+    {
+     "san": "Re5+",
+     "cp": 0,
+     "line": [
+      "Re5+",
+      "Kd6",
+      "a4",
+      "Rc3+",
+      "Kxd4",
+      "Rc4+"
+     ]
+    },
+    {
+     "san": "Kd2",
+     "cp": -235,
+     "line": [
+      "Kd2",
+      "Rc3",
+      "Rd7+",
+      "Ke6",
+      "Rxd4",
+      "Rxg3"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rd7+"
+   ],
+   "filtered": [
+    "best move wins material by force"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184928062628#81",
+   "link": "https://www.chess.com/game/live/184928062628",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "NunuDerekLina",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 6,
+   "ply": 81,
+   "moveNo": "41.",
+   "played": "Rc5",
+   "fen": "8/8/p2k2p1/1p2Rp1p/1P1K1P2/P5P1/2r3P1/8 w - - 0 41",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -66,
+   "playedCp": -486,
+   "depth": 18,
+   "best": "Rd5+",
+   "bestLine": [
+    "Rd5+",
+    "Ke7",
+    "Re5+",
+    "Kf6",
+    "Re3",
+    "Rxg2",
+    "Kc5",
+    "g5"
+   ],
+   "replyLine": [
+    "Rxc5",
+    "bxc5+",
+    "Kc6",
+    "Ke5",
+    "a5",
+    "Ke6",
+    "b4",
+    "axb4"
+   ],
+   "lines": [
+    {
+     "san": "Rd5+",
+     "cp": -66,
+     "line": [
+      "Rd5+",
+      "Ke7",
+      "Re5+",
+      "Kf6",
+      "Re3",
+      "Rxg2"
+     ]
+    },
+    {
+     "san": "Re8",
+     "cp": -107,
+     "line": [
+      "Re8",
+      "Rd2+",
+      "Ke3",
+      "Rxg2",
+      "Kf3",
+      "Ra2"
+     ]
+    },
+    {
+     "san": "Re3",
+     "cp": -148,
+     "line": [
+      "Re3",
+      "Rxg2",
+      "Rd3",
+      "Re2",
+      "Kc3+",
+      "Kc6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rd5+"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/174298593994#61",
+   "link": "https://www.chess.com/game/live/174298593994",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "tatopdm",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": -12,
+   "ply": 61,
+   "moveNo": "31.",
+   "played": "Re8+",
+   "fen": "1k6/1p5R/p1p5/8/8/3r3P/PP4r1/1K2R3 w - - 0 31",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -18,
+   "playedCp": -391,
+   "depth": 17,
+   "best": "Ka1",
+   "bestLine": [
+    "Ka1",
+    "c5",
+    "Rh4",
+    "Rc2",
+    "Rg4",
+    "c4",
+    "h4",
+    "Rdd2"
+   ],
+   "replyLine": [
+    "Ka7",
+    "a4",
+    "Rb3",
+    "Ka1",
+    "Rbxb2",
+    "Rh4",
+    "Rbf2",
+    "Re1"
+   ],
+   "lines": [
+    {
+     "san": "Ka1",
+     "cp": -18,
+     "line": [
+      "Ka1",
+      "c5",
+      "Rh4",
+      "Rc2",
+      "Rg4",
+      "c4"
+     ]
+    },
+    {
+     "san": "Rh4",
+     "cp": -25,
+     "line": [
+      "Rh4",
+      "Rdd2",
+      "Rb4",
+      "a5",
+      "Rb3",
+      "a4"
+     ]
+    },
+    {
+     "san": "Rh8+",
+     "cp": -25,
+     "line": [
+      "Rh8+",
+      "Ka7",
+      "Ka1",
+      "c5",
+      "Rb1",
+      "c4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ka1",
+    "Rh4",
+    "Rh8+"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/174345014170#71",
+   "link": "https://www.chess.com/game/live/174345014170",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Bobby_Luna",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 178,
+   "ply": 71,
+   "moveNo": "36.",
+   "played": "Kd2",
+   "fen": "5k2/6pp/P1N5/8/3Ppp2/7P/1rp2PP1/R3K3 w - - 0 36",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 536,
+   "playedCp": -335,
+   "depth": 18,
+   "best": "Rc1",
+   "bestLine": [
+    "Rc1",
+    "Rb1",
+    "Kd2",
+    "e3+",
+    "fxe3",
+    "fxe3+",
+    "Kxc2",
+    "Rb6"
+   ],
+   "replyLine": [
+    "e3+",
+    "fxe3",
+    "fxe3+",
+    "Kc1",
+    "Rb1+",
+    "Kxc2",
+    "Rxa1",
+    "Kd3"
+   ],
+   "lines": [
+    {
+     "san": "Rc1",
+     "cp": 536,
+     "line": [
+      "Rc1",
+      "Rb1",
+      "Kd2",
+      "e3+",
+      "fxe3",
+      "fxe3+"
+     ]
+    },
+    {
+     "san": "Kd2",
+     "cp": -168,
+     "line": [
+      "Kd2",
+      "e3+",
+      "fxe3",
+      "fxe3+",
+      "Kc1",
+      "Rb1+"
+     ]
+    },
+    {
+     "san": "Rd1",
+     "cp": -461,
+     "line": [
+      "Rd1",
+      "Rb1",
+      "Rc1",
+      "Rxc1+",
+      "Kd2",
+      "Ra1"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rc1"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/174345014170#73",
+   "link": "https://www.chess.com/game/live/174345014170",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Bobby_Luna",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 178,
+   "ply": 73,
+   "moveNo": "37.",
+   "played": "a7",
+   "fen": "5k2/6pp/P1N5/8/3Ppp2/7P/2pK1PP1/Rr6 w - - 2 37",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -3,
+   "playedCp": -9998,
+   "depth": 20,
+   "best": "Kxc2",
+   "bestLine": [
+    "Kxc2",
+    "Rxa1",
+    "a7",
+    "Ra6",
+    "d5",
+    "Kf7",
+    "Kc3",
+    "e3"
+   ],
+   "replyLine": [
+    "c1=Q+",
+    "Ke2",
+    "Rb2#"
+   ],
+   "lines": [
+    {
+     "san": "Kxc2",
+     "cp": -3,
+     "line": [
+      "Kxc2",
+      "Rxa1",
+      "a7",
+      "Ra6",
+      "d5",
+      "Kf7"
+     ]
+    },
+    {
+     "san": "Rxb1",
+     "cp": -485,
+     "line": [
+      "Rxb1",
+      "cxb1=Q",
+      "a7",
+      "Qb2+",
+      "Kd1",
+      "Qa2"
+     ]
+    },
+    {
+     "san": "Ke2",
+     "cp": -9995,
+     "line": [
+      "Ke2",
+      "Rxa1",
+      "a7",
+      "c1=Q",
+      "a8=Q+",
+      "Rxa8"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kxc2"
+   ],
+   "filtered": [
+    "my move loses material",
+    "my move allows mate",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184042829156#79",
+   "link": "https://www.chess.com/game/live/184042829156",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "Moreoneplayer0",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": -12,
+   "ply": 79,
+   "moveNo": "40.",
+   "played": "Bf8",
+   "fen": "8/R5pk/2pB1p2/2Pb1P2/5K1p/P2P4/5P2/6r1 w - - 0 40",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -21,
+   "playedCp": -424,
+   "depth": 17,
+   "best": "Ra4",
+   "bestLine": [
+    "Ra4",
+    "h3",
+    "Ke3",
+    "Bg2",
+    "Rh4+",
+    "Kg8",
+    "a4",
+    "Ra1"
+   ],
+   "replyLine": [
+    "h3",
+    "Bxg7",
+    "Rxg7",
+    "Rxg7+",
+    "Kxg7",
+    "Kg3",
+    "Bg2",
+    "a4"
+   ],
+   "lines": [
+    {
+     "san": "Ra4",
+     "cp": -21,
+     "line": [
+      "Ra4",
+      "h3",
+      "Ke3",
+      "Bg2",
+      "Rh4+",
+      "Kg8"
+     ]
+    },
+    {
+     "san": "Ke3",
+     "cp": -24,
+     "line": [
+      "Ke3",
+      "h3",
+      "Ra4",
+      "Bg2",
+      "Rh4+",
+      "Kg8"
+     ]
+    },
+    {
+     "san": "f3",
+     "cp": -76,
+     "line": [
+      "f3",
+      "Rg3",
+      "a4",
+      "Rxf3+",
+      "Kg4",
+      "h3"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ra4",
+    "Ke3"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184123476556#83",
+   "link": "https://www.chess.com/game/live/184123476556",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "Chazzz20",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 334,
+   "ply": 83,
+   "moveNo": "42.",
+   "played": "c6",
+   "fen": "8/1Nk4p/5p2/2PBpP2/8/4K1P1/7r/8 w - - 0 42",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 410,
+   "playedCp": 277,
+   "depth": 18,
+   "best": "Nd6",
+   "bestLine": [
+    "Nd6",
+    "Kd8",
+    "Ne4",
+    "Ke7",
+    "Kd3",
+    "Rh1",
+    "Kc4",
+    "Rc1+"
+   ],
+   "replyLine": [
+    "Rc2",
+    "Kd3",
+    "Rc1",
+    "Kd2",
+    "Rg1",
+    "Nc5",
+    "Kd6",
+    "Ne4+"
+   ],
+   "lines": [
+    {
+     "san": "Nd6",
+     "cp": 410,
+     "line": [
+      "Nd6",
+      "Kd8",
+      "Ne4",
+      "Ke7",
+      "Kd3",
+      "Rh1"
+     ]
+    },
+    {
+     "san": "Kd3",
+     "cp": 337,
+     "line": [
+      "Kd3",
+      "Rh3",
+      "Nd6",
+      "Rxg3+",
+      "Kc4",
+      "Rg1"
+     ]
+    },
+    {
+     "san": "Be4",
+     "cp": 290,
+     "line": [
+      "Be4",
+      "Ra2",
+      "Nd6",
+      "Ra3+",
+      "Kd2",
+      "Kd7"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Nd6"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184123476556#87",
+   "link": "https://www.chess.com/game/live/184123476556",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "Chazzz20",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 334,
+   "ply": 87,
+   "moveNo": "44.",
+   "played": "Nd3",
+   "fen": "8/7p/2Pk1p2/2NBpP2/8/4K1P1/1r6/8 w - - 3 44",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 405,
+   "playedCp": 224,
+   "depth": 19,
+   "best": "Nd7",
+   "bestLine": [
+    "Nd7",
+    "Ke7",
+    "g4",
+    "h6",
+    "Kd3",
+    "Rb1",
+    "Nxf6",
+    "Kxf6"
+   ],
+   "replyLine": [
+    "Rb8",
+    "Be4",
+    "Rb3",
+    "g4",
+    "Rc3",
+    "Kf3",
+    "Ra3",
+    "Kg3"
+   ],
+   "lines": [
+    {
+     "san": "Nd7",
+     "cp": 405,
+     "line": [
+      "Nd7",
+      "Ke7",
+      "g4",
+      "h6",
+      "Kd3",
+      "Rb1"
+     ]
+    },
+    {
+     "san": "Na6",
+     "cp": 371,
+     "line": [
+      "Na6",
+      "Kxd5",
+      "c7",
+      "Rc2",
+      "Nb4+",
+      "Kd6"
+     ]
+    },
+    {
+     "san": "Na4",
+     "cp": 309,
+     "line": [
+      "Na4",
+      "Rb1",
+      "Nc3",
+      "Rc1",
+      "Kd3",
+      "Ra1"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Nd7",
+    "Na6"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172398710584#55",
+   "link": "https://www.chess.com/game/live/172398710584",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "nbasescu",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 0,
+   "ply": 55,
+   "moveNo": "28.",
+   "played": "Rc1",
+   "fen": "2r5/pp3k1p/1n3ppP/3p4/3PP3/1P3PN1/P2K4/7R w - - 1 28",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 43,
+   "playedCp": -156,
+   "depth": 16,
+   "best": "Rf1",
+   "bestLine": [
+    "Rf1",
+    "Rd8",
+    "Kd3",
+    "dxe4+",
+    "fxe4",
+    "Nd7",
+    "Ke3",
+    "Rc8"
+   ],
+   "replyLine": [
+    "Rxc1",
+    "Kxc1",
+    "Nc8",
+    "exd5",
+    "f5",
+    "Ne2",
+    "g5",
+    "Nc3"
+   ],
+   "lines": [
+    {
+     "san": "Rf1",
+     "cp": 43,
+     "line": [
+      "Rf1",
+      "Rd8",
+      "Kd3",
+      "dxe4+",
+      "fxe4",
+      "Nd7"
+     ]
+    },
+    {
+     "san": "Kd3",
+     "cp": 43,
+     "line": [
+      "Kd3",
+      "dxe4+",
+      "fxe4",
+      "Nd7",
+      "Rf1",
+      "Rd8"
+     ]
+    },
+    {
+     "san": "Rg1",
+     "cp": 35,
+     "line": [
+      "Rg1",
+      "Rd8",
+      "e5",
+      "fxe5",
+      "dxe5",
+      "Nd7"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rf1",
+    "Kd3",
+    "Rg1"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172398710584#71",
+   "link": "https://www.chess.com/game/live/172398710584",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "nbasescu",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 0,
+   "ply": 71,
+   "moveNo": "36.",
+   "played": "d5",
+   "fen": "8/1p5p/3k1p1P/p5p1/P1KP4/1P3P2/8/8 w - - 0 36",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -310,
+   "playedCp": -514,
+   "depth": 22,
+   "best": "Kb5",
+   "bestLine": [
+    "Kb5",
+    "f5",
+    "Kc4",
+    "Kc6",
+    "Kd3",
+    "Kd5",
+    "Ke3",
+    "g4"
+   ],
+   "replyLine": [
+    "f5",
+    "Kd4",
+    "b6",
+    "Kc4",
+    "Ke5",
+    "Kd3",
+    "Kxd5",
+    "Ke3"
+   ],
+   "lines": [
+    {
+     "san": "Kb5",
+     "cp": -310,
+     "line": [
+      "Kb5",
+      "f5",
+      "Kc4",
+      "Kc6",
+      "Kd3",
+      "Kd5"
+     ]
+    },
+    {
+     "san": "Kd3",
+     "cp": -343,
+     "line": [
+      "Kd3",
+      "Kd5",
+      "Ke3",
+      "f5",
+      "Kd3",
+      "g4"
+     ]
+    },
+    {
+     "san": "Kc3",
+     "cp": -326,
+     "line": [
+      "Kc3",
+      "f5",
+      "Kd3",
+      "Kd5",
+      "Ke3",
+      "g4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kb5",
+    "Kd3",
+    "Kc3"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172398710584#75",
+   "link": "https://www.chess.com/game/live/172398710584",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "nbasescu",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 0,
+   "ply": 75,
+   "moveNo": "38.",
+   "played": "Ke3",
+   "fen": "8/1p5p/3k3P/p2P1p2/P2K2p1/1P3P2/8/8 w - - 0 38",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -371,
+   "playedCp": -593,
+   "depth": 21,
+   "best": "fxg4",
+   "bestLine": [
+    "fxg4",
+    "fxg4",
+    "Ke4",
+    "g3",
+    "Kf3",
+    "Kxd5",
+    "Kxg3",
+    "Ke5"
+   ],
+   "replyLine": [
+    "gxf3",
+    "Kxf3",
+    "Kxd5",
+    "Kf4",
+    "Ke6",
+    "Ke3",
+    "Ke5",
+    "Kd3"
+   ],
+   "lines": [
+    {
+     "san": "fxg4",
+     "cp": -371,
+     "line": [
+      "fxg4",
+      "fxg4",
+      "Ke4",
+      "g3",
+      "Kf3",
+      "Kxd5"
+     ]
+    },
+    {
+     "san": "Kd3",
+     "cp": -598,
+     "line": [
+      "Kd3",
+      "gxf3",
+      "Ke3",
+      "Kxd5",
+      "Kxf3",
+      "Ke5"
+     ]
+    },
+    {
+     "san": "Ke3",
+     "cp": -602,
+     "line": [
+      "Ke3",
+      "g3",
+      "f4",
+      "g2",
+      "Kf2",
+      "Kxd5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "fxg4"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172725707324#101",
+   "link": "https://www.chess.com/game/live/172725707324",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Matthias2303",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": -30,
+   "ply": 101,
+   "moveNo": "51.",
+   "played": "Re4+",
+   "fen": "7r/8/4R3/8/P1k5/1R5p/KP6/5r2 w - - 10 51",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 0,
+   "playedCp": -332,
+   "depth": 23,
+   "best": "Rbb6",
+   "bestLine": [
+    "Rbb6",
+    "h2",
+    "Rbc6+",
+    "Kd3",
+    "Rcd6+",
+    "Kc2",
+    "Rc6+",
+    "Kd1"
+   ],
+   "replyLine": [
+    "Kd5",
+    "Re2",
+    "h2",
+    "Rd2+",
+    "Ke6",
+    "Re2+",
+    "Kf5",
+    "Rb5+"
+   ],
+   "lines": [
+    {
+     "san": "Rbb6",
+     "cp": 0,
+     "line": [
+      "Rbb6",
+      "h2",
+      "Rbc6+",
+      "Kd3",
+      "Rcd6+",
+      "Kc2"
+     ]
+    },
+    {
+     "san": "Rc3+",
+     "cp": 0,
+     "line": [
+      "Rc3+",
+      "Kd4",
+      "Rcc6",
+      "Rf4",
+      "Rcd6+",
+      "Kc5"
+     ]
+    },
+    {
+     "san": "Rb5",
+     "cp": 0,
+     "line": [
+      "Rb5",
+      "Rf2",
+      "Rd6",
+      "h2",
+      "Rdd5",
+      "Ra8"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rbb6",
+    "Rc3+",
+    "Rb5"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172725707324#109",
+   "link": "https://www.chess.com/game/live/172725707324",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Matthias2303",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": -30,
+   "ply": 109,
+   "moveNo": "55.",
+   "played": "R6b5+",
+   "fen": "7r/8/1R6/2k5/P7/1R6/KP5p/5r2 w - - 4 55",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 0,
+   "playedCp": -334,
+   "depth": 18,
+   "best": "R3b5+",
+   "bestLine": [
+    "R3b5+",
+    "Kd4",
+    "Rd6+",
+    "Ke3",
+    "Re6+",
+    "Kd4"
+   ],
+   "replyLine": [
+    "Kd6",
+    "Rb6+",
+    "Ke7",
+    "Rb7+",
+    "Kf6",
+    "R3b6+",
+    "Kg5",
+    "Rg7+"
+   ],
+   "lines": [
+    {
+     "san": "R3b5+",
+     "cp": 0,
+     "line": [
+      "R3b5+",
+      "Kd4",
+      "Rd6+",
+      "Ke3",
+      "Re6+",
+      "Kd4"
+     ]
+    },
+    {
+     "san": "R6b5+",
+     "cp": -347,
+     "line": [
+      "R6b5+",
+      "Kd6",
+      "Rb6+",
+      "Ke7",
+      "Rb7+",
+      "Kf6"
+     ]
+    },
+    {
+     "san": "R3b4",
+     "cp": -510,
+     "line": [
+      "R3b4",
+      "h1=Q",
+      "R6b5+",
+      "Kd6",
+      "Rb6+",
+      "Ke7"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "R3b5+"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172767809856#71",
+   "link": "https://www.chess.com/game/live/172767809856",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "Calros_Magnusen",
+   "fam": "Queens Pawn Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 233,
+   "ply": 71,
+   "moveNo": "36.",
+   "played": "c3",
+   "fen": "3b4/p7/3kn3/1BpN1p2/4PP2/P3K3/1PP5/8 w - - 1 36",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 9998,
+   "playedCp": 279,
+   "depth": 21,
+   "best": "e5+",
+   "bestLine": [
+    "e5+",
+    "Kxd5",
+    "c4#"
+   ],
+   "replyLine": [
+    "fxe4",
+    "c4",
+    "Nd4",
+    "Kxe4",
+    "Ne6",
+    "Ke3",
+    "Nd4",
+    "Be8"
+   ],
+   "lines": [
+    {
+     "san": "e5+",
+     "cp": 9998,
+     "line": [
+      "e5+",
+      "Kxd5",
+      "c4#"
+     ]
+    },
+    {
+     "san": "Nc3",
+     "cp": 387,
+     "line": [
+      "Nc3",
+      "fxe4",
+      "Nxe4+",
+      "Kc7",
+      "Ba4",
+      "Kb6"
+     ]
+    },
+    {
+     "san": "Bc4",
+     "cp": 384,
+     "line": [
+      "Bc4",
+      "fxe4",
+      "Kxe4",
+      "Ng7",
+      "Ne3",
+      "Nh5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "e5+"
+   ],
+   "filtered": [
+    "best line is a mate",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172767809856#73",
+   "link": "https://www.chess.com/game/live/172767809856",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "Calros_Magnusen",
+   "fam": "Queens Pawn Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 233,
+   "ply": 73,
+   "moveNo": "37.",
+   "played": "b4",
+   "fen": "8/p7/3kn3/1BpN1p2/4PP1b/P1P1K3/1P6/8 w - - 1 37",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 9998,
+   "playedCp": 230,
+   "depth": 22,
+   "best": "e5+",
+   "bestLine": [
+    "e5+",
+    "Kxd5",
+    "c4#"
+   ],
+   "replyLine": [
+    "cxb4",
+    "cxb4",
+    "fxe4",
+    "Bc4",
+    "Bg3",
+    "Kxe4",
+    "Be1",
+    "Ne3"
+   ],
+   "lines": [
+    {
+     "san": "e5+",
+     "cp": 9998,
+     "line": [
+      "e5+",
+      "Kxd5",
+      "c4#"
+     ]
+    },
+    {
+     "san": "Kf3",
+     "cp": 421,
+     "line": [
+      "Kf3",
+      "fxe4+",
+      "Kxe4",
+      "Bg3",
+      "Bc4",
+      "Bh2"
+     ]
+    },
+    {
+     "san": "Bc4",
+     "cp": 418,
+     "line": [
+      "Bc4",
+      "fxe4",
+      "Kxe4",
+      "Ng7",
+      "Ne3",
+      "Be1"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "e5+"
+   ],
+   "filtered": [
+    "my move loses material",
+    "best line is a mate",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172767809856#77",
+   "link": "https://www.chess.com/game/live/172767809856",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "Calros_Magnusen",
+   "fam": "Queens Pawn Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 233,
+   "ply": 77,
+   "moveNo": "39.",
+   "played": "c4",
+   "fen": "8/p7/3kn3/1B1N1p2/1P2PP2/2P1K3/8/4b3 w - - 1 39",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 9998,
+   "playedCp": 344,
+   "depth": 22,
+   "best": "e5+",
+   "bestLine": [
+    "e5+",
+    "Kxd5",
+    "c4#"
+   ],
+   "replyLine": [
+    "fxe4",
+    "Kxe4",
+    "Bd2",
+    "Be8",
+    "Bc1",
+    "Ba4",
+    "a5",
+    "c5+"
+   ],
+   "lines": [
+    {
+     "san": "e5+",
+     "cp": 9998,
+     "line": [
+      "e5+",
+      "Kxd5",
+      "c4#"
+     ]
+    },
+    {
+     "san": "c4",
+     "cp": 349,
+     "line": [
+      "c4",
+      "fxe4",
+      "Kxe4",
+      "Bf2",
+      "Ba4",
+      "Bg1"
+     ]
+    },
+    {
+     "san": "Bc4",
+     "cp": 288,
+     "line": [
+      "Bc4",
+      "fxe4",
+      "Nf6",
+      "Ng7",
+      "Nxe4+",
+      "Kc6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "e5+"
+   ],
+   "filtered": [
+    "best line is a mate",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172767809856#81",
+   "link": "https://www.chess.com/game/live/172767809856",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "Calros_Magnusen",
+   "fam": "Queens Pawn Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 233,
+   "ply": 81,
+   "moveNo": "41.",
+   "played": "f5",
+   "fen": "3n4/p7/3k4/1B1N4/1PP1KP2/8/8/4b3 w - - 1 41",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 9997,
+   "playedCp": 449,
+   "depth": 20,
+   "best": "c5+",
+   "bestLine": [
+    "c5+",
+    "Ke6",
+    "Be8",
+    "Nb7",
+    "f5#"
+   ],
+   "replyLine": [
+    "Nb7",
+    "c5+",
+    "Nxc5+",
+    "bxc5+",
+    "Kxc5",
+    "f6",
+    "Bd2",
+    "Ba6"
+   ],
+   "lines": [
+    {
+     "san": "c5+",
+     "cp": 9997,
+     "line": [
+      "c5+",
+      "Ke6",
+      "Be8",
+      "Nb7",
+      "f5#"
+     ]
+    },
+    {
+     "san": "f5",
+     "cp": 442,
+     "line": [
+      "f5",
+      "Nb7",
+      "c5+",
+      "Nxc5+",
+      "bxc5+",
+      "Kxc5"
+     ]
+    },
+    {
+     "san": "Be8",
+     "cp": 364,
+     "line": [
+      "Be8",
+      "Nb7",
+      "f5",
+      "Bh4",
+      "c5+",
+      "Nxc5+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "c5+"
+   ],
+   "filtered": [
+    "best line is a mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172862645526#67",
+   "link": "https://www.chess.com/game/live/172862645526",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "Aristo95",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": -48,
+   "ply": 67,
+   "moveNo": "34.",
+   "played": "Rb1",
+   "fen": "1b6/5pk1/6p1/p6p/4B2P/6P1/r4PK1/5R2 w - - 0 34",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -66,
+   "playedCp": -267,
+   "depth": 20,
+   "best": "Rc1",
+   "bestLine": [
+    "Rc1",
+    "a4",
+    "Rc2",
+    "Rxc2",
+    "Bxc2",
+    "a3",
+    "Bb3",
+    "Kf6"
+   ],
+   "replyLine": [
+    "Ba7",
+    "Rb7",
+    "Rxf2+",
+    "Kh3",
+    "Bc5",
+    "Bc6",
+    "Re2",
+    "Bd5"
+   ],
+   "lines": [
+    {
+     "san": "Rc1",
+     "cp": -66,
+     "line": [
+      "Rc1",
+      "a4",
+      "Rc2",
+      "Rxc2",
+      "Bxc2",
+      "a3"
+     ]
+    },
+    {
+     "san": "Bd5",
+     "cp": -130,
+     "line": [
+      "Bd5",
+      "Rd2",
+      "Bc6",
+      "Ba7",
+      "Ba4",
+      "Rb2"
+     ]
+    },
+    {
+     "san": "Bc6",
+     "cp": -149,
+     "line": [
+      "Bc6",
+      "Ba7",
+      "Bd5",
+      "Rd2",
+      "Bb3",
+      "Bd4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rc1"
+   ],
+   "filtered": [
+    "my move loses material",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172862645526#69",
+   "link": "https://www.chess.com/game/live/172862645526",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "opp": "Aristo95",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": -48,
+   "ply": 69,
+   "moveNo": "35.",
+   "played": "Rb5",
+   "fen": "8/5pk1/6p1/p3b2p/4B2P/6P1/r4PK1/1R6 w - - 2 35",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -28,
+   "playedCp": -257,
+   "depth": 16,
+   "best": "Rb7",
+   "bestLine": [
+    "Rb7",
+    "Rd2",
+    "Rb5",
+    "Bc3",
+    "Bc6",
+    "a4",
+    "Rc5",
+    "Bd4"
+   ],
+   "replyLine": [
+    "Bd4",
+    "Bd5",
+    "Rxf2+",
+    "Kh3",
+    "Bc3",
+    "Rb7",
+    "Be1",
+    "Rd7"
+   ],
+   "lines": [
+    {
+     "san": "Rb7",
+     "cp": -28,
+     "line": [
+      "Rb7",
+      "Rd2",
+      "Rb5",
+      "Bc3",
+      "Bc6",
+      "a4"
+     ]
+    },
+    {
+     "san": "Rd1",
+     "cp": -42,
+     "line": [
+      "Rd1",
+      "a4",
+      "Rd5",
+      "f6",
+      "Rd7+",
+      "Kh6"
+     ]
+    },
+    {
+     "san": "Bd5",
+     "cp": -69,
+     "line": [
+      "Bd5",
+      "Rd2"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rb7",
+    "Rd1"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173026247126#91",
+   "link": "https://www.chess.com/game/live/173026247126",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "mrhadi0987",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": 0,
+   "ply": 91,
+   "moveNo": "46.",
+   "played": "d6",
+   "fen": "8/p4kp1/1p6/3PR3/5K1P/7r/8/8 w - - 0 46",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -3,
+   "playedCp": -181,
+   "depth": 18,
+   "best": "Rf5+",
+   "bestLine": [
+    "Rf5+",
+    "Ke7",
+    "Ke5",
+    "Re3+",
+    "Kd4",
+    "Re1",
+    "h5",
+    "Kd6"
+   ],
+   "replyLine": [
+    "Rxh4+",
+    "Ke3",
+    "Rh6",
+    "Re7+",
+    "Kf8",
+    "Rd7",
+    "Re6+",
+    "Kf4"
+   ],
+   "lines": [
+    {
+     "san": "Rf5+",
+     "cp": -3,
+     "line": [
+      "Rf5+",
+      "Ke7",
+      "Ke5",
+      "Re3+",
+      "Kd4",
+      "Re1"
+     ]
+    },
+    {
+     "san": "h5",
+     "cp": -7,
+     "line": [
+      "h5",
+      "a5",
+      "Rf5+",
+      "Ke7",
+      "Ke5",
+      "a4"
+     ]
+    },
+    {
+     "san": "Re6",
+     "cp": -12,
+     "line": [
+      "Re6",
+      "Rxh4+",
+      "Ke5",
+      "Rh1",
+      "Rc6",
+      "Re1+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rf5+",
+    "h5",
+    "Re6"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173026247126#93",
+   "link": "https://www.chess.com/game/live/173026247126",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "mrhadi0987",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook endings",
+   "egEntry": 0,
+   "ply": 93,
+   "moveNo": "47.",
+   "played": "Kf5",
+   "fen": "8/p4kp1/1p1P4/4R3/5K1r/8/8/8 w - - 0 47",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -142,
+   "playedCp": -4228,
+   "depth": 20,
+   "best": "Ke3",
+   "bestLine": [
+    "Ke3",
+    "Rh6",
+    "Re7+",
+    "Kf8",
+    "Rd7",
+    "Re6+",
+    "Kf4",
+    "g6"
+   ],
+   "replyLine": [
+    "Rh5+",
+    "Kf4",
+    "Rxe5",
+    "Kxe5",
+    "Ke8",
+    "Kd5",
+    "Kd7",
+    "Kc4"
+   ],
+   "lines": [
+    {
+     "san": "Ke3",
+     "cp": -142,
+     "line": [
+      "Ke3",
+      "Rh6",
+      "Re7+",
+      "Kf8",
+      "Rd7",
+      "Re6+"
+     ]
+    },
+    {
+     "san": "Kg5",
+     "cp": -361,
+     "line": [
+      "Kg5",
+      "Rh6",
+      "Re7+",
+      "Kf8",
+      "Rxa7",
+      "Rxd6"
+     ]
+    },
+    {
+     "san": "Kf3",
+     "cp": -432,
+     "line": [
+      "Kf3",
+      "Rd4",
+      "Re7+",
+      "Kf6",
+      "Rxa7",
+      "Rxd6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ke3"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173275457310#73",
+   "link": "https://www.chess.com/game/live/173275457310",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "franzjosephIT",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 46,
+   "ply": 73,
+   "moveNo": "37.",
+   "played": "Nd8",
+   "fen": "6k1/5pp1/2N1p3/1n1pP1KP/8/1PR5/3r1PP1/8 w - - 1 37",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 70,
+   "playedCp": -585,
+   "depth": 18,
+   "best": "Rc5",
+   "bestLine": [
+    "Rc5",
+    "Na3",
+    "Nb8",
+    "Kf8",
+    "Rc8+",
+    "Ke7",
+    "Rc7+",
+    "Kf8"
+   ],
+   "replyLine": [
+    "Nxc3",
+    "Nc6",
+    "d4",
+    "h6",
+    "gxh6+",
+    "Kxh6",
+    "d3",
+    "Nb4"
+   ],
+   "lines": [
+    {
+     "san": "Rc5",
+     "cp": 70,
+     "line": [
+      "Rc5",
+      "Na3",
+      "Nb8",
+      "Kf8",
+      "Rc8+",
+      "Ke7"
+     ]
+    },
+    {
+     "san": "Rf3",
+     "cp": 0,
+     "line": [
+      "Rf3",
+      "Rc2",
+      "Nb4",
+      "Re2",
+      "Nc6"
+     ]
+    },
+    {
+     "san": "Rc1",
+     "cp": -21,
+     "line": [
+      "Rc1",
+      "Rxf2",
+      "g4",
+      "Rf3",
+      "Kh4",
+      "Rxb3"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rc5"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173339104292#85",
+   "link": "https://www.chess.com/game/live/173339104292",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "divhero",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 229,
+   "ply": 85,
+   "moveNo": "43.",
+   "played": "Rd8",
+   "fen": "R7/5pbk/6p1/3pP3/2p5/2P5/5PP1/6K1 w - - 1 43",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 424,
+   "playedCp": 210,
+   "depth": 21,
+   "best": "f4",
+   "bestLine": [
+    "f4",
+    "g5",
+    "Rd8",
+    "gxf4",
+    "Rxd5",
+    "Kg6",
+    "Rc5",
+    "Kf5"
+   ],
+   "replyLine": [
+    "Bxe5",
+    "Rxd5",
+    "Bxc3",
+    "Rc5",
+    "f5",
+    "Rxc4",
+    "Be5",
+    "Rc5"
+   ],
+   "lines": [
+    {
+     "san": "f4",
+     "cp": 424,
+     "line": [
+      "f4",
+      "g5",
+      "Rd8",
+      "gxf4",
+      "Rxd5",
+      "Kg6"
+     ]
+    },
+    {
+     "san": "Re8",
+     "cp": 415,
+     "line": [
+      "Re8",
+      "Bh6",
+      "Re7",
+      "Kg8",
+      "e6",
+      "fxe6"
+     ]
+    },
+    {
+     "san": "Ra7",
+     "cp": 365,
+     "line": [
+      "Ra7",
+      "Bxe5",
+      "Rxf7+",
+      "Kh6",
+      "Rd7",
+      "Bxc3"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "f4",
+    "Re8"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173339104292#111",
+   "link": "https://www.chess.com/game/live/173339104292",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "divhero",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 229,
+   "ply": 111,
+   "moveNo": "56.",
+   "played": "f5",
+   "fen": "8/2R2pk1/6p1/8/4KPP1/b7/8/8 w - - 15 56",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 178,
+   "playedCp": 35,
+   "depth": 20,
+   "best": "Kd5",
+   "bestLine": [
+    "Kd5"
+   ],
+   "replyLine": [
+    "Kf6",
+    "Rb7",
+    "gxf5+",
+    "gxf5",
+    "Bc5",
+    "Rb2",
+    "Be7",
+    "Rb6+"
+   ],
+   "lines": [
+    {
+     "san": "Kd5",
+     "cp": 178,
+     "line": [
+      "Kd5"
+     ]
+    },
+    {
+     "san": "Rc2",
+     "cp": 173,
+     "line": [
+      "Rc2",
+      "Bb4",
+      "Kd5",
+      "Kf8",
+      "Kc6",
+      "Be1"
+     ]
+    },
+    {
+     "san": "Rc4",
+     "cp": 136,
+     "line": [
+      "Rc4",
+      "Kf8",
+      "Rc8+",
+      "Kg7",
+      "Rc2",
+      "Bb4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kd5",
+    "Rc2"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173339104292#119",
+   "link": "https://www.chess.com/game/live/173339104292",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "divhero",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 229,
+   "ply": 119,
+   "moveNo": "60.",
+   "played": "f6+",
+   "fen": "8/5pk1/2R5/3K1Pp1/5bP1/8/8/8 w - - 6 60",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 614,
+   "playedCp": 16,
+   "depth": 19,
+   "best": "Rc5",
+   "bestLine": [
+    "Rc5",
+    "Kf6",
+    "Rc4",
+    "Kg7",
+    "Re4",
+    "Bc1",
+    "Kc6",
+    "Bb2"
+   ],
+   "replyLine": [
+    "Kg6",
+    "Rb6",
+    "Bd2",
+    "Rb2",
+    "Be3",
+    "Rb5",
+    "Kxf6",
+    "Kd6"
+   ],
+   "lines": [
+    {
+     "san": "Rc5",
+     "cp": 614,
+     "line": [
+      "Rc5",
+      "Kf6",
+      "Rc4",
+      "Kg7",
+      "Re4",
+      "Bc1"
+     ]
+    },
+    {
+     "san": "Rc4",
+     "cp": 561,
+     "line": [
+      "Rc4",
+      "Kf6",
+      "Re4",
+      "Kg7",
+      "Kc6",
+      "Bg3"
+     ]
+    },
+    {
+     "san": "Ra6",
+     "cp": 494,
+     "line": [
+      "Ra6",
+      "Kf8",
+      "Kc6",
+      "Ke7",
+      "Ra7+",
+      "Kf6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rc5",
+    "Rc4"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173658338826#73",
+   "link": "https://www.chess.com/game/live/173658338826",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "AxelOptics",
+   "fam": "Old Benoni Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 3,
+   "ply": 73,
+   "moveNo": "37.",
+   "played": "Re7",
+   "fen": "4R3/1p5p/p1k3p1/5p2/2np1P2/7P/6P1/5K2 w - - 0 37",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -154,
+   "playedCp": -372,
+   "depth": 15,
+   "best": "Ke2",
+   "bestLine": [
+    "Ke2",
+    "Kc5",
+    "Re7",
+    "b5",
+    "g4",
+    "a5",
+    "Rxh7",
+    "a4"
+   ],
+   "replyLine": [
+    "d3",
+    "g4",
+    "b5",
+    "gxf5",
+    "gxf5",
+    "Rxh7",
+    "b4",
+    "Rg7"
+   ],
+   "lines": [
+    {
+     "san": "Ke2",
+     "cp": -154,
+     "line": [
+      "Ke2",
+      "Kc5",
+      "Re7",
+      "b5",
+      "g4",
+      "a5"
+     ]
+    },
+    {
+     "san": "Rc8+",
+     "cp": -239,
+     "line": [
+      "Rc8+",
+      "Kd5",
+      "Ke2",
+      "b5",
+      "Kd3",
+      "a5"
+     ]
+    },
+    {
+     "san": "g4",
+     "cp": -250,
+     "line": [
+      "g4",
+      "d3",
+      "Rd8",
+      "d2",
+      "Ke2",
+      "b5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ke2"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173658338826#75",
+   "link": "https://www.chess.com/game/live/173658338826",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "AxelOptics",
+   "fam": "Old Benoni Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 3,
+   "ply": 75,
+   "moveNo": "38.",
+   "played": "Rxh7",
+   "fen": "8/4R2p/p1k3p1/1p3p2/2np1P2/7P/6P1/5K2 w - b6 0 38",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -229,
+   "playedCp": -492,
+   "depth": 17,
+   "best": "Ke2",
+   "bestLine": [
+    "Ke2",
+    "a5",
+    "Kd3",
+    "Kc5",
+    "g4",
+    "a4",
+    "gxf5",
+    "gxf5"
+   ],
+   "replyLine": [
+    "b4",
+    "Rh8",
+    "b3",
+    "Rc8+",
+    "Kb5",
+    "Rb8+",
+    "Nb6",
+    "Re8"
+   ],
+   "lines": [
+    {
+     "san": "Ke2",
+     "cp": -229,
+     "line": [
+      "Ke2",
+      "a5",
+      "Kd3",
+      "Kc5",
+      "g4",
+      "a4"
+     ]
+    },
+    {
+     "san": "Re6+",
+     "cp": -428,
+     "line": [
+      "Re6+",
+      "Kc5",
+      "Rxa6",
+      "d3",
+      "Ra7",
+      "Kb4"
+     ]
+    },
+    {
+     "san": "Ra7",
+     "cp": -444,
+     "line": [
+      "Ra7",
+      "d3",
+      "Rxa6+",
+      "Kc5",
+      "Ra7",
+      "Kb4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ke2"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173727149984#75",
+   "link": "https://www.chess.com/game/live/173727149984",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "kingsksksk",
+   "fam": "Old Benoni Defense",
+   "egType": "Queen endings",
+   "egEntry": 329,
+   "ply": 75,
+   "moveNo": "38.",
+   "played": "gxf4",
+   "fen": "8/1p2k3/4p1p1/2q5/P4r2/1P4P1/2P2QP1/6K1 w - - 0 38",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 3784,
+   "playedCp": 365,
+   "depth": 20,
+   "best": "Qxc5+",
+   "bestLine": [
+    "Qxc5+",
+    "Ke8",
+    "Qc8+",
+    "Ke7",
+    "Qxb7+",
+    "Kd6",
+    "Qb8+",
+    "Kc6"
+   ],
+   "replyLine": [
+    "Qd6",
+    "Qf3",
+    "Qc5+",
+    "Kh2",
+    "b6",
+    "Qe2",
+    "g5",
+    "fxg5"
+   ],
+   "lines": [
+    {
+     "san": "Qxc5+",
+     "cp": 3784,
+     "line": [
+      "Qxc5+",
+      "Ke8",
+      "Qc8+",
+      "Ke7",
+      "Qxb7+",
+      "Kd6"
+     ]
+    },
+    {
+     "san": "gxf4",
+     "cp": 335,
+     "line": [
+      "gxf4",
+      "Qd5",
+      "Qf3",
+      "Qc5+",
+      "Kh2",
+      "b6"
+     ]
+    },
+    {
+     "san": "Kh2",
+     "cp": -9995,
+     "line": [
+      "Kh2",
+      "Rxf2",
+      "g4",
+      "Qe3",
+      "a5",
+      "Rf7"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Qxc5+"
+   ],
+   "filtered": [
+    "best move wins material by force",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173727149984#77",
+   "link": "https://www.chess.com/game/live/173727149984",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "kingsksksk",
+   "fam": "Old Benoni Defense",
+   "egType": "Queen endings",
+   "egEntry": 329,
+   "ply": 77,
+   "moveNo": "39.",
+   "played": "g3",
+   "fen": "8/1p2k3/3qp1p1/8/P4P2/1P6/2P2QP1/6K1 w - - 1 39",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 374,
+   "playedCp": 138,
+   "depth": 18,
+   "best": "Qh4+",
+   "bestLine": [
+    "Qh4+",
+    "Kf7",
+    "Qh7+",
+    "Kf8",
+    "Qxg6",
+    "Qxf4",
+    "Qd3",
+    "Ke7"
+   ],
+   "replyLine": [
+    "Qd1+",
+    "Kh2",
+    "Kf7",
+    "Qc5",
+    "Qe2+",
+    "Kg1",
+    "Qe1+",
+    "Kg2"
+   ],
+   "lines": [
+    {
+     "san": "Qh4+",
+     "cp": 374,
+     "line": [
+      "Qh4+",
+      "Kf7",
+      "Qh7+",
+      "Kf8",
+      "Qxg6",
+      "Qxf4"
+     ]
+    },
+    {
+     "san": "Qa7",
+     "cp": 371,
+     "line": [
+      "Qa7",
+      "Qc7",
+      "Qf2",
+      "Qc3",
+      "Kh2",
+      "Qh8+"
+     ]
+    },
+    {
+     "san": "Qf3",
+     "cp": 367,
+     "line": [
+      "Qf3",
+      "b6",
+      "Qe3",
+      "Qd1+",
+      "Kh2",
+      "Qxc2"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Qh4+",
+    "Qa7",
+    "Qf3"
+   ],
+   "filtered": [
+    "best move wins material by force"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173727149984#117",
+   "link": "https://www.chess.com/game/live/173727149984",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "opp": "kingsksksk",
+   "fam": "Old Benoni Defense",
+   "egType": "Queen endings",
+   "egEntry": 329,
+   "ply": 117,
+   "moveNo": "59.",
+   "played": "Kh3",
+   "fen": "8/2P2k2/4p1p1/4Q3/P4P2/1P4P1/4q1K1/8 w - - 1 59",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 9995,
+   "playedCp": 0,
+   "depth": 23,
+   "best": "Qxe2",
+   "bestLine": [
+    "Qxe2",
+    "e5",
+    "c8=Q",
+    "g5",
+    "Qxe5",
+    "Kg6",
+    "Qxg5+",
+    "Kh7"
+   ],
+   "replyLine": [
+    "Qf1+",
+    "Kh2",
+    "Qf2+",
+    "Kh1",
+    "Qf1+"
+   ],
+   "lines": [
+    {
+     "san": "Qxe2",
+     "cp": 9995,
+     "line": [
+      "Qxe2",
+      "e5",
+      "c8=Q",
+      "g5",
+      "Qxe5",
+      "Kg6"
+     ]
+    },
+    {
+     "san": "Kg1",
+     "cp": 472,
+     "line": [
+      "Kg1",
+      "Qc2",
+      "a5",
+      "Qd1+",
+      "Kf2",
+      "Qc2+"
+     ]
+    },
+    {
+     "san": "Kh1",
+     "cp": 0,
+     "line": [
+      "Kh1",
+      "Qf1+",
+      "Kh2",
+      "Qf2+",
+      "Kh3",
+      "Qf1+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Qxe2"
+   ],
+   "filtered": [
+    "best move wins material by force",
+    "best line is a mate",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#61",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "PetoLeko210",
+   "fam": "French Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 311,
+   "ply": 61,
+   "moveNo": "31.",
+   "played": "f4",
+   "fen": "2Rr1k2/3P1np1/p3pp2/1p1p3p/8/P7/5PPP/2R3K1 w - - 4 31",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 252,
+   "playedCp": 12,
+   "depth": 19,
+   "best": "R1c6",
+   "bestLine": [
+    "R1c6",
+    "Ke7",
+    "Rxd8",
+    "Nxd8",
+    "Rxa6",
+    "e5",
+    "Rb6",
+    "Kxd7"
+   ],
+   "replyLine": [
+    "Ke7",
+    "Rxd8",
+    "Nxd8",
+    "Rc7",
+    "e5",
+    "Ra7",
+    "Ne6",
+    "fxe5"
+   ],
+   "lines": [
+    {
+     "san": "R1c6",
+     "cp": 252,
+     "line": [
+      "R1c6",
+      "Ke7",
+      "Rxd8",
+      "Nxd8",
+      "Rxa6",
+      "e5"
+     ]
+    },
+    {
+     "san": "Rxd8+",
+     "cp": 149,
+     "line": [
+      "Rxd8+",
+      "Nxd8",
+      "Rc7",
+      "Ke7",
+      "Ra7",
+      "Nc6"
+     ]
+    },
+    {
+     "san": "f4",
+     "cp": 62,
+     "line": [
+      "f4",
+      "Ke7",
+      "Rxd8",
+      "Nxd8",
+      "Rc7",
+      "e5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "R1c6"
+   ],
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#77",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "PetoLeko210",
+   "fam": "French Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 311,
+   "ply": 77,
+   "moveNo": "39.",
+   "played": "Rc1",
+   "fen": "2R5/1k4p1/p3pp2/1p3n1p/3p1P2/P2K4/6PP/8 w - - 6 39",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 195,
+   "playedCp": -12,
+   "depth": 17,
+   "best": "Re8",
+   "bestLine": [
+    "Re8",
+    "Kb6",
+    "Rxe6+",
+    "Ka5",
+    "Ke4",
+    "Ne3",
+    "Kxd4",
+    "Nc2+"
+   ],
+   "replyLine": [
+    "h4",
+    "Rc2",
+    "Ne3",
+    "Rf2",
+    "e5",
+    "fxe5",
+    "fxe5",
+    "Rf7+"
+   ],
+   "lines": [
+    {
+     "san": "Re8",
+     "cp": 195,
+     "line": [
+      "Re8",
+      "Kb6",
+      "Rxe6+",
+      "Ka5",
+      "Ke4",
+      "Ne3"
+     ]
+    },
+    {
+     "san": "Rh8",
+     "cp": 100,
+     "line": [
+      "Rh8",
+      "a5",
+      "Rxh5",
+      "b4",
+      "axb4",
+      "axb4"
+     ]
+    },
+    {
+     "san": "Rd8",
+     "cp": -21,
+     "line": [
+      "Rd8",
+      "Kc6",
+      "Ke4",
+      "a5",
+      "Ra8",
+      "h4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Re8"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#79",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "PetoLeko210",
+   "fam": "French Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 311,
+   "ply": 79,
+   "moveNo": "40.",
+   "played": "h3",
+   "fen": "8/6p1/pk2pp2/1p3n1p/3p1P2/P2K4/6PP/2R5 w - - 8 40",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 25,
+   "playedCp": -140,
+   "depth": 16,
+   "best": "Rc8",
+   "bestLine": [
+    "Rc8",
+    "Nd6",
+    "Rh8",
+    "Nc4",
+    "Kxd4",
+    "Nxa3",
+    "Kc3",
+    "a5"
+   ],
+   "replyLine": [
+    "h4",
+    "Ke4",
+    "a5",
+    "Rb1",
+    "a4",
+    "Rc1",
+    "b4",
+    "axb4"
+   ],
+   "lines": [
+    {
+     "san": "Rc8",
+     "cp": 25,
+     "line": [
+      "Rc8",
+      "Nd6",
+      "Rh8",
+      "Nc4",
+      "Kxd4",
+      "Nxa3"
+     ]
+    },
+    {
+     "san": "Ke4",
+     "cp": -92,
+     "line": [
+      "Ke4",
+      "a5",
+      "g3",
+      "a4",
+      "Rc2",
+      "Ne3"
+     ]
+    },
+    {
+     "san": "Re1",
+     "cp": -113,
+     "line": [
+      "Re1",
+      "Ne3",
+      "Rc1",
+      "e5",
+      "Rc8",
+      "Nc4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rc8"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#95",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "PetoLeko210",
+   "fam": "French Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 311,
+   "ply": 95,
+   "moveNo": "48.",
+   "played": "Kg6",
+   "fen": "8/6p1/p1R5/kp3K2/5P1p/n6P/8/8 w - - 0 48",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 150,
+   "playedCp": -70,
+   "depth": 19,
+   "best": "Ke5",
+   "bestLine": [
+    "Ke5",
+    "b4",
+    "Kd4",
+    "b3",
+    "Kc3",
+    "Nb5+",
+    "Kb2",
+    "Kb4"
+   ],
+   "replyLine": [
+    "b4",
+    "Kxg7",
+    "b3",
+    "f5",
+    "b2",
+    "f6",
+    "b1=Q",
+    "f7"
+   ],
+   "lines": [
+    {
+     "san": "Ke5",
+     "cp": 150,
+     "line": [
+      "Ke5",
+      "b4",
+      "Kd4",
+      "b3",
+      "Kc3",
+      "Nb5+"
+     ]
+    },
+    {
+     "san": "Ke4",
+     "cp": 144,
+     "line": [
+      "Ke4",
+      "b4",
+      "Kd4",
+      "b3",
+      "Kc3",
+      "Nb5+"
+     ]
+    },
+    {
+     "san": "Rg6",
+     "cp": 0,
+     "line": [
+      "Rg6",
+      "b4",
+      "Rxg7",
+      "b3",
+      "Rg1",
+      "b2"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ke5",
+    "Ke4"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#99",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "PetoLeko210",
+   "fam": "French Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 311,
+   "ply": 99,
+   "moveNo": "50.",
+   "played": "Rc3",
+   "fen": "8/6K1/p1R5/k7/5P1p/np5P/8/8 w - - 0 50",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -27,
+   "playedCp": -300,
+   "depth": 16,
+   "best": "f5",
+   "bestLine": [
+    "f5",
+    "b2",
+    "f6",
+    "b1=Q",
+    "f7",
+    "Qb7",
+    "Rg6",
+    "Nc4"
+   ],
+   "replyLine": [
+    "Kb4",
+    "Re3",
+    "b2",
+    "Re1",
+    "a5",
+    "f5",
+    "Nb5",
+    "f6"
+   ],
+   "lines": [
+    {
+     "san": "f5",
+     "cp": -27,
+     "line": [
+      "f5",
+      "b2",
+      "f6",
+      "b1=Q",
+      "f7",
+      "Qb7"
+     ]
+    },
+    {
+     "san": "Rg6",
+     "cp": -335,
+     "line": [
+      "Rg6",
+      "b2",
+      "f5",
+      "b1=Q",
+      "f6",
+      "Qb2"
+     ]
+    },
+    {
+     "san": "Rc3",
+     "cp": -336,
+     "line": [
+      "Rc3",
+      "Ka4",
+      "f5",
+      "b2",
+      "Rf3",
+      "b1=Q"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "f5"
+   ],
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#101",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "PetoLeko210",
+   "fam": "French Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 311,
+   "ply": 101,
+   "moveNo": "51.",
+   "played": "Rb3",
+   "fen": "8/6K1/p7/k7/5P1p/n1R4P/1p6/8 w - - 0 51",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -162,
+   "playedCp": -487,
+   "depth": 17,
+   "best": "Rxa3+",
+   "bestLine": [
+    "Rxa3+",
+    "Kb4",
+    "Rxa6",
+    "Kc5",
+    "f5",
+    "b1=Q",
+    "f6",
+    "Qg1+"
+   ],
+   "replyLine": [
+    "b1=Q",
+    "Rxb1",
+    "Nxb1",
+    "Kf6",
+    "Nd2",
+    "f5",
+    "Nf3",
+    "Kg6"
+   ],
+   "lines": [
+    {
+     "san": "Rxa3+",
+     "cp": -162,
+     "line": [
+      "Rxa3+",
+      "Kb4",
+      "Rxa6",
+      "Kc5",
+      "f5",
+      "b1=Q"
+     ]
+    },
+    {
+     "san": "f5",
+     "cp": -400,
+     "line": [
+      "f5",
+      "b1=Q",
+      "f6",
+      "Ka4",
+      "Rc7",
+      "Qg1+"
+     ]
+    },
+    {
+     "san": "Rc5+",
+     "cp": -409,
+     "line": [
+      "Rc5+",
+      "Ka4",
+      "Rg5",
+      "b1=Q",
+      "f5",
+      "Qb7+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rxa3+"
+   ],
+   "filtered": [
+    "my move loses material",
+    "best move wins material by force",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164254229756#81",
+   "link": "https://www.chess.com/game/live/164254229756",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "KashinadhMG",
+   "fam": "Queens Pawn Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 21,
+   "ply": 81,
+   "moveNo": "41.",
+   "played": "h5",
+   "fen": "8/5k2/1p6/p2p1BK1/2bp3P/P1P5/1P6/8 w - - 0 41",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 508,
+   "playedCp": -9,
+   "depth": 19,
+   "best": "cxd4",
+   "bestLine": [
+    "cxd4",
+    "Ke7",
+    "Bc2",
+    "Be2",
+    "Bg6",
+    "Bf3",
+    "h5",
+    "Bxh5"
+   ],
+   "replyLine": [
+    "d3",
+    "Bg6+",
+    "Kf8",
+    "Kf4",
+    "d2",
+    "Bc2",
+    "Be2",
+    "Ke5"
+   ],
+   "lines": [
+    {
+     "san": "cxd4",
+     "cp": 508,
+     "line": [
+      "cxd4",
+      "Ke7",
+      "Bc2",
+      "Be2",
+      "Bg6",
+      "Bf3"
+     ]
+    },
+    {
+     "san": "Bg6+",
+     "cp": 502,
+     "line": [
+      "Bg6+",
+      "Ke7",
+      "cxd4",
+      "a4",
+      "h5",
+      "b5"
+     ]
+    },
+    {
+     "san": "Bc2",
+     "cp": 101,
+     "line": [
+      "Bc2",
+      "dxc3",
+      "bxc3",
+      "b5",
+      "h5",
+      "d4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "cxd4",
+    "Bg6+"
+   ],
+   "filtered": [
+    "best move wins material by force"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164254229756#83",
+   "link": "https://www.chess.com/game/live/164254229756",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "KashinadhMG",
+   "fam": "Queens Pawn Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 21,
+   "ply": 83,
+   "moveNo": "42.",
+   "played": "h6",
+   "fen": "8/5k2/8/pp1p1BKP/2bp4/P1P5/1P6/8 w - - 0 42",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 564,
+   "playedCp": 0,
+   "depth": 19,
+   "best": "Bg6+",
+   "bestLine": [
+    "Bg6+",
+    "Kg8",
+    "cxd4",
+    "Be2",
+    "Kf6",
+    "Bc4",
+    "h6",
+    "Bb3"
+   ],
+   "replyLine": [
+    "d3",
+    "Be6+",
+    "Kxe6",
+    "h7",
+    "d2",
+    "h8=Q",
+    "d1=Q",
+    "Qe8+"
+   ],
+   "lines": [
+    {
+     "san": "Bg6+",
+     "cp": 564,
+     "line": [
+      "Bg6+",
+      "Kg8",
+      "cxd4",
+      "Be2",
+      "Kf6",
+      "Bc4"
+     ]
+    },
+    {
+     "san": "cxd4",
+     "cp": 546,
+     "line": [
+      "cxd4",
+      "Bf1",
+      "h6",
+      "b4",
+      "Bg6+",
+      "Kg8"
+     ]
+    },
+    {
+     "san": "Kf4",
+     "cp": 78,
+     "line": [
+      "Kf4",
+      "dxc3",
+      "bxc3",
+      "d4",
+      "cxd4",
+      "b4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Bg6+",
+    "cxd4"
+   ],
+   "filtered": [
+    "my move loses material",
+    "best move wins material by force"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164254229756#85",
+   "link": "https://www.chess.com/game/live/164254229756",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "KashinadhMG",
+   "fam": "Queens Pawn Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 21,
+   "ply": 85,
+   "moveNo": "43.",
+   "played": "Bg4",
+   "fen": "8/5k2/7P/pp1p1BK1/2b5/P1Pp4/1P6/8 w - - 0 43",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 5,
+   "playedCp": -308,
+   "depth": 24,
+   "best": "Kf4",
+   "bestLine": [
+    "Kf4",
+    "d2",
+    "Bc2",
+    "Be2",
+    "a4",
+    "bxa4",
+    "Ke5",
+    "d1=R"
+   ],
+   "replyLine": [
+    "d2",
+    "a4",
+    "bxa4",
+    "Bf3",
+    "Bb3",
+    "Kf5",
+    "Kg8",
+    "Ke5"
+   ],
+   "lines": [
+    {
+     "san": "Kf4",
+     "cp": 5,
+     "line": [
+      "Kf4",
+      "d2",
+      "Bc2",
+      "Be2",
+      "a4",
+      "bxa4"
+     ]
+    },
+    {
+     "san": "Bg6+",
+     "cp": 2,
+     "line": [
+      "Bg6+",
+      "Kg8",
+      "Kf4",
+      "d2",
+      "Bc2",
+      "Be2"
+     ]
+    },
+    {
+     "san": "Be6+",
+     "cp": 0,
+     "line": [
+      "Be6+",
+      "Kxe6",
+      "h7",
+      "d2",
+      "h8=Q",
+      "d1=Q"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kf4",
+    "Bg6+",
+    "Be6+"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164254229756#93",
+   "link": "https://www.chess.com/game/live/164254229756",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "KashinadhMG",
+   "fam": "Queens Pawn Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 21,
+   "ply": 93,
+   "moveNo": "47.",
+   "played": "Kxd5",
+   "fen": "8/5k2/7P/pp1pK3/8/P1P5/1P6/3b4 w - - 0 47",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -10,
+   "playedCp": -434,
+   "depth": 19,
+   "best": "a4",
+   "bestLine": [
+    "a4",
+    "bxa4",
+    "Kxd5",
+    "Kg6",
+    "c4",
+    "Kxh6",
+    "c5",
+    "Kg5"
+   ],
+   "replyLine": [
+    "a4",
+    "h7",
+    "Kg7",
+    "h8=Q+",
+    "Kxh8",
+    "Ke5",
+    "Kg7",
+    "Ke4"
+   ],
+   "lines": [
+    {
+     "san": "a4",
+     "cp": -10,
+     "line": [
+      "a4",
+      "bxa4",
+      "Kxd5",
+      "Kg6",
+      "c4",
+      "Kxh6"
+     ]
+    },
+    {
+     "san": "h7",
+     "cp": -323,
+     "line": [
+      "h7",
+      "Kg7",
+      "Kxd5",
+      "a4",
+      "h8=Q+",
+      "Kxh8"
+     ]
+    },
+    {
+     "san": "Kxd5",
+     "cp": -350,
+     "line": [
+      "Kxd5",
+      "a4",
+      "h7",
+      "Kg7",
+      "h8=Q+",
+      "Kxh8"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "a4"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/164477793472#65",
+   "link": "https://www.chess.com/game/live/164477793472",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "RatherLoseThanDraw",
+   "fam": "Owens Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 268,
+   "ply": 65,
+   "moveNo": "33.",
+   "played": "Rh1",
+   "fen": "r7/p1R5/b3pkp1/3p4/P1p2P2/1P6/2P2K2/6R1 w - - 5 33",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 428,
+   "playedCp": 245,
+   "depth": 18,
+   "best": "b4",
+   "bestLine": [
+    "b4",
+    "d4",
+    "b5",
+    "Rh8",
+    "bxa6",
+    "Rh2+",
+    "Kf3",
+    "Rxc2"
+   ],
+   "replyLine": [
+    "cxb3",
+    "cxb3",
+    "Bd3",
+    "Ke3",
+    "Be4",
+    "Rhh7",
+    "Rf8",
+    "Kd4"
+   ],
+   "lines": [
+    {
+     "san": "b4",
+     "cp": 428,
+     "line": [
+      "b4",
+      "d4",
+      "b5",
+      "Rh8",
+      "bxa6",
+      "Rh2+"
+     ]
+    },
+    {
+     "san": "Rc6",
+     "cp": 358,
+     "line": [
+      "Rc6",
+      "Bc8",
+      "Rh1",
+      "cxb3",
+      "cxb3",
+      "d4"
+     ]
+    },
+    {
+     "san": "Rd1",
+     "cp": 339,
+     "line": [
+      "Rd1",
+      "cxb3",
+      "cxb3",
+      "Kf5",
+      "Rf7+",
+      "Ke4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "b4"
+   ],
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164477793472#73",
+   "link": "https://www.chess.com/game/live/164477793472",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "RatherLoseThanDraw",
+   "fam": "Owens Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 268,
+   "ply": 73,
+   "moveNo": "37.",
+   "played": "Ke3",
+   "fen": "1r6/R6R/4p1p1/3p1k2/P4P2/1P1b4/5K2/8 w - - 3 37",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 324,
+   "playedCp": 42,
+   "depth": 16,
+   "best": "Rhf7+",
+   "bestLine": [
+    "Rhf7+",
+    "Kg4",
+    "Rab7",
+    "Ra8",
+    "Rb4",
+    "Bf5",
+    "Rc7",
+    "Bd3"
+   ],
+   "replyLine": [
+    "Rxb3",
+    "Kd4",
+    "Kg4",
+    "Rh1",
+    "Ra3",
+    "Ke5",
+    "Bf5",
+    "Rg1+"
+   ],
+   "lines": [
+    {
+     "san": "Rhf7+",
+     "cp": 324,
+     "line": [
+      "Rhf7+",
+      "Kg4",
+      "Rab7",
+      "Ra8",
+      "Rb4",
+      "Bf5"
+     ]
+    },
+    {
+     "san": "Rab7",
+     "cp": 314,
+     "line": [
+      "Rab7",
+      "Ra8",
+      "Ke3",
+      "Be4",
+      "Rhf7+",
+      "Kg4"
+     ]
+    },
+    {
+     "san": "Raf7+",
+     "cp": 270,
+     "line": [
+      "Raf7+",
+      "Kg4",
+      "Rb7",
+      "Ra8",
+      "Ke3",
+      "Be4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rhf7+",
+    "Rab7"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164477793472#89",
+   "link": "https://www.chess.com/game/live/164477793472",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "RatherLoseThanDraw",
+   "fam": "Owens Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 268,
+   "ply": 89,
+   "moveNo": "45.",
+   "played": "Kc7",
+   "fen": "8/5R1R/PK2p1p1/3p4/1r4k1/3b4/8/8 w - - 5 45",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 218,
+   "playedCp": -7,
+   "depth": 18,
+   "best": "Kc5",
+   "bestLine": [
+    "Kc5",
+    "Ra4",
+    "a7",
+    "d4",
+    "Rd7",
+    "e5",
+    "Rhe7",
+    "Kf4"
+   ],
+   "replyLine": [
+    "Bxa6",
+    "Kd6",
+    "Bd3",
+    "Kxe6",
+    "Be4",
+    "Ke5",
+    "Rb1",
+    "Rf8"
+   ],
+   "lines": [
+    {
+     "san": "Kc5",
+     "cp": 218,
+     "line": [
+      "Kc5",
+      "Ra4",
+      "a7",
+      "d4",
+      "Rd7",
+      "e5"
+     ]
+    },
+    {
+     "san": "Ka5",
+     "cp": 129,
+     "line": [
+      "Ka5",
+      "Rb5+",
+      "Ka4",
+      "Rb1",
+      "a7",
+      "d4"
+     ]
+    },
+    {
+     "san": "Ka7",
+     "cp": 0,
+     "line": [
+      "Ka7",
+      "e5",
+      "Rf6",
+      "d4",
+      "Rh1",
+      "Kg5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kc5"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/164477793472#91",
+   "link": "https://www.chess.com/game/live/164477793472",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "RatherLoseThanDraw",
+   "fam": "Owens Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 268,
+   "ply": 91,
+   "moveNo": "46.",
+   "played": "Rh1",
+   "fen": "8/2K2R1R/b3p1p1/3p4/1r4k1/8/8/8 w - - 0 46",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -8,
+   "playedCp": -638,
+   "depth": 16,
+   "best": "Kd6",
+   "bestLine": [
+    "Kd6",
+    "Rb6+",
+    "Ke5",
+    "Rb1",
+    "Kxe6",
+    "d4",
+    "Ke5",
+    "d3"
+   ],
+   "replyLine": [
+    "Rb7+",
+    "Kd6",
+    "Rxf7",
+    "Kxe6",
+    "Rf1",
+    "Rh2",
+    "Bc4",
+    "Rg2+"
+   ],
+   "lines": [
+    {
+     "san": "Kd6",
+     "cp": -8,
+     "line": [
+      "Kd6",
+      "Rb6+",
+      "Ke5",
+      "Rb1",
+      "Kxe6",
+      "d4"
+     ]
+    },
+    {
+     "san": "Re7",
+     "cp": -63,
+     "line": [
+      "Re7",
+      "d4",
+      "Kc6",
+      "Kf5",
+      "Kc5",
+      "Ra4"
+     ]
+    },
+    {
+     "san": "Kd7",
+     "cp": -92,
+     "line": [
+      "Kd7",
+      "d4",
+      "Kd6",
+      "Bd3",
+      "Rh1",
+      "Bf5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kd6"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164477793472#93",
+   "link": "https://www.chess.com/game/live/164477793472",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "RatherLoseThanDraw",
+   "fam": "Owens Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 268,
+   "ply": 93,
+   "moveNo": "47.",
+   "played": "Kd6",
+   "fen": "8/2K2R2/4p1p1/3p4/1r4k1/3b4/8/7R w - - 2 47",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 355,
+   "playedCp": -68,
+   "depth": 17,
+   "best": "Rg1+",
+   "bestLine": [
+    "Rg1+",
+    "Kh3",
+    "Rh7+",
+    "Rh4",
+    "Rh1+",
+    "Kg3",
+    "R7xh4",
+    "Be2"
+   ],
+   "replyLine": [
+    "Bf5",
+    "Rg1+",
+    "Kf3",
+    "Rxg6",
+    "Ke4",
+    "Rg1",
+    "d4",
+    "Re1+"
+   ],
+   "lines": [
+    {
+     "san": "Rg1+",
+     "cp": 355,
+     "line": [
+      "Rg1+",
+      "Kh3",
+      "Rh7+",
+      "Rh4",
+      "Rh1+",
+      "Kg3"
+     ]
+    },
+    {
+     "san": "Kd6",
+     "cp": -52,
+     "line": [
+      "Kd6",
+      "Bf5",
+      "Rg1+",
+      "Kf3",
+      "Rxg6",
+      "Ke4"
+     ]
+    },
+    {
+     "san": "Rd1",
+     "cp": -105,
+     "line": [
+      "Rd1",
+      "Bf5",
+      "Rg1+",
+      "Kf3",
+      "Rxg6",
+      "Ke4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rg1+"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/164477793472#95",
+   "link": "https://www.chess.com/game/live/164477793472",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "RatherLoseThanDraw",
+   "fam": "Owens Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 268,
+   "ply": 95,
+   "moveNo": "48.",
+   "played": "Kc5",
+   "fen": "8/5R2/3Kp1p1/3p1b2/1r4k1/8/8/7R w - - 4 48",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -36,
+   "playedCp": -261,
+   "depth": 16,
+   "best": "Rg1+",
+   "bestLine": [
+    "Rg1+",
+    "Kf4",
+    "Rxg6",
+    "Ke3",
+    "Rg3+",
+    "Ke4",
+    "Rg1",
+    "d4"
+   ],
+   "replyLine": [
+    "Rc4+",
+    "Kd6",
+    "d4",
+    "Rfh7",
+    "g5",
+    "Rg7",
+    "d3",
+    "Ke5"
+   ],
+   "lines": [
+    {
+     "san": "Rg1+",
+     "cp": -36,
+     "line": [
+      "Rg1+",
+      "Kf4",
+      "Rxg6",
+      "Ke3",
+      "Rg3+",
+      "Ke4"
+     ]
+    },
+    {
+     "san": "Ra7",
+     "cp": -153,
+     "line": [
+      "Ra7",
+      "Kg5",
+      "Re1",
+      "Kf6",
+      "Ra8",
+      "Rb6+"
+     ]
+    },
+    {
+     "san": "Rfh7",
+     "cp": -183,
+     "line": [
+      "Rfh7",
+      "Rb2",
+      "Rg1+",
+      "Kf3",
+      "Rf1+",
+      "Ke3"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rg1+"
+   ],
+   "filtered": [
+    "best move wins material by force"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164877249160#45",
+   "link": "https://www.chess.com/game/live/164877249160",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Chernorizets17",
+   "fam": "Pirc Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 196,
+   "ply": 45,
+   "moveNo": "23.",
+   "played": "Rxa7",
+   "fen": "6k1/pR3pb1/2pr2p1/7p/4P2P/2N2P2/PPP2KP1/8 w - - 1 23",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 322,
+   "playedCp": -465,
+   "depth": 18,
+   "best": "Rb8+",
+   "bestLine": [
+    "Rb8+",
+    "Kh7",
+    "Ke2",
+    "Bh6",
+    "Nb1",
+    "Bc1",
+    "Rb7",
+    "Kg8"
+   ],
+   "replyLine": [
+    "Bd4+",
+    "Ke2",
+    "Bxa7",
+    "b4",
+    "Rd8",
+    "f4",
+    "Bd4",
+    "Kd3"
+   ],
+   "lines": [
+    {
+     "san": "Rb8+",
+     "cp": 322,
+     "line": [
+      "Rb8+",
+      "Kh7",
+      "Ke2",
+      "Bh6",
+      "Nb1",
+      "Bc1"
+     ]
+    },
+    {
+     "san": "Ke2",
+     "cp": 298,
+     "line": [
+      "Ke2",
+      "Bh6"
+     ]
+    },
+    {
+     "san": "Ke1",
+     "cp": 277,
+     "line": [
+      "Ke1",
+      "Bh6",
+      "g3",
+      "Bd2+",
+      "Ke2",
+      "Bc1"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rb8+",
+    "Ke2"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/163919574660#49",
+   "link": "https://www.chess.com/game/live/163919574660",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Rewki12345",
+   "fam": "Queens Pawn Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 329,
+   "ply": 49,
+   "moveNo": "25.",
+   "played": "Rde2",
+   "fen": "7r/pp3p2/3Pk2b/4Pp2/5p2/2P4p/P1PR2PP/2K1R3 w - - 1 25",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 224,
+   "playedCp": -517,
+   "depth": 18,
+   "best": "Kd1",
+   "bestLine": [
+    "Kd1",
+    "f3",
+    "gxf3",
+    "Bxd2",
+    "Kxd2",
+    "Rf8",
+    "f4",
+    "f6"
+   ],
+   "replyLine": [
+    "f3+",
+    "Kb2",
+    "fxe2",
+    "g3",
+    "Kxe5",
+    "Rxe2+",
+    "Kxd6",
+    "Kb3"
+   ],
+   "lines": [
+    {
+     "san": "Kd1",
+     "cp": 224,
+     "line": [
+      "Kd1",
+      "f3",
+      "gxf3",
+      "Bxd2",
+      "Kxd2",
+      "Rf8"
+     ]
+    },
+    {
+     "san": "gxh3",
+     "cp": 8,
+     "line": [
+      "gxh3",
+      "f3",
+      "c4",
+      "b6",
+      "Kd1",
+      "Bxd2"
+     ]
+    },
+    {
+     "san": "Ree2",
+     "cp": -55,
+     "line": [
+      "Ree2",
+      "hxg2",
+      "Rxg2",
+      "f3",
+      "Rf2",
+      "Rg8"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kd1"
+   ],
+   "filtered": [
+    "my move loses material",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184889465750#68",
+   "link": "https://www.chess.com/game/live/184889465750",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "toffele",
+   "fam": "Scotch Game",
+   "egType": "Rook + minor endings",
+   "egEntry": 9,
+   "ply": 68,
+   "moveNo": "34...",
+   "played": "h4",
+   "fen": "8/ppp2b2/2p2p2/5P1p/3PP3/PP3rk1/2P1KN2/5R2 b - - 12 34",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 0,
+   "playedCp": -442,
+   "depth": 19,
+   "best": "Rc3",
+   "bestLine": [
+    "Rc3",
+    "Rg1+",
+    "Kf4",
+    "Nd3+",
+    "Kxe4",
+    "Kd2",
+    "Kxd4",
+    "Rh1"
+   ],
+   "replyLine": [
+    "Rg1+",
+    "Kh2",
+    "Rg4",
+    "Rc3",
+    "Rxh4+",
+    "Kg2",
+    "Kd2",
+    "Rg3"
+   ],
+   "lines": [
+    {
+     "san": "Rc3",
+     "cp": 0,
+     "line": [
+      "Rc3",
+      "Rg1+",
+      "Kf4",
+      "Nd3+",
+      "Kxe4",
+      "Kd2"
+     ]
+    },
+    {
+     "san": "Kg2",
+     "cp": -172,
+     "line": [
+      "Kg2",
+      "Rg1+",
+      "Kxg1",
+      "Kxf3",
+      "h4",
+      "Nh3+"
+     ]
+    },
+    {
+     "san": "Rxf2+",
+     "cp": -277,
+     "line": [
+      "Rxf2+",
+      "Rxf2",
+      "h4",
+      "Kf1",
+      "h3",
+      "Kg1"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rc3"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184889465750#70",
+   "link": "https://www.chess.com/game/live/184889465750",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "toffele",
+   "fam": "Scotch Game",
+   "egType": "Rook + minor endings",
+   "egEntry": 9,
+   "ply": 70,
+   "moveNo": "35...",
+   "played": "Kf4",
+   "fen": "8/ppp2b2/2p2p2/5P2/3PP2p/PP3rk1/2P1KN2/6R1 b - - 1 35",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -459,
+   "playedCp": -9999,
+   "depth": 20,
+   "best": "Kh2",
+   "bestLine": [
+    "Kh2",
+    "Rg4",
+    "Rc3",
+    "Rxh4+",
+    "Kg2",
+    "Kd2",
+    "Rg3",
+    "Nd3"
+   ],
+   "replyLine": [
+    "Rg4#"
+   ],
+   "lines": [
+    {
+     "san": "Kh2",
+     "cp": -459,
+     "line": [
+      "Kh2",
+      "Rg4",
+      "Rc3",
+      "Rxh4+",
+      "Kg2",
+      "Kd2"
+     ]
+    },
+    {
+     "san": "Kf4",
+     "cp": -9999,
+     "line": [
+      "Kf4",
+      "Rg4#"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kh2"
+   ],
+   "filtered": [
+    "my move allows mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174441547642#98",
+   "link": "https://www.chess.com/game/live/174441547642",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Bobby_Luna",
+   "fam": "Pirc Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": -9,
+   "ply": 98,
+   "moveNo": "49...",
+   "played": "Bf5",
+   "fen": "2b5/8/8/1PP5/5k2/P1KR4/6r1/8 b - - 2 49",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -260,
+   "playedCp": -339,
+   "depth": 17,
+   "best": "Ke5",
+   "bestLine": [
+    "Ke5",
+    "c6",
+    "Bf5",
+    "Rd8",
+    "Rc2+",
+    "Kb4",
+    "Be4",
+    "a4"
+   ],
+   "replyLine": [
+    "Rd8",
+    "Rc2+",
+    "Kb4",
+    "Ke5",
+    "c6",
+    "Be4",
+    "a4",
+    "Bd5"
+   ],
+   "lines": [
+    {
+     "san": "Ke5",
+     "cp": -260,
+     "line": [
+      "Ke5",
+      "c6",
+      "Bf5",
+      "Rd8",
+      "Rc2+",
+      "Kb4"
+     ]
+    },
+    {
+     "san": "Bf5",
+     "cp": -292,
+     "line": [
+      "Bf5",
+      "Rd8",
+      "Ke5",
+      "Kb4",
+      "Rc2",
+      "c6"
+     ]
+    },
+    {
+     "san": "Bb7",
+     "cp": -276,
+     "line": [
+      "Bb7",
+      "Kb4",
+      "Rc2",
+      "Rd8",
+      "Be4",
+      "c6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ke5",
+    "Bf5",
+    "Bb7"
+   ],
+   "filtered": [
+    "not really worse at the deeper check"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174482656712#128",
+   "link": "https://www.chess.com/game/live/174482656712",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "nvp0106066",
+   "fam": "Ruy Lopez Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 321,
+   "ply": 128,
+   "moveNo": "64...",
+   "played": "Bc2",
+   "fen": "3B4/8/6p1/4K2k/bn6/8/8/8 b - - 14 64",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 3343,
+   "playedCp": 315,
+   "depth": 19,
+   "best": "Nc6+",
+   "bestLine": [
+    "Nc6+",
+    "Ke4",
+    "Nxd8",
+    "Ke3",
+    "Kg4",
+    "Kd3",
+    "g5",
+    "Kd4"
+   ],
+   "replyLine": [
+    "Kd6",
+    "Nd3",
+    "Kd7",
+    "Ba4+",
+    "Ke6",
+    "Bb3+",
+    "Kd7",
+    "Nc5+"
+   ],
+   "lines": [
+    {
+     "san": "Nc6+",
+     "cp": 3343,
+     "line": [
+      "Nc6+",
+      "Ke4",
+      "Nxd8",
+      "Ke3",
+      "Kg4",
+      "Kd3"
+     ]
+    },
+    {
+     "san": "Bb3",
+     "cp": 321,
+     "line": [
+      "Bb3",
+      "Kd6",
+      "Nd5",
+      "Ke6",
+      "Kh6",
+      "Ke5"
+     ]
+    },
+    {
+     "san": "Nd3+",
+     "cp": 320,
+     "line": [
+      "Nd3+",
+      "Kd6",
+      "Kh6",
+      "Ke6",
+      "Bb3+",
+      "Kd6"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "W",
+   "accept": [
+    "Nc6+",
+    "g5",
+    "Bc2",
+    "Bb3",
+    "Kg4",
+    "Bb5",
+    "Na6",
+    "Bd1",
+    "Bc6",
+    "Bd7",
+    "Be8",
+    "Nd3+",
+    "Na2",
+    "Nc2",
+    "Kh6"
+   ],
+   "tbMain": "Nc6+",
+   "filtered": [
+    "best move wins material by force",
+    "material swings on the best line",
+    "my move keeps the tablebase result"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174482656712#132",
+   "link": "https://www.chess.com/game/live/174482656712",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "nvp0106066",
+   "fam": "Ruy Lopez Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 321,
+   "ply": 132,
+   "moveNo": "66...",
+   "played": "Nd3+",
+   "fen": "3B4/8/6p1/4Kb1k/1n6/8/8/8 b - - 18 66",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 3382,
+   "playedCp": 300,
+   "depth": 18,
+   "best": "Nc6+",
+   "bestLine": [
+    "Nc6+",
+    "Kd5",
+    "Nxd8",
+    "Kd6",
+    "Kg5",
+    "Kc5",
+    "Ne6+",
+    "Kd6"
+   ],
+   "replyLine": [
+    "Kf6",
+    "Nf4",
+    "Kf7",
+    "g5",
+    "Bxg5",
+    "Kxg5",
+    "Kg7",
+    "Nd5"
+   ],
+   "lines": [
+    {
+     "san": "Nc6+",
+     "cp": 3382,
+     "line": [
+      "Nc6+",
+      "Kd5",
+      "Nxd8",
+      "Kd6",
+      "Kg5",
+      "Kc5"
+     ]
+    },
+    {
+     "san": "Bh3",
+     "cp": 314,
+     "line": [
+      "Bh3",
+      "Kd6",
+      "Nc2",
+      "Bf6",
+      "Ne3",
+      "Kc6"
+     ]
+    },
+    {
+     "san": "Bc8",
+     "cp": 312,
+     "line": [
+      "Bc8",
+      "Kd6",
+      "Nd3",
+      "Bf6",
+      "Nf4",
+      "Ke5"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "W",
+   "accept": [
+    "Nc6+",
+    "Kg4",
+    "Nd3+",
+    "Bb1",
+    "Bc2",
+    "Bd3",
+    "Bd7",
+    "Bc8",
+    "Nc2",
+    "Na6",
+    "Bh3",
+    "Bg4",
+    "Na2",
+    "Kh6"
+   ],
+   "tbMain": "Nc6+",
+   "filtered": [
+    "best move wins material by force",
+    "material swings on the best line",
+    "my move keeps the tablebase result"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174482656712#146",
+   "link": "https://www.chess.com/game/live/174482656712",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "nvp0106066",
+   "fam": "Ruy Lopez Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 321,
+   "ply": 146,
+   "moveNo": "73...",
+   "played": "Nf6",
+   "fen": "3B4/8/6p1/5bk1/3K2n1/8/8/8 b - - 32 73",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 309,
+   "playedCp": 0,
+   "depth": 18,
+   "best": "Kf4",
+   "bestLine": [
+    "Kf4",
+    "Kd5",
+    "Ne3+",
+    "Kd6",
+    "Bg4",
+    "Kc7",
+    "Kf5",
+    "Bh4"
+   ],
+   "replyLine": [
+    "Ke5",
+    "Be4",
+    "Bxf6+",
+    "Kg4",
+    "Kd4",
+    "g5",
+    "Ke3",
+    "Kf5"
+   ],
+   "lines": [
+    {
+     "san": "Kf4",
+     "cp": 309,
+     "line": [
+      "Kf4",
+      "Kd5",
+      "Ne3+",
+      "Kd6",
+      "Bg4",
+      "Kc7"
+     ]
+    },
+    {
+     "san": "Kh5",
+     "cp": 304,
+     "line": [
+      "Kh5",
+      "Kc5",
+      "Ne5",
+      "Be7",
+      "Nd3+",
+      "Kc6"
+     ]
+    },
+    {
+     "san": "Kh6",
+     "cp": 302,
+     "line": [
+      "Kh6",
+      "Kd5",
+      "Kh5",
+      "Kd6",
+      "Nh6",
+      "Bf6"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "D",
+   "accept": [
+    "Kf4",
+    "Kh5",
+    "Kh6"
+   ],
+   "tbMain": "Kf4",
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184036031604#94",
+   "link": "https://www.chess.com/game/live/184036031604",
+   "me": "b",
+   "sc": "L",
+   "onTime": true,
+   "opp": "Dharmakepri",
+   "fam": "Indian Game",
+   "egType": "Rook + minor endings",
+   "egEntry": 364,
+   "ply": 94,
+   "moveNo": "47...",
+   "played": "Nc5",
+   "fen": "8/1n6/2pk3p/p5p1/P1KN2P1/7P/8/8 b - - 1 47",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 2,
+   "playedCp": -721,
+   "depth": 29,
+   "best": "Kd7",
+   "bestLine": [
+    "Kd7",
+    "Nf3",
+    "Kc7",
+    "Ne5",
+    "Nd8",
+    "Kc3",
+    "Ne6",
+    "Kc4"
+   ],
+   "replyLine": [
+    "Nf5+",
+    "Ke6",
+    "Kxc5",
+    "h5",
+    "Nd4+",
+    "Ke5",
+    "gxh5",
+    "Kf4"
+   ],
+   "lines": [
+    {
+     "san": "Kd7",
+     "cp": 2,
+     "line": [
+      "Kd7",
+      "Nf3",
+      "Kc7",
+      "Ne5",
+      "Nd8",
+      "Kc3"
+     ]
+    },
+    {
+     "san": "Kc7",
+     "cp": 2,
+     "line": [
+      "Kc7",
+      "Ne6+",
+      "Kd6",
+      "Nd4",
+      "Kd7",
+      "Nf3"
+     ]
+    },
+    {
+     "san": "c5",
+     "cp": 0,
+     "line": [
+      "c5",
+      "Nf5+",
+      "Kc6",
+      "Ne7+",
+      "Kd6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kd7",
+    "Kc7",
+    "c5"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184578425120#76",
+   "link": "https://www.chess.com/game/live/184578425120",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "eco1984",
+   "fam": "English Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": -40,
+   "ply": 76,
+   "moveNo": "38...",
+   "played": "Rf7+",
+   "fen": "6k1/1r6/P1pp4/8/2P3pN/3Pb3/4P3/R4K2 b - - 0 38",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -41,
+   "playedCp": -315,
+   "depth": 17,
+   "best": "Rh7",
+   "bestLine": [
+    "Rh7",
+    "a7",
+    "Bxa7",
+    "Kg2",
+    "Rxh4",
+    "Rxa7",
+    "Rh6",
+    "Re7"
+   ],
+   "replyLine": [
+    "Kg2",
+    "Bd4",
+    "Ra4",
+    "Kg7",
+    "Kg3",
+    "Kf6",
+    "Kxg4",
+    "Rf8"
+   ],
+   "lines": [
+    {
+     "san": "Rh7",
+     "cp": -41,
+     "line": [
+      "Rh7",
+      "a7",
+      "Bxa7",
+      "Kg2",
+      "Rxh4",
+      "Rxa7"
+     ]
+    },
+    {
+     "san": "Re7",
+     "cp": -254,
+     "line": [
+      "Re7",
+      "Ra5",
+      "Rf7+",
+      "Kg2",
+      "Rf2+",
+      "Kg3"
+     ]
+    },
+    {
+     "san": "Rb8",
+     "cp": -294,
+     "line": [
+      "Rb8",
+      "Kg2",
+      "Bd4",
+      "Ra2",
+      "Kf7",
+      "Nf5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rh7"
+   ],
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184601907038#78",
+   "link": "https://www.chess.com/game/live/184601907038",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Kassu83",
+   "fam": "Sicilian Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 29,
+   "ply": 78,
+   "moveNo": "39...",
+   "played": "Rc2+",
+   "fen": "2B5/1p2R3/pk1p1p2/3P4/2KbPP2/P7/1r6/8 b - - 1 39",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -4,
+   "playedCp": -484,
+   "depth": 18,
+   "best": "Rd2",
+   "bestLine": [
+    "Rd2",
+    "Rxb7+",
+    "Ka5",
+    "Rb8",
+    "Bc5",
+    "Ra8",
+    "Rd4+",
+    "Kb3"
+   ],
+   "replyLine": [
+    "Kxd4",
+    "Rxc8",
+    "Rd7",
+    "Ka7",
+    "Rxd6",
+    "Rf8",
+    "Re6",
+    "a5"
+   ],
+   "lines": [
+    {
+     "san": "Rd2",
+     "cp": -4,
+     "line": [
+      "Rd2",
+      "Rxb7+",
+      "Ka5",
+      "Rb8",
+      "Bc5",
+      "Ra8"
+     ]
+    },
+    {
+     "san": "Rc2+",
+     "cp": -445,
+     "line": [
+      "Rc2+",
+      "Kxd4",
+      "Rxc8",
+      "Rd7",
+      "Kb5",
+      "Rxb7+"
+     ]
+    },
+    {
+     "san": "Ka7",
+     "cp": -469,
+     "line": [
+      "Ka7",
+      "Kxd4",
+      "a5",
+      "Kc3",
+      "Rf2",
+      "Rxb7+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rd2"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172627421582#62",
+   "link": "https://www.chess.com/game/live/172627421582",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "PogromcaPtakow00",
+   "fam": "Lion Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 321,
+   "ply": 62,
+   "moveNo": "31...",
+   "played": "Kxg7",
+   "fen": "6k1/1p3pP1/7R/2p1P3/3p1P2/1b3N2/r5P1/1K6 b - - 0 31",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 314,
+   "playedCp": 124,
+   "depth": 17,
+   "best": "Rxg2",
+   "bestLine": [
+    "Rxg2",
+    "Rd6",
+    "Kxg7",
+    "Ng5",
+    "d3",
+    "Ne4",
+    "c4",
+    "Rd8"
+   ],
+   "replyLine": [
+    "Rb6",
+    "Bd5",
+    "Rd6",
+    "Bc4",
+    "e6",
+    "Re2",
+    "exf7",
+    "Bxf7"
+   ],
+   "lines": [
+    {
+     "san": "Rxg2",
+     "cp": 314,
+     "line": [
+      "Rxg2",
+      "Rd6",
+      "Kxg7",
+      "Ng5",
+      "d3",
+      "Ne4"
+     ]
+    },
+    {
+     "san": "Re2",
+     "cp": 265,
+     "line": [
+      "Re2",
+      "Rb6",
+      "Bd5",
+      "Kc1",
+      "d3",
+      "Rd6"
+     ]
+    },
+    {
+     "san": "Rf2",
+     "cp": 263,
+     "line": [
+      "Rf2",
+      "Rh5",
+      "d3",
+      "f5",
+      "Kxg7",
+      "f6+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rxg2"
+   ],
+   "filtered": [
+    "best move wins material by force",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172627421582#64",
+   "link": "https://www.chess.com/game/live/172627421582",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "PogromcaPtakow00",
+   "fam": "Lion Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 321,
+   "ply": 64,
+   "moveNo": "32...",
+   "played": "c4",
+   "fen": "8/1p3pk1/1R6/2p1P3/3p1P2/1b3N2/r5P1/1K6 b - - 1 32",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 181,
+   "playedCp": 0,
+   "depth": 17,
+   "best": "Bd5",
+   "bestLine": [
+    "Bd5",
+    "Rd6",
+    "Bc4",
+    "e6",
+    "Re2",
+    "exf7",
+    "Kxf7",
+    "Ne5+"
+   ],
+   "replyLine": [
+    "Nxd4",
+    "Rxg2",
+    "Nxb3",
+    "cxb3",
+    "Rxb3",
+    "Rf2",
+    "Rxb7",
+    "Rxf4"
+   ],
+   "lines": [
+    {
+     "san": "Bd5",
+     "cp": 181,
+     "line": [
+      "Bd5",
+      "Rd6",
+      "Bc4",
+      "e6",
+      "Re2",
+      "exf7"
+     ]
+    },
+    {
+     "san": "Bc4",
+     "cp": 80,
+     "line": [
+      "Bc4",
+      "e6",
+      "Ra6",
+      "Rxb7",
+      "Ba2+",
+      "Kc2"
+     ]
+    },
+    {
+     "san": "Rxg2",
+     "cp": 3,
+     "line": [
+      "Rxg2",
+      "Rxb3",
+      "Rf2",
+      "Rd3",
+      "c4",
+      "Rxd4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Bd5"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/172631331198#84",
+   "link": "https://www.chess.com/game/live/172631331198",
+   "me": "b",
+   "sc": "L",
+   "onTime": true,
+   "opp": "hoodwinked13",
+   "fam": "Reti Opening",
+   "egType": "Queen endings",
+   "egEntry": 298,
+   "ply": 84,
+   "moveNo": "42...",
+   "played": "Kg7",
+   "fen": "8/1p3p1k/2p3pp/p1P4P/Pq2PP2/8/2Q3K1/8 b - - 0 42",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 277,
+   "playedCp": 45,
+   "depth": 16,
+   "best": "gxh5",
+   "bestLine": [
+    "gxh5",
+    "f5",
+    "Qd4",
+    "Kf3",
+    "Kg7",
+    "Qh2",
+    "Qc3+",
+    "Kf4"
+   ],
+   "replyLine": [
+    "hxg6",
+    "Kxg6",
+    "e5+",
+    "f5",
+    "Qa2",
+    "Qe4+",
+    "Kg3",
+    "Qd5"
+   ],
+   "lines": [
+    {
+     "san": "gxh5",
+     "cp": 277,
+     "line": [
+      "gxh5",
+      "f5",
+      "Qd4",
+      "Kf3",
+      "Kg7",
+      "Qh2"
+     ]
+    },
+    {
+     "san": "g5",
+     "cp": 231,
+     "line": [
+      "g5",
+      "e5+",
+      "Kg7",
+      "Qf5",
+      "Qd2+",
+      "Kh3"
+     ]
+    },
+    {
+     "san": "Qd4",
+     "cp": 65,
+     "line": [
+      "Qd4",
+      "hxg6+",
+      "Kxg6",
+      "e5+",
+      "Kg7",
+      "Qf5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "gxh5"
+   ],
+   "filtered": [
+    "best move wins material by force"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172801098872#88",
+   "link": "https://www.chess.com/game/live/172801098872",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "KVIT77",
+   "fam": "English Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 426,
+   "ply": 88,
+   "moveNo": "44...",
+   "played": "Kf7",
+   "fen": "5k2/1rp3p1/4Np2/r7/p5PP/5PK1/8/3R4 b - - 1 44",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 465,
+   "playedCp": -3,
+   "depth": 18,
+   "best": "Ke7",
+   "bestLine": [
+    "Ke7",
+    "Nd4",
+    "Ra8",
+    "g5",
+    "fxg5",
+    "Nc6+",
+    "Kf8",
+    "hxg5"
+   ],
+   "replyLine": [
+    "Nd8+",
+    "Ke8",
+    "Nxb7",
+    "Rb5",
+    "Nd8",
+    "Rb6",
+    "Kf4",
+    "a3"
+   ],
+   "lines": [
+    {
+     "san": "Ke7",
+     "cp": 465,
+     "line": [
+      "Ke7",
+      "Nd4",
+      "Ra8",
+      "g5",
+      "fxg5",
+      "Nc6+"
+     ]
+    },
+    {
+     "san": "Kg8",
+     "cp": 411,
+     "line": [
+      "Kg8",
+      "Rd7",
+      "Rb8",
+      "Rxg7+",
+      "Kh8",
+      "g5"
+     ]
+    },
+    {
+     "san": "Ke8",
+     "cp": 370,
+     "line": [
+      "Ke8",
+      "Nxg7+",
+      "Kf8",
+      "Ne6+",
+      "Ke7",
+      "Nd8"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ke7",
+    "Kg8"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172801098872#90",
+   "link": "https://www.chess.com/game/live/172801098872",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "KVIT77",
+   "fam": "English Opening",
+   "egType": "Rook + minor endings",
+   "egEntry": 426,
+   "ply": 90,
+   "moveNo": "45...",
+   "played": "Ke7",
+   "fen": "3N4/1rp2kp1/5p2/r7/p5PP/5PK1/8/3R4 b - - 3 45",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -7,
+   "playedCp": -289,
+   "depth": 19,
+   "best": "Ke8",
+   "bestLine": [
+    "Ke8",
+    "Nxb7",
+    "Rb5",
+    "Nd8",
+    "Rb6",
+    "Kf4",
+    "a3",
+    "Ra1"
+   ],
+   "replyLine": [
+    "Nc6+",
+    "Kf7",
+    "Nxa5",
+    "Ra7",
+    "Nc6",
+    "Ra8",
+    "Rd7+",
+    "Kf8"
+   ],
+   "lines": [
+    {
+     "san": "Ke8",
+     "cp": -7,
+     "line": [
+      "Ke8",
+      "Nxb7",
+      "Rb5",
+      "Nd8",
+      "Rb6",
+      "Kf4"
+     ]
+    },
+    {
+     "san": "Kg6",
+     "cp": -175,
+     "line": [
+      "Kg6",
+      "Nxb7",
+      "Ra7",
+      "Nc5",
+      "a3",
+      "Ra1"
+     ]
+    },
+    {
+     "san": "Kg8",
+     "cp": -183,
+     "line": [
+      "Kg8",
+      "Nxb7",
+      "Ra7",
+      "Nc5",
+      "a3",
+      "Ra1"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ke8"
+   ],
+   "filtered": [
+    "my move loses material",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173026872800#64",
+   "link": "https://www.chess.com/game/live/173026872800",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "nvp0106066",
+   "fam": "Nimzowitsch Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 6,
+   "ply": 64,
+   "moveNo": "32...",
+   "played": "Kf3",
+   "fen": "8/p7/8/3R4/4k2P/1Bbp2P1/P6r/5K2 b - - 3 32",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 69,
+   "playedCp": -630,
+   "depth": 16,
+   "best": "Bd4",
+   "bestLine": [
+    "Bd4",
+    "Rd7",
+    "Bc5",
+    "Rc7",
+    "Be3",
+    "Re7+",
+    "Kd4",
+    "Rxa7"
+   ],
+   "replyLine": [
+    "Rxd3+",
+    "Kg4",
+    "Be6+",
+    "Kh5",
+    "Rxc3",
+    "Rd2",
+    "Ra3",
+    "Rd6"
+   ],
+   "lines": [
+    {
+     "san": "Bd4",
+     "cp": 69,
+     "line": [
+      "Bd4",
+      "Rd7",
+      "Bc5",
+      "Rc7",
+      "Be3",
+      "Re7+"
+     ]
+    },
+    {
+     "san": "Bd4",
+     "cp": 71,
+     "line": [
+      "Bd4",
+      "Rd7",
+      "Bc5",
+      "Rc7",
+      "Be3",
+      "Re7+"
+     ]
+    },
+    {
+     "san": "a5",
+     "cp": 62,
+     "line": [
+      "a5",
+      "Rd7",
+      "Bd4",
+      "Bd5+",
+      "Ke3",
+      "Rf7"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Bd4",
+    "Bd4",
+    "a5"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173079014928#70",
+   "link": "https://www.chess.com/game/live/173079014928",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "marcodpt_br",
+   "fam": "Indian Game",
+   "egType": "Rook + minor endings",
+   "egEntry": 317,
+   "ply": 70,
+   "moveNo": "35...",
+   "played": "Ng4+",
+   "fen": "4r1k1/1pp4p/p2p4/3P3N/2P1P3/1PN1n3/P4K2/8 b - - 0 35",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 313,
+   "playedCp": 14,
+   "depth": 19,
+   "best": "Re5",
+   "bestLine": [
+    "Re5",
+    "Nf4",
+    "Ng4+",
+    "Kf3",
+    "Rg5",
+    "Ne6",
+    "Ne5+",
+    "Kf4"
+   ],
+   "replyLine": [
+    "Kg3",
+    "Ne5",
+    "Nf6+",
+    "Kf8",
+    "Nxe8",
+    "Kxe8",
+    "Kf4",
+    "Nd3+"
+   ],
+   "lines": [
+    {
+     "san": "Re5",
+     "cp": 313,
+     "line": [
+      "Re5",
+      "Nf4",
+      "Ng4+",
+      "Kf3",
+      "Rg5",
+      "Ne6"
+     ]
+    },
+    {
+     "san": "Nc2",
+     "cp": 48,
+     "line": [
+      "Nc2",
+      "Nf6+",
+      "Kf7",
+      "Nxe8",
+      "Kxe8",
+      "Ke2"
+     ]
+    },
+    {
+     "san": "Ng4+",
+     "cp": 29,
+     "line": [
+      "Ng4+",
+      "Kg3",
+      "Ne5",
+      "Nf6+",
+      "Kf8",
+      "Nxe8"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Re5"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173079014928#92",
+   "link": "https://www.chess.com/game/live/173079014928",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "marcodpt_br",
+   "fam": "Indian Game",
+   "egType": "Rook + minor endings",
+   "egEntry": 317,
+   "ply": 92,
+   "moveNo": "46...",
+   "played": "Rd3",
+   "fen": "8/2p5/p5k1/2PP3p/5K2/P1N5/3rN3/8 b - - 0 46",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -194,
+   "playedCp": -544,
+   "depth": 16,
+   "best": "Kf7",
+   "bestLine": [
+    "Kf7",
+    "c6",
+    "Ke7",
+    "Ke3",
+    "Rb2",
+    "Nf4",
+    "Rb3",
+    "Kd4"
+   ],
+   "replyLine": [
+    "Ke4",
+    "Rd2",
+    "d6",
+    "Rxd6",
+    "cxd6",
+    "cxd6",
+    "Nf4+",
+    "Kf7"
+   ],
+   "lines": [
+    {
+     "san": "Kf7",
+     "cp": -194,
+     "line": [
+      "Kf7",
+      "c6",
+      "Ke7",
+      "Ke3",
+      "Rb2",
+      "Nf4"
+     ]
+    },
+    {
+     "san": "Rb2",
+     "cp": -257,
+     "line": [
+      "Rb2",
+      "d6",
+      "cxd6",
+      "c6",
+      "Rb8",
+      "c7"
+     ]
+    },
+    {
+     "san": "h4",
+     "cp": -332,
+     "line": [
+      "h4",
+      "d6",
+      "c6",
+      "Ke3",
+      "Rb2",
+      "d7"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kf7"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173079014928#94",
+   "link": "https://www.chess.com/game/live/173079014928",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "marcodpt_br",
+   "fam": "Indian Game",
+   "egType": "Rook + minor endings",
+   "egEntry": 317,
+   "ply": 94,
+   "moveNo": "47...",
+   "played": "Rd2",
+   "fen": "8/2p5/p5k1/2PP3p/P4K2/2Nr4/4N3/8 b - - 0 47",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -88,
+   "playedCp": -337,
+   "depth": 16,
+   "best": "Kf7",
+   "bestLine": [
+    "Kf7",
+    "Kg5",
+    "Re3",
+    "Kxh5",
+    "c6",
+    "d6",
+    "Re5+",
+    "Kg4"
+   ],
+   "replyLine": [
+    "c6",
+    "Rb2",
+    "Ke5",
+    "h4",
+    "d6",
+    "cxd6+",
+    "Kxd6",
+    "Rb8"
+   ],
+   "lines": [
+    {
+     "san": "Kf7",
+     "cp": -88,
+     "line": [
+      "Kf7",
+      "Kg5",
+      "Re3",
+      "Kxh5",
+      "c6",
+      "d6"
+     ]
+    },
+    {
+     "san": "Kf6",
+     "cp": -216,
+     "line": [
+      "Kf6",
+      "Ne4+",
+      "Kf7",
+      "Ke5",
+      "h4",
+      "Nf4"
+     ]
+    },
+    {
+     "san": "Rh3",
+     "cp": -222,
+     "line": [
+      "Rh3",
+      "Ke5",
+      "Re3+",
+      "Kd4",
+      "Rf3",
+      "c6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kf7"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173079014928#96",
+   "link": "https://www.chess.com/game/live/173079014928",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "marcodpt_br",
+   "fam": "Indian Game",
+   "egType": "Rook + minor endings",
+   "egEntry": 317,
+   "ply": 96,
+   "moveNo": "48...",
+   "played": "Rd4+",
+   "fen": "8/2p5/p5k1/2PP3p/P4K2/2N3N1/3r4/8 b - - 2 48",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -12,
+   "playedCp": -233,
+   "depth": 17,
+   "best": "h4",
+   "bestLine": [
+    "h4",
+    "Ke3",
+    "Rg2",
+    "Nge4",
+    "Kf5",
+    "Ne2",
+    "h3",
+    "d6"
+   ],
+   "replyLine": [
+    "Ke5",
+    "Rd3",
+    "Nge2",
+    "Kf7",
+    "c6",
+    "h4",
+    "Ke4",
+    "Rd2"
+   ],
+   "lines": [
+    {
+     "san": "h4",
+     "cp": -12,
+     "line": [
+      "h4",
+      "Ke3",
+      "Rg2",
+      "Nge4",
+      "Kf5",
+      "Ne2"
+     ]
+    },
+    {
+     "san": "Rf2+",
+     "cp": -69,
+     "line": [
+      "Rf2+",
+      "Ke5",
+      "h4",
+      "Nge4",
+      "Rf5+",
+      "Ke6"
+     ]
+    },
+    {
+     "san": "Rd3",
+     "cp": -98,
+     "line": [
+      "Rd3",
+      "Nge4",
+      "h4",
+      "d6",
+      "c6",
+      "Ke5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "h4"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173079014928#108",
+   "link": "https://www.chess.com/game/live/173079014928",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "marcodpt_br",
+   "fam": "Indian Game",
+   "egType": "Rook + minor endings",
+   "egEntry": 317,
+   "ply": 108,
+   "moveNo": "54...",
+   "played": "Rd3",
+   "fen": "8/3k4/3P2K1/p7/P2rN3/2N5/8/8 b - - 2 54",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -6,
+   "playedCp": -3792,
+   "depth": 20,
+   "best": "Rxd6+",
+   "bestLine": [
+    "Rxd6+",
+    "Nxd6",
+    "Kxd6",
+    "Kf5",
+    "Kc5",
+    "Ke5",
+    "Kb4",
+    "Kd4"
+   ],
+   "replyLine": [
+    "Nc5+",
+    "Kxd6",
+    "Nxd3",
+    "Ke6",
+    "Kg5",
+    "Kd6",
+    "Kf6",
+    "Kc7"
+   ],
+   "lines": [
+    {
+     "san": "Rxd6+",
+     "cp": -6,
+     "line": [
+      "Rxd6+",
+      "Nxd6",
+      "Kxd6",
+      "Kf5",
+      "Kc5",
+      "Ke5"
+     ]
+    },
+    {
+     "san": "Ke6",
+     "cp": -11,
+     "line": [
+      "Ke6",
+      "Kg7",
+      "Rxd6",
+      "Nxd6",
+      "Kxd6",
+      "Kf7"
+     ]
+    },
+    {
+     "san": "Kc6",
+     "cp": -469,
+     "line": [
+      "Kc6",
+      "Kf6",
+      "Rd3",
+      "Ke5",
+      "Rh3",
+      "Nb5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rxd6+",
+    "Ke6"
+   ],
+   "filtered": [
+    "my move loses material",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173086203286#80",
+   "link": "https://www.chess.com/game/live/173086203286",
+   "me": "b",
+   "sc": "L",
+   "onTime": true,
+   "opp": "sotir17",
+   "fam": "Vienna Game",
+   "egType": "Minor-piece endings",
+   "egEntry": -32,
+   "ply": 80,
+   "moveNo": "40...",
+   "played": "Ke7",
+   "fen": "8/5pb1/3k3p/3B2p1/1pP1K1P1/1P5P/P7/8 b - - 8 40",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -68,
+   "playedCp": -414,
+   "depth": 27,
+   "best": "Bb2",
+   "bestLine": [
+    "Bb2"
+   ],
+   "replyLine": [
+    "c5",
+    "Bc3",
+    "Kd3",
+    "Be1",
+    "Kc4",
+    "Bd2",
+    "Kb5",
+    "f6"
+   ],
+   "lines": [
+    {
+     "san": "Bb2",
+     "cp": -68,
+     "line": [
+      "Bb2"
+     ]
+    },
+    {
+     "san": "Bc3",
+     "cp": -74,
+     "line": [
+      "Bc3",
+      "Bxf7",
+      "Kc5",
+      "Kf5",
+      "Be1",
+      "Kg6"
+     ]
+    },
+    {
+     "san": "Kc5",
+     "cp": -74,
+     "line": [
+      "Kc5",
+      "Bxf7",
+      "Bc3",
+      "Kf5",
+      "Be1",
+      "Kg6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Bb2",
+    "Bc3",
+    "Kc5"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173272184056#90",
+   "link": "https://www.chess.com/game/live/173272184056",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "cupraformentor",
+   "fam": "Kings Indian Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 464,
+   "ply": 90,
+   "moveNo": "45...",
+   "played": "Kg7",
+   "fen": "4r1k1/2p2n2/8/2P4R/8/6P1/4p2P/4K3 b - - 1 45",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 657,
+   "playedCp": 483,
+   "depth": 20,
+   "best": "Re3",
+   "bestLine": [
+    "Re3",
+    "g4",
+    "Kg7",
+    "h4",
+    "Ne5",
+    "Rxe5",
+    "Rxe5",
+    "Kf2"
+   ],
+   "replyLine": [
+    "Rf5",
+    "Re3",
+    "Rf2",
+    "Ne5",
+    "Rxe2",
+    "Nf3+",
+    "Kf1",
+    "Rxe2"
+   ],
+   "lines": [
+    {
+     "san": "Re3",
+     "cp": 657,
+     "line": [
+      "Re3",
+      "g4",
+      "Kg7",
+      "h4",
+      "Ne5",
+      "Rxe5"
+     ]
+    },
+    {
+     "san": "Re4",
+     "cp": 556,
+     "line": [
+      "Re4",
+      "Rh4",
+      "Re3",
+      "Rb4",
+      "Ne5",
+      "Rb1"
+     ]
+    },
+    {
+     "san": "Kg7",
+     "cp": 432,
+     "line": [
+      "Kg7",
+      "Rd5",
+      "Re3",
+      "Rd2",
+      "Ne5",
+      "Rxe2"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Re3"
+   ],
+   "filtered": [
+    "material swings on the best line",
+    "not really worse at the deeper check"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173272184056#94",
+   "link": "https://www.chess.com/game/live/173272184056",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "cupraformentor",
+   "fam": "Kings Indian Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 464,
+   "ply": 94,
+   "moveNo": "47...",
+   "played": "Re5",
+   "fen": "4r3/5nk1/2p5/2P5/8/6P1/3Rp2P/4K3 b - - 1 47",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 571,
+   "playedCp": 243,
+   "depth": 20,
+   "best": "Ne5",
+   "bestLine": [
+    "Ne5",
+    "Rxe2",
+    "Nf3+",
+    "Kf2",
+    "Rxe2+",
+    "Kxe2",
+    "Nxh2",
+    "Ke3"
+   ],
+   "replyLine": [
+    "Rxe2",
+    "Rxc5",
+    "h4",
+    "Ne5",
+    "Kd2",
+    "Kf6",
+    "Rf2+",
+    "Ke6"
+   ],
+   "lines": [
+    {
+     "san": "Ne5",
+     "cp": 571,
+     "line": [
+      "Ne5",
+      "Rxe2",
+      "Nf3+",
+      "Kf2",
+      "Rxe2+",
+      "Kxe2"
+     ]
+    },
+    {
+     "san": "Ng5",
+     "cp": 523,
+     "line": [
+      "Ng5",
+      "Rxe2",
+      "Nf3+",
+      "Kf2",
+      "Rxe2+",
+      "Kxe2"
+     ]
+    },
+    {
+     "san": "Re5",
+     "cp": 263,
+     "line": [
+      "Re5",
+      "Rxe2",
+      "Rxc5",
+      "h4",
+      "Kf6",
+      "Kf1"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ne5",
+    "Ng5"
+   ],
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173272184056#102",
+   "link": "https://www.chess.com/game/live/173272184056",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "cupraformentor",
+   "fam": "Kings Indian Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 464,
+   "ply": 102,
+   "moveNo": "51...",
+   "played": "c5",
+   "fen": "8/6k1/2p5/3rn3/7P/4K1P1/4R3/8 b - - 2 51",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 247,
+   "playedCp": 77,
+   "depth": 17,
+   "best": "Kf6",
+   "bestLine": [
+    "Kf6",
+    "Rf2+",
+    "Ke6",
+    "Rf8",
+    "Ng4+",
+    "Kf4",
+    "Nf6",
+    "Rc8"
+   ],
+   "replyLine": [
+    "Ke4",
+    "Rd8",
+    "Rc2",
+    "Nd7",
+    "g4",
+    "Kf7",
+    "g5",
+    "Kg6"
+   ],
+   "lines": [
+    {
+     "san": "Kf6",
+     "cp": 247,
+     "line": [
+      "Kf6",
+      "Rf2+",
+      "Ke6",
+      "Rf8",
+      "Ng4+",
+      "Kf4"
+     ]
+    },
+    {
+     "san": "Kg6",
+     "cp": 244,
+     "line": [
+      "Kg6",
+      "Ke4",
+      "Kf6",
+      "Ra2",
+      "Rb5",
+      "Ra4"
+     ]
+    },
+    {
+     "san": "Kf7",
+     "cp": 243,
+     "line": [
+      "Kf7",
+      "Ke4",
+      "Kf6",
+      "Ra2",
+      "Rb5",
+      "Kd4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kf6",
+    "Kg6",
+    "Kf7"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173274496754#116",
+   "link": "https://www.chess.com/game/live/173274496754",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "Rey_valiente2025",
+   "fam": "Ruy Lopez Opening",
+   "egType": "Minor-piece endings",
+   "egEntry": 429,
+   "ply": 116,
+   "moveNo": "58...",
+   "played": "b4",
+   "fen": "8/8/2p5/1p6/3b4/8/K1k5/8 b - - 5 58",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "stalemate": true,
+   "bestCp": 9996,
+   "playedCp": 0,
+   "depth": 158,
+   "best": "Bc5",
+   "bestLine": [
+    "Bc5",
+    "Ka1",
+    "b4",
+    "Ka2",
+    "b3+",
+    "Ka1",
+    "Bd4#"
+   ],
+   "replyLine": [],
+   "lines": [
+    {
+     "san": "Bc5",
+     "cp": 9996,
+     "line": [
+      "Bc5",
+      "Ka1",
+      "b4",
+      "Ka2",
+      "b3+",
+      "Ka1"
+     ]
+    },
+    {
+     "san": "Bc3",
+     "cp": 9994,
+     "line": [
+      "Bc3",
+      "Ka3",
+      "b4+",
+      "Ka2",
+      "b3+",
+      "Ka3"
+     ]
+    },
+    {
+     "san": "Bf6",
+     "cp": 9994,
+     "line": [
+      "Bf6",
+      "Ka3",
+      "Be7+",
+      "Ka2",
+      "Bc5",
+      "Ka1"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "W",
+   "tbPlayed": "D",
+   "accept": [
+    "Bc5",
+    "c5",
+    "Bg1",
+    "Bf2",
+    "Bc3",
+    "Be3",
+    "Be5",
+    "Bb6",
+    "Bf6",
+    "Ba7",
+    "Bg7",
+    "Bh8",
+    "Ba1",
+    "Kc1",
+    "Kd1",
+    "Kd2",
+    "Kc3",
+    "Kd3"
+   ],
+   "tbMain": "Bc5",
+   "filtered": [
+    "best line is a mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173407051856#88",
+   "link": "https://www.chess.com/game/live/173407051856",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "opp": "Roquembole",
+   "fam": "Kings Indian Defense",
+   "egType": "Rook endings",
+   "egEntry": 327,
+   "ply": 88,
+   "moveNo": "44...",
+   "played": "a3",
+   "fen": "4k3/R4p2/6p1/2p3P1/p5PK/2r5/8/8 b - - 3 44",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 450,
+   "playedCp": 0,
+   "depth": 19,
+   "best": "Rc4",
+   "bestLine": [
+    "Rc4",
+    "Kg3",
+    "Rb4",
+    "Rc7",
+    "c4",
+    "Kf2",
+    "Kf8",
+    "Ke2"
+   ],
+   "replyLine": [
+    "Re7+",
+    "Kd8",
+    "Rd7+",
+    "Kxd7"
+   ],
+   "lines": [
+    {
+     "san": "Rc4",
+     "cp": 450,
+     "line": [
+      "Rc4",
+      "Kg3",
+      "Rb4",
+      "Rc7",
+      "c4",
+      "Kf2"
+     ]
+    },
+    {
+     "san": "Rc1",
+     "cp": 244,
+     "line": [
+      "Rc1",
+      "Rxa4",
+      "Rd1",
+      "Kg3",
+      "Ke7",
+      "Re4+"
+     ]
+    },
+    {
+     "san": "Rd3",
+     "cp": 223,
+     "line": [
+      "Rd3",
+      "Re7+",
+      "Kd8",
+      "Rxf7",
+      "Rd6",
+      "Ra7"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rc4"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173505220326#56",
+   "link": "https://www.chess.com/game/live/173505220326",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Naif-nd",
+   "fam": "Kings Indian Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 255,
+   "ply": 56,
+   "moveNo": "28...",
+   "played": "Rxc4",
+   "fen": "2r3k1/1p2rp2/3R2p1/3P3p/2P1P3/p4B1P/P4KP1/8 b - - 0 28",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 299,
+   "playedCp": 70,
+   "depth": 18,
+   "best": "Kf8",
+   "bestLine": [
+    "Kf8",
+    "Be2",
+    "Rxe4",
+    "Bd3",
+    "Rf4+",
+    "Ke3",
+    "g5",
+    "Rh6"
+   ],
+   "replyLine": [
+    "Rd8+",
+    "Kg7",
+    "d6",
+    "Rc2+",
+    "Ke3",
+    "Re6",
+    "e5",
+    "Rxe5+"
+   ],
+   "lines": [
+    {
+     "san": "Kf8",
+     "cp": 299,
+     "line": [
+      "Kf8",
+      "Be2",
+      "Rxe4",
+      "Bd3",
+      "Rf4+",
+      "Ke3"
+     ]
+    },
+    {
+     "san": "Ree8",
+     "cp": 260,
+     "line": [
+      "Ree8",
+      "Be2",
+      "Rxe4",
+      "Bd3",
+      "Rf4+",
+      "Ke3"
+     ]
+    },
+    {
+     "san": "Kg7",
+     "cp": 234,
+     "line": [
+      "Kg7",
+      "Ke3",
+      "Rxc4",
+      "Rd8",
+      "Kf6",
+      "Kf4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kf8",
+    "Ree8"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173505220326#60",
+   "link": "https://www.chess.com/game/live/173505220326",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Naif-nd",
+   "fam": "Kings Indian Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 255,
+   "ply": 60,
+   "moveNo": "30...",
+   "played": "Re5",
+   "fen": "3R4/1p2rpk1/3P2p1/7p/2r1P3/p4B1P/P4KP1/8 b - - 0 30",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 71,
+   "playedCp": -329,
+   "depth": 17,
+   "best": "Re6",
+   "bestLine": [
+    "Re6",
+    "e5",
+    "Rc2+",
+    "Ke3",
+    "Rxe5+",
+    "Kd3",
+    "Rf2",
+    "d7"
+   ],
+   "replyLine": [
+    "d7",
+    "Rec5",
+    "Rg8+",
+    "Kxg8",
+    "d8=Q+",
+    "Kg7",
+    "Qd3",
+    "h4"
+   ],
+   "lines": [
+    {
+     "san": "Re6",
+     "cp": 71,
+     "line": [
+      "Re6",
+      "e5",
+      "Rc2+",
+      "Ke3",
+      "Rxe5+",
+      "Kd3"
+     ]
+    },
+    {
+     "san": "Rc2+",
+     "cp": 66,
+     "line": [
+      "Rc2+",
+      "Ke3",
+      "Re6",
+      "e5",
+      "Rxe5+",
+      "Kd3"
+     ]
+    },
+    {
+     "san": "Rexe4",
+     "cp": 9,
+     "line": [
+      "Rexe4",
+      "Bxe4",
+      "Rxe4",
+      "Ra8",
+      "Rd4",
+      "Rxa3"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Re6",
+    "Rc2+"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173505220326#62",
+   "link": "https://www.chess.com/game/live/173505220326",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Naif-nd",
+   "fam": "Kings Indian Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 255,
+   "ply": 62,
+   "moveNo": "31...",
+   "played": "Rc2",
+   "fen": "3R4/1p3pk1/3P2p1/4r2p/2r1P3/p3KB1P/P5P1/8 b - - 2 31",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 253,
+   "playedCp": -306,
+   "depth": 17,
+   "best": "Kf6",
+   "bestLine": [
+    "Kf6",
+    "h4",
+    "Ke6",
+    "d7",
+    "Rec5",
+    "Be2",
+    "Rc2",
+    "Bd3"
+   ],
+   "replyLine": [
+    "d7",
+    "Rec5",
+    "Rg8+",
+    "Kxg8",
+    "d8=Q+",
+    "Kh7",
+    "Qf8",
+    "Rc7"
+   ],
+   "lines": [
+    {
+     "san": "Kf6",
+     "cp": 253,
+     "line": [
+      "Kf6",
+      "h4",
+      "Ke6",
+      "d7",
+      "Rec5",
+      "Be2"
+     ]
+    },
+    {
+     "san": "Re6",
+     "cp": 56,
+     "line": [
+      "Re6",
+      "e5",
+      "Rxe5+",
+      "Kd3",
+      "Rcc5",
+      "d7"
+     ]
+    },
+    {
+     "san": "Rc3+",
+     "cp": 0,
+     "line": [
+      "Rc3+",
+      "Kd4",
+      "Rec5",
+      "d7",
+      "R5c4+",
+      "Kd5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kf6"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173505220326#64",
+   "link": "https://www.chess.com/game/live/173505220326",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Naif-nd",
+   "fam": "Kings Indian Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 255,
+   "ply": 64,
+   "moveNo": "32...",
+   "played": "Kf6",
+   "fen": "3R4/1p1P1pk1/6p1/4r2p/4P3/p3KB1P/P1r3P1/8 b - - 0 32",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": -260,
+   "playedCp": -779,
+   "depth": 17,
+   "best": "Rec5",
+   "bestLine": [
+    "Rec5",
+    "Rg8+",
+    "Kxg8",
+    "d8=Q+",
+    "Kh7",
+    "Qf8",
+    "Rc7",
+    "e5"
+   ],
+   "replyLine": [
+    "Rg8",
+    "Rc3+",
+    "Kd4",
+    "Rc7",
+    "d8=Q+",
+    "Rce7",
+    "Re8",
+    "Kg5"
+   ],
+   "lines": [
+    {
+     "san": "Rec5",
+     "cp": -260,
+     "line": [
+      "Rec5",
+      "Rg8+",
+      "Kxg8",
+      "d8=Q+",
+      "Kh7",
+      "Qf8"
+     ]
+    },
+    {
+     "san": "Rc3+",
+     "cp": -364,
+     "line": [
+      "Rc3+",
+      "Kd2",
+      "Rc6",
+      "Re8",
+      "Rd6+",
+      "Ke3"
+     ]
+    },
+    {
+     "san": "Re6",
+     "cp": -456,
+     "line": [
+      "Re6",
+      "Rc8",
+      "Rd6",
+      "Rxc2",
+      "Rxd7",
+      "Be2"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rec5"
+   ],
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173513561416#88",
+   "link": "https://www.chess.com/game/live/173513561416",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Rubicap",
+   "fam": "Indian Game",
+   "egType": "Rook + minor endings",
+   "egEntry": 0,
+   "ply": 88,
+   "moveNo": "44...",
+   "played": "Rd4",
+   "fen": "8/2p3k1/1p4p1/2PPp2p/4r2P/P7/6PK/2R5 b - - 0 44",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 80,
+   "playedCp": -528,
+   "depth": 17,
+   "best": "Rxh4+",
+   "bestLine": [
+    "Rxh4+",
+    "Kg1",
+    "Ra4",
+    "cxb6",
+    "cxb6",
+    "Rc6",
+    "Rd4",
+    "Rxb6"
+   ],
+   "replyLine": [
+    "d6",
+    "c6",
+    "cxb6",
+    "Rxd6",
+    "b7",
+    "Rd8",
+    "Rxc6",
+    "Rb8"
+   ],
+   "lines": [
+    {
+     "san": "Rxh4+",
+     "cp": 80,
+     "line": [
+      "Rxh4+",
+      "Kg1",
+      "Ra4",
+      "cxb6",
+      "cxb6",
+      "Rc6"
+     ]
+    },
+    {
+     "san": "bxc5",
+     "cp": 23,
+     "line": [
+      "bxc5",
+      "g3",
+      "c4",
+      "a4",
+      "Rd4",
+      "a5"
+     ]
+    },
+    {
+     "san": "Ra4",
+     "cp": 0,
+     "line": [
+      "Ra4",
+      "d6",
+      "cxd6",
+      "cxb6",
+      "Rxa3",
+      "Rd1"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Rxh4+"
+   ],
+   "filtered": [
+    "best move wins material by force"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173794177096#74",
+   "link": "https://www.chess.com/game/live/173794177096",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "farhadimam",
+   "fam": "Scotch Game",
+   "egType": "Rook + minor endings",
+   "egEntry": -41,
+   "ply": 74,
+   "moveNo": "37...",
+   "played": "Rg2+",
+   "fen": "1k6/3R4/6pp/P1pb4/1p6/1P1B2KP/2Pr4/8 b - - 2 37",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 7,
+   "playedCp": -194,
+   "depth": 17,
+   "best": "Be4",
+   "bestLine": [
+    "Be4",
+    "Kf4",
+    "Bxd3",
+    "cxd3",
+    "Rb2",
+    "Rd5",
+    "Rxb3",
+    "Rxc5"
+   ],
+   "replyLine": [
+    "Kf4",
+    "Rg5",
+    "a6",
+    "Bh1",
+    "h4",
+    "Rh5",
+    "Kg4",
+    "Re5"
+   ],
+   "lines": [
+    {
+     "san": "Be4",
+     "cp": 7,
+     "line": [
+      "Be4",
+      "Kf4",
+      "Bxd3",
+      "cxd3",
+      "Rb2",
+      "Rd5"
+     ]
+    },
+    {
+     "san": "Be6",
+     "cp": 0,
+     "line": [
+      "Be6",
+      "Rd6",
+      "Bf5",
+      "Rb6+",
+      "Kc7",
+      "Bb5"
+     ]
+    },
+    {
+     "san": "Bb7",
+     "cp": -58,
+     "line": [
+      "Bb7",
+      "Kf4",
+      "g5+",
+      "Ke3",
+      "Rh2",
+      "Bf5"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Be4",
+    "Be6"
+   ],
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173794177096#78",
+   "link": "https://www.chess.com/game/live/173794177096",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "farhadimam",
+   "fam": "Scotch Game",
+   "egType": "Rook + minor endings",
+   "egEntry": -41,
+   "ply": 78,
+   "moveNo": "39...",
+   "played": "h5",
+   "fen": "1k6/7R/4b1pp/P1p5/1p3K2/1P1B3P/2P3r1/8 b - - 6 39",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -192,
+   "playedCp": -411,
+   "depth": 15,
+   "best": "c4",
+   "bestLine": [
+    "c4",
+    "bxc4",
+    "Rg5",
+    "a6",
+    "Ra5",
+    "Rxh6",
+    "Bf5",
+    "Bxf5"
+   ],
+   "replyLine": [
+    "Rh8+",
+    "Kc7",
+    "a6",
+    "Bxh3",
+    "a7",
+    "Rg4+",
+    "Ke5",
+    "Bg2"
+   ],
+   "lines": [
+    {
+     "san": "c4",
+     "cp": -192,
+     "line": [
+      "c4",
+      "bxc4",
+      "Rg5",
+      "a6",
+      "Ra5",
+      "Rxh6"
+     ]
+    },
+    {
+     "san": "Rf2+",
+     "cp": -233,
+     "line": [
+      "Rf2+",
+      "Ke5",
+      "Bxh3",
+      "Kd6",
+      "Bf5",
+      "Kxc5"
+     ]
+    },
+    {
+     "san": "Bf5",
+     "cp": -222,
+     "line": [
+      "Bf5",
+      "Rh8+",
+      "Kc7",
+      "a6",
+      "Kb6",
+      "Rb8+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "c4",
+    "Bf5"
+   ],
+   "filtered": [
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173794177096#92",
+   "link": "https://www.chess.com/game/live/173794177096",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "farhadimam",
+   "fam": "Scotch Game",
+   "egType": "Rook + minor endings",
+   "egEntry": -41,
+   "ply": 92,
+   "moveNo": "46...",
+   "played": "Bg8",
+   "fen": "1k1r4/7R/P5B1/2pbK2p/1p5P/1P6/2P5/8 b - - 2 46",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -367,
+   "playedCp": -9992,
+   "depth": 17,
+   "best": "Bf3",
+   "bestLine": [
+    "Bf3",
+    "Kf4",
+    "Rf8+",
+    "Ke3",
+    "Rf6",
+    "Bxh5",
+    "Bd5",
+    "Rh8+"
+   ],
+   "replyLine": [
+    "a7+",
+    "Ka8",
+    "Be4+",
+    "Bd5",
+    "Bxd5+",
+    "Rxd5+",
+    "Kxd5",
+    "c4"
+   ],
+   "lines": [
+    {
+     "san": "Bf3",
+     "cp": -367,
+     "line": [
+      "Bf3",
+      "Kf4",
+      "Rf8+",
+      "Ke3",
+      "Rf6",
+      "Bxh5"
+     ]
+    },
+    {
+     "san": "c4",
+     "cp": -413,
+     "line": [
+      "c4",
+      "bxc4",
+      "Bf3",
+      "Kf4",
+      "Rf8+",
+      "Ke3"
+     ]
+    },
+    {
+     "san": "Bc6",
+     "cp": -414,
+     "line": [
+      "Bc6",
+      "Bxh5",
+      "Rd5+",
+      "Ke6",
+      "Rd2",
+      "Bg6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Bf3",
+    "c4",
+    "Bc6"
+   ],
+   "filtered": [
+    "my move allows mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173796058960#110",
+   "link": "https://www.chess.com/game/live/173796058960",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "lanza1834",
+   "fam": "Philidor Defense",
+   "egType": "Queen endings",
+   "egEntry": 0,
+   "ply": 110,
+   "moveNo": "55...",
+   "played": "h4",
+   "fen": "8/8/6p1/4K1kp/8/6PP/8/8 b - - 1 55",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 0,
+   "playedCp": -9977,
+   "depth": 38,
+   "best": "Kh6",
+   "bestLine": [
+    "Kh6",
+    "Kf6",
+    "Kh7",
+    "Kf7",
+    "Kh6",
+    "h4",
+    "g5",
+    "Kf6"
+   ],
+   "replyLine": [
+    "g4",
+    "Kh6",
+    "Kf6",
+    "g5",
+    "Kf5",
+    "Kg7",
+    "Kxg5",
+    "Kf7"
+   ],
+   "lines": [
+    {
+     "san": "Kh6",
+     "cp": 0,
+     "line": [
+      "Kh6",
+      "Kf6",
+      "Kh7",
+      "Kf7",
+      "Kh6",
+      "h4"
+     ]
+    },
+    {
+     "san": "h4",
+     "cp": -9967,
+     "line": [
+      "h4",
+      "g4",
+      "Kh6",
+      "Kf6",
+      "g5",
+      "Kf5"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Kh6"
+   ],
+   "tbMain": "Kh6",
+   "filtered": [
+    "my move allows mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164291064740#78",
+   "link": "https://www.chess.com/game/live/164291064740",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Tiger14111975",
+   "fam": "Pirc Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 9,
+   "ply": 78,
+   "moveNo": "39...",
+   "played": "Nxf6",
+   "fen": "8/6pn/p2NkP2/2p5/3p4/1P1P4/r1P2RP1/6K1 b - - 0 39",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 201,
+   "playedCp": 14,
+   "depth": 18,
+   "best": "Ra1+",
+   "bestLine": [
+    "Ra1+",
+    "Rf1",
+    "Rxf1+",
+    "Kxf1",
+    "Kxd6",
+    "fxg7",
+    "Nf6",
+    "Ke2"
+   ],
+   "replyLine": [
+    "Nc4",
+    "Ng4",
+    "Rf4",
+    "Ne3",
+    "Nxe3",
+    "dxe3",
+    "Rc4",
+    "Ra1+"
+   ],
+   "lines": [
+    {
+     "san": "Ra1+",
+     "cp": 201,
+     "line": [
+      "Ra1+",
+      "Rf1",
+      "Rxf1+",
+      "Kxf1",
+      "Kxd6",
+      "fxg7"
+     ]
+    },
+    {
+     "san": "Nxf6",
+     "cp": 16,
+     "line": [
+      "Nxf6",
+      "Nc4",
+      "Ra1+",
+      "Rf1",
+      "Rxf1+",
+      "Kxf1"
+     ]
+    },
+    {
+     "san": "gxf6",
+     "cp": -99,
+     "line": [
+      "gxf6",
+      "Ne4",
+      "Ra5",
+      "g4",
+      "c4",
+      "bxc4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ra1+"
+   ],
+   "filtered": [
+    "best move wins material by force",
+    "material swings on the best line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164291064740#90",
+   "link": "https://www.chess.com/game/live/164291064740",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Tiger14111975",
+   "fam": "Pirc Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 9,
+   "ply": 90,
+   "moveNo": "45...",
+   "played": "Nd1",
+   "fen": "8/8/p5k1/2p3p1/2Np2K1/1PnP4/r1P2RP1/8 b - - 9 45",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -32,
+   "playedCp": -231,
+   "depth": 18,
+   "best": "Nd5",
+   "bestLine": [
+    "Nd5",
+    "Ne5+",
+    "Kh6",
+    "Nd7",
+    "Ne3+",
+    "Kf3",
+    "Rxc2",
+    "Rxc2"
+   ],
+   "replyLine": [
+    "Ne5+",
+    "Kh7",
+    "Rf7+",
+    "Kg8",
+    "Kxg5",
+    "Rxc2",
+    "g4",
+    "Rf2"
+   ],
+   "lines": [
+    {
+     "san": "Nd5",
+     "cp": -32,
+     "line": [
+      "Nd5",
+      "Ne5+",
+      "Kh6",
+      "Nd7",
+      "Ne3+",
+      "Kf3"
+     ]
+    },
+    {
+     "san": "Kh6",
+     "cp": -157,
+     "line": [
+      "Kh6",
+      "Kf5",
+      "g4",
+      "Kxg4",
+      "Nd5",
+      "Kf5"
+     ]
+    },
+    {
+     "san": "a5",
+     "cp": -193,
+     "line": [
+      "a5",
+      "Ne5+",
+      "Kh6",
+      "Rf6+",
+      "Kg7",
+      "Rf7+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Nd5"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/164291064740#102",
+   "link": "https://www.chess.com/game/live/164291064740",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Tiger14111975",
+   "fam": "Pirc Defense",
+   "egType": "Rook + minor endings",
+   "egEntry": 9,
+   "ply": 102,
+   "moveNo": "51...",
+   "played": "Nxg4",
+   "fen": "6k1/R7/p5K1/2p1N3/3p2P1/1P1Pn3/6r1/8 b - - 4 51",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": -185,
+   "playedCp": -9999,
+   "depth": 17,
+   "best": "Kf8",
+   "bestLine": [
+    "Kf8",
+    "Kf6",
+    "Nd5+",
+    "Kf5",
+    "Re2",
+    "Rd7",
+    "Ne3+",
+    "Kf6"
+   ],
+   "replyLine": [
+    "Ra8#"
+   ],
+   "lines": [
+    {
+     "san": "Kf8",
+     "cp": -185,
+     "line": [
+      "Kf8",
+      "Kf6",
+      "Nd5+",
+      "Kf5",
+      "Re2",
+      "Rd7"
+     ]
+    },
+    {
+     "san": "Rf2",
+     "cp": -602,
+     "line": [
+      "Rf2",
+      "Nd7",
+      "Rf8",
+      "Nxf8",
+      "Kxf8",
+      "g5"
+     ]
+    },
+    {
+     "san": "Rxg4+",
+     "cp": -9997,
+     "line": [
+      "Rxg4+",
+      "Nxg4",
+      "Kf8",
+      "Nf6",
+      "Nd5",
+      "Rf7#"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Kf8"
+   ],
+   "filtered": [
+    "my move allows mate"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164712295658#76",
+   "link": "https://www.chess.com/game/live/164712295658",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Vesln",
+   "fam": "Indian Game",
+   "egType": "Minor-piece endings",
+   "egEntry": -12,
+   "ply": 76,
+   "moveNo": "38...",
+   "played": "Bxe4+",
+   "fen": "8/p2k2p1/1p1P1p1p/2pK4/2P1B2P/1P4P1/P5b1/8 b - - 5 38",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 168,
+   "playedCp": 0,
+   "depth": 19,
+   "best": "Bh3",
+   "bestLine": [
+    "Bh3",
+    "Bg6",
+    "Be6+",
+    "Ke4",
+    "Kxd6",
+    "Kf4",
+    "Bd7",
+    "h5"
+   ],
+   "replyLine": [
+    "Kxe4",
+    "Ke6",
+    "d7",
+    "Kxd7",
+    "Kf5",
+    "Ke7",
+    "Kg6",
+    "Kf8"
+   ],
+   "lines": [
+    {
+     "san": "Bh3",
+     "cp": 168,
+     "line": [
+      "Bh3",
+      "Bg6",
+      "Be6+",
+      "Ke4",
+      "Kxd6",
+      "Kf4"
+     ]
+    },
+    {
+     "san": "Bxe4+",
+     "cp": 3,
+     "line": [
+      "Bxe4+",
+      "Kxe4",
+      "Kxd6",
+      "Kf5",
+      "Ke7",
+      "Kg6"
+     ]
+    },
+    {
+     "san": "Bf1",
+     "cp": -357,
+     "line": [
+      "Bf1",
+      "Bf5+",
+      "Ke8",
+      "Ke6",
+      "Be2",
+      "Bg6+"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Bh3"
+   ],
+   "filtered": [],
+   "kept": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/164712295658#80",
+   "link": "https://www.chess.com/game/live/164712295658",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "Vesln",
+   "fam": "Indian Game",
+   "egType": "Minor-piece endings",
+   "egEntry": -12,
+   "ply": 80,
+   "moveNo": "40...",
+   "played": "a6",
+   "fen": "8/p5p1/1p1k1p1p/2p2K2/2P4P/1P4P1/P7/8 b - - 1 40",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 17,
+   "playedCp": -442,
+   "depth": 16,
+   "best": "Ke7",
+   "bestLine": [
+    "Ke7",
+    "Kg6",
+    "Kf8",
+    "a3",
+    "Kg8",
+    "b4",
+    "Kf8",
+    "bxc5"
+   ],
+   "replyLine": [
+    "Kg6",
+    "h5",
+    "Kxg7",
+    "Ke5",
+    "Kg6",
+    "b5",
+    "Kxh5",
+    "bxc4"
+   ],
+   "lines": [
+    {
+     "san": "Ke7",
+     "cp": 17,
+     "line": [
+      "Ke7",
+      "Kg6",
+      "Kf8",
+      "a3",
+      "Kg8",
+      "b4"
+     ]
+    },
+    {
+     "san": "h5",
+     "cp": -282,
+     "line": [
+      "h5",
+      "Kg6",
+      "Ke6",
+      "Kxg7",
+      "Kf5",
+      "a4"
+     ]
+    },
+    {
+     "san": "a5",
+     "cp": -346,
+     "line": [
+      "a5",
+      "Kg6",
+      "a4",
+      "Kxg7",
+      "Ke5",
+      "Kxh6"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "Ke7"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/165290757800#80",
+   "link": "https://www.chess.com/game/live/165290757800",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "MizoTlangval",
+   "fam": "Indian Game",
+   "egType": "Minor-piece endings",
+   "egEntry": 355,
+   "ply": 80,
+   "moveNo": "40...",
+   "played": "d5",
+   "fen": "5b2/2B3k1/3p2pp/1Np1pp2/4Pn2/5P1P/6PK/8 b - - 7 40",
+   "sources": [
+    "winning endgame not won"
+   ],
+   "bestCp": 345,
+   "playedCp": -313,
+   "depth": 18,
+   "best": "c4",
+   "bestLine": [
+    "c4",
+    "Nc3",
+    "Kf7",
+    "g3",
+    "Ne6",
+    "Ba5",
+    "Ng5",
+    "Kg2"
+   ],
+   "replyLine": [
+    "Bxe5+",
+    "Kf7",
+    "Bxf4",
+    "g5",
+    "Bd2",
+    "Ke6",
+    "Kg3",
+    "Ke5"
+   ],
+   "lines": [
+    {
+     "san": "c4",
+     "cp": 345,
+     "line": [
+      "c4",
+      "Nc3",
+      "Kf7",
+      "g3",
+      "Ne6",
+      "Ba5"
+     ]
+    },
+    {
+     "san": "fxe4",
+     "cp": 312,
+     "line": [
+      "fxe4",
+      "fxe4",
+      "c4",
+      "Ba5",
+      "Kf7",
+      "g3"
+     ]
+    },
+    {
+     "san": "Nd3",
+     "cp": 238,
+     "line": [
+      "Nd3",
+      "Bxd6",
+      "fxe4",
+      "Bxf8+",
+      "Kxf8",
+      "fxe4"
+     ]
+    }
+   ],
+   "check": "stockfish 1000 ms, top 3",
+   "accept": [
+    "c4",
+    "fxe4"
+   ],
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/163934874918#124",
+   "link": "https://www.chess.com/game/live/163934874918",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "opp": "ludovical19-lea",
+   "fam": "Vienna Game",
+   "egType": "Rook + minor endings",
+   "egEntry": -3,
+   "ply": 124,
+   "moveNo": "62...",
+   "played": "Rxa3",
+   "fen": "8/2PK4/8/8/8/P3k3/r7/8 b - - 0 62",
+   "sources": [
+    "level endgame lost"
+   ],
+   "bestCp": 0,
+   "playedCp": -268,
+   "depth": 24,
+   "best": "Rc2",
+   "bestLine": [
+    "Rc2",
+    "a4",
+    "Rd2+",
+    "Kc6",
+    "Rc2+"
+   ],
+   "replyLine": [
+    "c8=Q",
+    "Kd2",
+    "Kd6",
+    "Rd3+",
+    "Ke5",
+    "Re3+",
+    "Kf4",
+    "Rb3"
+   ],
+   "lines": [
+    {
+     "san": "Rc2",
+     "cp": 0,
+     "line": [
+      "Rc2",
+      "a4",
+      "Rd2+",
+      "Kc6",
+      "Rc2+"
+     ]
+    },
+    {
+     "san": "Rd2+",
+     "cp": 0,
+     "line": [
+      "Rd2+",
+      "Kc8",
+      "Ke4",
+      "Kb7",
+      "Rb2+",
+      "Kc6"
+     ]
+    },
+    {
+     "san": "Rxa3",
+     "cp": -263,
+     "line": [
+      "Rxa3",
+      "c8=Q",
+      "Kd2",
+      "Ke6",
+      "Re3+",
+      "Kf5"
+     ]
+    }
+   ],
+   "check": "tablebase",
+   "tbBest": "D",
+   "tbPlayed": "L",
+   "accept": [
+    "Rc2",
+    "Rd2+"
+   ],
+   "tbMain": "Rc2",
+   "filtered": [
+    "my move loses material"
+   ],
+   "kept": false
+  }
+ ]
+}

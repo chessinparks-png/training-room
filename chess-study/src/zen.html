@@ -50,6 +50,7 @@ button:hover{color:var(--ink)}button.on{color:var(--acc)}
 button.big{background:var(--card);color:var(--ink);font-size:17px;padding:0 22px}
 button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .stat{font-size:clamp(40px,12vw,60px);font-weight:700;line-height:1}
+.fgame{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:15px}
 .st{margin:0 0 26px}.st p{margin:6px 0 0;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.sq.good,.sq.no .pc{animation:none}}
 </style></head><body><main>
@@ -60,6 +61,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
   <div class="go"><a class="pill" href="#philidor">Philidor</a><a class="pill" href="#shortside">Short side</a><a class="pill" href="#passive">Back rank</a></div></div>
  <div class="pic"><div class="mini board" id="m2"></div><h2>Attacking</h2><p>Walk your king down with the pawn. Your rook keeps theirs away.</p>
   <div class="go"><a class="pill" href="#lucena">Lucena</a></div></div>
+ <div class="pic"><div class="mini board" id="m3"></div><h2>Finish it</h2><p>Positions from your own endings where the game slipped. Find the quiet move.</p>
+  <div class="go" id="fgo"></div></div>
  <div class="links"><a href="#which">Which picture?</a><a href="#games">Your games</a></div>
 </section>
 <section class="view" id="v-lesson">
@@ -67,6 +70,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
  <div class="board" id="lb"></div>
  <p class="say" id="say"></p><p class="deep" id="deep"></p><p class="mantra" id="mantra"></p>
  <div class="row"><button id="bw">why?</button><button id="bh">hint</button><button id="bs">show</button><button id="bb">back</button><button id="br">again</button><button id="bf">fingertips</button></div>
+</section>
+<section class="view" id="v-fin">
+ <div class="top"><a href="#home">← Two pictures</a><span id="fname"></span><span class="clock" id="fclock"></span></div>
+ <div class="board" id="fb"></div>
+ <p class="say" id="fsay"></p><p class="deep" id="fdeep"></p><p class="mantra" id="fmantra"></p>
+ <div class="row"><button id="fw">why?</button><button id="fh">hint</button><button id="fs">show</button><button id="fn">next</button><button id="fa">again</button><button id="ff">fingertips</button></div>
+ <a class="fgame" id="flink" target="_blank" rel="noopener"></a>
 </section>
 <section class="view" id="v-which">
  <div class="top"><a href="#home">← Two pictures</a><span id="wn"></span><span></span></div>
@@ -87,6 +97,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <script>/*CHESS*/</script>
 <script>/*DATA*/</script>
 <script>/*ZEN*/</script>
+<script>/*FINISH*/</script>
 <script>
 {
 const G=MiniChess.Game,$=id=>document.getElementById(id);
@@ -139,6 +150,48 @@ $('lb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||!Z||
  rend();setTimeout(()=>{no=-1;},400);});
 $('bw').onclick=()=>{deep=deep?'':(window._why||'');rend();};
 
+/* finish it: one quiet move per position, from my own endings */
+{const go=$('fgo');go.innerHTML=Object.entries(FINISH_IDEAS).map(([k,v])=>`<a class="pill" href="#fin-${k}">${esc(v.name)}</a>`).join('')+'<a class="pill" href="#fin-all">All of them</a>';
+ draw($('m3'),new G(FINISH[0].fen),{mini:1,flip:FINISH[0].side==='b'});}
+let FS=[],fset='',fi=0,fg,fsel=-1,flast=null,fgood=-1,fno=-1,fhint=-1,fsolved=false,fline='',fdeep='',fwhy='',ffast=false,ft0=0,ftick=null,fmiss=0,ftok=0;
+const fd=()=>FS[fi];
+function fstart(set){ftok++;fset=set;FS=set==='all'?FINISH.slice():FINISH.filter(d=>d.idea===set);fi=0;fmiss=0;clearInterval(ftick);$('fclock').textContent='';
+ if(ffast){ft0=Date.now();ftick=setInterval(()=>{$('fclock').textContent=Math.floor((Date.now()-ft0)/1000)+'s'},250);}
+ fload();}
+function fload(){const d=fd();fg=new G(d.fen);fsel=-1;flast=null;fgood=-1;fno=-1;fhint=-1;fsolved=false;fdeep='';fwhy='';
+ fline=`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.side==='w'?'White':'Black'} to move.`;
+ const a=$('flink');a.href=d.link;a.textContent='Open the game ↗';frend();}
+function fend(){clearInterval(ftick);fsolved=true;
+ if(ffast){const sec=Math.round((Date.now()-ft0)/1000),k='fbest-'+fset,b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
+  fline=`Done in ${sec}s`+(fmiss?`, ${fmiss} miss${fmiss>1?'es':''}`:'')+'.'+(b?` Best ${Math.min(b,sec)}s.`:'');}
+ else fline='That\'s the set. Again tomorrow.';fi=FS.length;frend();}
+function fnext(){if(fi+1>=FS.length){fend();return;}fi++;fload();}
+function frend(){const over=fi>=FS.length,d=over?FS[FS.length-1]:fd();
+ draw($('fb'),fg,{flip:d.side==='b',last:flast,sel:fsel,hint:fhint,good:fgood,no:fno,tg:fsel>=0?fg.moves().filter(m=>m.from===fsel).map(m=>m.to):[]});
+ $('fname').textContent=(fset==='all'?'Finish it':FINISH_IDEAS[fset].name)+(over?'':` · ${fi+1}/${FS.length}`);
+ $('fsay').textContent=ffast&&!over&&!fsolved?'':fline;$('fmantra').textContent=FINISH_IDEAS[d.idea].mantra;
+ $('fdeep').textContent=fdeep;$('fdeep').classList.toggle('on',!!fdeep&&!ffast);$('ff').classList.toggle('on',ffast);
+ $('fw').style.display=ffast?'none':'';$('fh').style.display=$('fs').style.display=(ffast||fsolved||over)?'none':'';
+ $('fn').style.display=(over||(ffast))?'none':'';$('flink').style.display=over?'none':'';}
+function fsolve(m,eqNote){const d=fd();const mv=fg.move(m);flast=[mv.from,mv.to];fgood=mv.to;fsel=-1;fhint=-1;fsolved=true;fdeep='';fwhy=d.why;
+ fline=d.say+(eqNote?` (${eqNote} works too.)`:'');frend();
+ if(ffast){const t=ftok;setTimeout(()=>{if(t===ftok)fnext();},350);}}
+$('fb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||fsolved||fi>=FS.length)return;const d=fd();
+ const i=+b.dataset.i,p=fg.b[i],mine=p&&((p===p.toUpperCase())===(fg.turn==='w'));fno=-1;fgood=-1;
+ if(fsel<0||(mine&&i!==fsel)){if(mine){fsel=i;fhint=-1;frend();}return;}
+ if(i===fsel){fsel=-1;frend();return;}
+ const m=fg.moves().find(x=>x.from===fsel&&x.to===i&&(!x.promo||x.promo==='Q'));const from=fsel;fsel=-1;if(!m){frend();return;}
+ const san=clean(m.san);
+ if(san===clean(d.m)){fsolve(m);return;}
+ if(d.eq.map(clean).includes(san)){fsolve(m,m.san);return;}
+ fno=from;fmiss++;fline='Not that one.';fdeep='';fwhy=san===clean(d.played)?d.wrong:d.hint;frend();setTimeout(()=>{fno=-1;},400);});
+$('fw').onclick=()=>{fdeep=fdeep?'':fwhy;frend();};
+$('fh').onclick=()=>{const d=fd();const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fhint=m?m.from:-1;fline=d.hint;fwhy='';fdeep='';frend();};
+$('fs').onclick=()=>{const d=fd();const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fsolve(m);};
+$('fn').onclick=()=>fnext();
+$('fa').onclick=()=>fstart(fset);
+$('ff').onclick=()=>{ffast=!ffast;fstart(fset);};
+
 /* which picture */
 let wi=0,wa=null;
 function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$('wn').textContent=`${wi+1} / ${PICS.length}`;
@@ -151,9 +204,10 @@ function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$
 /* routing */
 function route(){const h=(location.hash||'#home').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
  if(ZEN.some(z=>z.id===h)){$('v-lesson').classList.add('on');window._why='';start(h);}
+ else if(h.startsWith('fin-')&&(h==='fin-all'||FINISH_IDEAS[h.slice(4)])){$('v-fin').classList.add('on');fstart(h.slice(4));}
  else if(h==='which'){$('v-which').classList.add('on');which();}
  else if(h==='games'){$('v-games').classList.add('on');}
- else{$('v-home').classList.add('on');tok++;clearInterval(tick);}
+ else{$('v-home').classList.add('on');tok++;ftok++;clearInterval(tick);clearInterval(ftick);}
  scrollTo(0,0);}
 addEventListener('hashchange',route);route();
 }
