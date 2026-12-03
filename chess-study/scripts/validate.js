@@ -70,3 +70,37 @@ for(const [name,cand,tfile] of [['finish','../analysis/finish_candidates.json','
   if(vp!==word(O.cp)){console.log(k,'wrong says',vp,'but the other choice is',O.cp,word(O.cp));tb++;}
   const d=RM.find(x=>x.key===k);if(!d||d.found!==!!p.gameRight||/You found this/.test(t.why)!==!!p.gameRight&&!/You found it/.test(t.why)){console.log(k,'"you found it" note does not match the game');tb++;}}
  console.log('rook trade text checks bad',tb);if(tb)process.exitCode=1;}
+// Convert it: drills legal and on the right side; main move accepted, game move not; the ask has the right answer; every
+// quoted run of 3+ moves in why/wrong/note is in a stored line (the threat line counts for the note); verdict words match;
+// play-outs start where their goal makes sense (win >= +1.5, hold between -2.5 and +1.5) and their pictures are one line.
+{const {CONV,CONV_IDEAS,CONV_PLAYS,CONV_GROUPS}=require('../src/conv-data.js'),T=require('./conv-text.js'),D=require('../analysis/convert_diag.json'),C=require('../analysis/conv_candidates.json');
+ const c=s=>s.replace(/[+#]/g,''),id=x=>x.key.split('/').pop();let cb=0;const bad=(...a)=>{console.log('convert',...a);cb++;};
+ const SAN=/^(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8](?:=Q)?)[+#]?$/;
+ const word=cp=>cp>=300?'winning':cp>=120?'clearly better':cp>=40?'a little better':cp>-40?'about level':cp>-120?'a little worse':cp>-300?'clearly worse':'losing';
+ const runs=txt=>{let cur=[];const r=[];for(const w of txt.split(/(\s+|[,():;])/)){const x=w.replace(/\.$/,'');if(SAN.test(x)){cur.push(c(x));if(w.endsWith('.')){r.push(cur);cur=[];}}else if(!/^\s+$/.test(w)&&w!==''){r.push(cur);cur=[];}}r.push(cur);return r.filter(r=>r.length>=3);};
+ const src=d=>d.idea==='hold'?D.errors.find(e=>id(e)===d.key):d.idea==='push'?C.pushes.find(p=>id(p)===d.key):C.slips.find(s=>id(s)===d.key&&s.kind===(d.played?'yes':'no'));
+ const texts={...T.HOLD,...T.YES,...T.NO,...T.PUSH};
+ for(const d of CONV){const g=new Game(d.fen),legal=g.moves().map(m=>c(m.san)),p=src(d),t=texts[d.key];
+  if(!p||!t){bad(d.key,'no source or text');continue;}
+  if(g.turn!==d.side)bad(d.id,'side mismatch');if(!CONV_IDEAS[d.idea])bad(d.id,'unknown idea');
+  for(const x of [d.m,...d.eq,...(d.played?[d.played]:[])])if(!legal.includes(c(x)))bad(d.id,'not legal:',x);
+  if(!p.accept.map(c).includes(c(d.m)))bad(d.id,'main move not in the checked set');
+  if(d.played&&[d.m,...d.eq].map(c).includes(c(d.played)))bad(d.id,'game move is accepted');
+  if(!/^https:\/\/www\.chess\.com\/game\//.test(d.link))bad(d.id,'bad link');if(!d.say||!d.why||!d.hint||!d.wrong)bad(d.id,'missing text');
+  if(d.ask){if(d.ask.opts[d.ask.right]!==d.ask.note.split('.')[0])bad(d.id,'ask note does not open with the right answer');
+   if(d.idea==='slip'&&(d.ask.right===0)!==!!d.played)bad(d.id,'yes/no does not match the kind of position');
+   if(d.idea==='push'&&d.ask.opts[d.ask.right].toLowerCase()!==p.answer)bad(d.id,'push/hold answer does not match');}
+  if(d.lastMove){const pg=new Game(p.prevFen),m=pg.moves().find(x=>c(x.san)===c(p.last));if(!m||m.from!==d.lastMove[0]||m.to!==d.lastMove[1])bad(d.id,'last move highlight');pg.move(p.last);if(pg.fen().split(' ').slice(0,4).join(' ')!==d.fen.split(' ').slice(0,4).join(' '))bad(d.id,'last move does not lead to the position');}
+  const lines=[p.bestLine||[],p.played?[p.played,...(p.replyLine||[])]:[],...(p.lines||[]).map(l=>l.line),...(p.now?[p.now.line]:[])].map(l=>' '+l.map(c).join(' ')+' ');
+  for(const txt of [t.why,t.wrong,t.note||''])for(const r of runs(txt))if(!lines.some(l=>l.includes(' '+r.join(' ')+' ')))bad(d.key,'quoted line not in the checked lines:',r.join(' '));
+  const vb=(t.why.match(/Stockfish: (?:still )?([a-z ]+?)(?:\.|,| but)/)||[])[1],vp=(t.wrong.match(/Stockfish: (?:still |only )?([a-z ]+?)(?:\.|,| but)/)||[])[1];
+  if(!vb)bad(d.key,'why has no verdict');else if(vb!==word(p.bestCp))bad(d.key,'why says',vb,'but eval is',p.bestCp,word(p.bestCp));
+  if(d.played){if(!vp)bad(d.key,'wrong has no verdict');else if(vp!==word(p.playedCp))bad(d.key,'wrong says',vp,'but eval is',p.playedCp,word(p.playedCp));}
+  else if(vp)bad(d.key,'a no-slip drill has no game mistake to give a verdict on');}
+ for(const q of CONV_PLAYS){const g=new Game(q.fen);if(g.turn!==q.side)bad(q.id,'play-out side');if(!g.moves().length)bad(q.id,'play-out has no moves');
+  if(q.tb){if((q.goal==='win')!==(q.tb==='W')||q.goal==='hold'&&q.tb!=='D')bad(q.id,'tablebase result does not fit the goal');}
+  else if(q.goal==='win'?q.cp<150:(q.cp<-250||q.cp>=150))bad(q.id,'eval',q.cp,'does not fit the goal',q.goal);
+  if(!q.picture||/\n/.test(q.picture)||q.picture.length>140)bad(q.id,'picture must be one short line');}
+ for(const G0 of CONV_GROUPS)for(const [h] of G0.links)if(!/^(po-(close|hold|after)|cv-(hold|slip|push)|rm-trade)$/.test(h))bad('group link',h);
+ {let dup=0;for(const p of [...C.slips,...C.pushes]){const s=(p.lines||[]).map(l=>l.san);if(new Set(s).size<s.length)dup++;}if(dup)bad(dup,'candidates repeat a top-3 move');}
+ console.log('convert drills',CONV.length,'play-outs',CONV_PLAYS.length,'bad',cb);if(cb)process.exitCode=1;}

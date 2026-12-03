@@ -28,6 +28,11 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `scripts/rm-text.js` | **Hand-written** plans (both sides, named in `sides`; game counts; model text) and drill text for rook + minor, keyed by game id + ply. |
 | `scripts/rmimb.js` + `rmcollect.js` + `rmmodels.js` | Rook + minor phase and imbalance labels (pawn up, active rook, bad bishop / bishop vs knight on both wings, opposite bishops); candidates from all 203 games that reach the ending → `analysis/rm_candidates.json` (filter with `{trades: true}`: material counted after the reply, so an even trade is not a swing); model lines (Stockfish 2 s) → `analysis/rm_models.json`. |
 | `scripts/rmtrade.js` | "Trade the rooks or keep them?": every position where it was my move and my rook could take theirs; Stockfish 1 s on the best trade and the best keep move (tablebase ≤7) → `analysis/rm_trades.json`. A clear choice = ≥8 win% apart; only the better choice's moves are accepted, the other choice is the wrong move, and the drill shows the ending each choice leads to (`ending()` in `rmimb.js`). Text in `TRADES` in `scripts/rm-text.js`. |
+| `src/conv-data.js` | **Generated** "Convert it" by `scripts/convbuild.js`: 20 drills (`#cv-hold`, `#cv-slip`, `#cv-push`, `#cv-all`) and 21 play-outs (`#po-close`, `#po-hold`, `#po-after`, `-<i>` for one). Do not edit. |
+| `scripts/conv-text.js` | **Hand-written** Convert it text: Hold it drills, "Did something just change?" yes/no drills (a `note` that opens with the answer), "Push or hold?" drills, one-line play-out pictures, and the Library groups. |
+| `scripts/convdiag.js` + `convreport.js` | Convert it diagnosis: every lasting ending banded by entry eval (much ≥+1.5, slight, equal, worse to −3), slipped games, each real error (shared filter, 1 s) typed late rushing / tactical / overpressing / technical, and what happens around rook trades → `analysis/convert_diag.json`, `analysis/convert_report.json`. |
+| `scripts/convplay.js` | Convert it candidates → `analysis/conv_candidates.json`: play-out starts (2 s re-check, tablebase ≤7), slip positions by the null-move threat test (their last move made a ≥1 pawn threat that was not there before; "no" positions: quiet last move, no threat, good game move), and push-or-hold errors. |
+| `vendor/stockfish/` | Stockfish 10 asm.js (npm `stockfish@10.0.2`, unmodified), its GPL v3 `Copying.txt` and `AUTHORS`. Inlined into `dist/two-pictures.html` as a text block and run as a Web Worker for play-outs, so that page as a whole is GPL v3. |
 | `scripts/annotate.js` | Stockfish over every game (100 ms/position) → `analysis/evals.json`: eval per ply, turning move, eval at endgame entry. Resumable (saves every 5 games, skips done games). |
 | `scripts/tablebase.js` | Lichess tablebase for every ≤7-piece position → `analysis/tablebase_games.json` (+ `tablebase_cache.json`). `--report` rebuilds without network. |
 | `scripts/evalsummary.js` | `analysis/eval_summary.json`: scores by entry eval, turning-move phase, tablebase errors, per opening group. |
@@ -39,8 +44,8 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 Build: `node scripts/build.js` (creates `dist/` if missing; runs from any folder). Check: `npm test` (validate, then all Puppeteer tests incl. `tests/testfinish.js`).
 In the cloud container: `apt-get install stockfish` (native, at /usr/games/stockfish), `PUPPETEER_SKIP_DOWNLOAD=1 npm i`,
 and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
-Rebuild the drills: `node scripts/finishbuild.js && node scripts/tacticsbuild.js && node scripts/qpbuild.js && node scripts/rmbuild.js && node scripts/build.js` (no engine).
-Only re-run `node scripts/finishit.js 1000`, `node scripts/qpcollect.js 1000`, `node scripts/rmcollect.js 1000`, `node scripts/rmtrade.js 1000` or `node scripts/rmmodels.js` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
+Rebuild the drills: `npm run rebuild` (finishbuild, tacticsbuild, qpbuild, rmbuild, convbuild, build; no engine).
+Only re-run `node scripts/finishit.js 1000`, `node scripts/qpcollect.js 1000`, `node scripts/rmcollect.js 1000`, `node scripts/rmtrade.js 1000`, `node scripts/rmmodels.js`, `node scripts/convdiag.js 1000` or `node scripts/convplay.js 1000` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
 top-3 set can shift. `validate.js` then flags every hand-written line or verdict that no longer matches; fix the text.
 `sf.js` reads the last complete MultiPV batch whose lines start with different moves: when the clock stops Stockfish it prints
 a mixed batch, and the old reader once listed a move twice and hid a real top-3 move. `validate.js` fails on any repeated top-3 move.
@@ -99,9 +104,16 @@ per idea (unseen first, then the lowest right rate, then the longest ago), in a 
    "when to trade". Then 10 more "trade the rooks or keep them?" drills (`rmtrade.js`): 73 positions where I could take their rook, 37 clear
    choices (keep 26, trade 11), 22 technical; won, drawn and lost games. Now 31 drills, 19 about trades. Games per imbalance: pawn up 57, active rook 52, last rooks traded 52, bishop vs knight 38, opposite bishops 15.
    Waiting on: my list of tag fixes for Finish it (none yet; I'll send them if I find any).
-   **Coming: "Convert it"** (turning better positions into wins). It must have a fourth group for worse positions, **"Hold it"**:
-   defending a pawn down with activity (Philidor thinking: active rook, king in front, trade toward the drawn endings), not only
-   converting. Reason: a pawn down in rook + minor endings I score 7–7–21 (35 games). Then King's Indian as Black (locked center) the same way.
+   **"Convert it" done.** Diagnosis (`analysis/convert_report.json`): 244 lasting endings banded, 118 slipped; 244 real errors: tactical 111
+   (decided 53 games), technical 79, late rushing 36, overpressing 18. Rook trades into minor-piece endings: 44 games, 16–11–17; it went wrong
+   after the trade 15 times vs 6 before. Weighting agreed with me: Hold it ~35% (7 drills + 7 play-outs), Spot the slip ~30% (9 yes/no + 4 push or
+   hold), Close it ~20% (8 play-outs), After the trade ~15% (6 play-outs + the rook trade drills). Play-outs: Stockfish 10 in the page (Web
+   Worker, 500 ms a move), Lichess tablebase online for ≤7 pieces, 1 min + 2 s a move on my clock. Win goal: mate, tablebase win or +5; slips
+   below +0.4 or after 60 moves. Hold goal: a draw, or above −1.2 after 20 moves; lost at −3. Results under `po:<key>`; Today adds one play-out
+   (`pickPlay`: group weight × misses). **Blunder check** (toggle on the Convert it card, `tp-bc`): before each move a "Their checks, captures,
+   threats?" tap; results store `bn`/`bok` so the card compares right rates with and without it. `tests/testconvert.js` uses `ENGINE_STUB` /
+   `TB_STUB` and `cvPlay()` (read-only) and makes one real engine move.
+   Next: King's Indian as Black (locked center) the same way.
 1. **Add Stockfish** (e.g. `brew install stockfish` or the npm `stockfish` package) and annotate every game:
    eval per move, the move where the eval swung, and the eval at endgame entry. Cache results in `analysis/`.
    Use tablebase (≤7 pieces) where possible; Stockfish otherwise.

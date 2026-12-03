@@ -57,6 +57,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .lib{margin-top:8px}.lib>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:700;padding:4px 2px}
 .lib>summary::-webkit-details-marker{display:none}.lib>summary::after{content:"+";color:var(--mute);font-weight:500}.lib[open]>summary::after{content:"–"}
 .lib h3{font-size:28px;line-height:1.1;margin:10px 0 6px;font-weight:700}
+.grp{clear:both;padding-top:12px}.grp b{font-weight:700}.grp span{color:var(--mute)}.grp .go{padding-top:8px}
+.pre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0;min-height:44px;color:var(--mute)}.pre:empty{display:none}
+.pre button.big{min-height:44px}.ppic{color:var(--mute);margin:0 0 12px}.ppic b{color:var(--ink);font-weight:600}
 .pic.today{background:var(--card)}.pic.today .go .pill.go1{background:var(--acc);color:var(--bg)}
 .st{margin:0 0 26px}.st p{margin:6px 0 0;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.sq.good,.sq.no .pc{animation:none}}
@@ -65,7 +68,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
  <h1>What's the imbalance?</h1>
  <p class="sub">One question before every move. Then find the move that fits it.</p>
  <div class="pic today"><div class="mini board" id="m0"></div><h2>Today</h2><p id="tsub"></p>
-  <div class="go"><a class="pill go1" id="tstart" href="#today">Start</a><a class="pill" id="tnew" href="#today-new">Another set</a></div></div>
+  <div class="go"><a class="pill go1" id="tstart" href="#today">Start</a><a class="pill" id="tnew" href="#today-new">Another set</a></div>
+  <p class="pmv" id="tpo"></p></div>
  <details class="lib" id="lib"><summary>Library</summary>
  <h3>Two pictures.</h3>
  <p class="sub">When it gets hectic, forget everything else. Ask one question: which picture am I heading for?</p>
@@ -81,6 +85,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
   <div class="go" id="qgo"></div></div>
  <div class="pic"><div class="mini board" id="m6"></div><h2>Rook + minor endings</h2><p>Your most common ending. Five imbalances from all your games: what each asks for, a model line, and when to trade.</p>
   <div class="go" id="rgo"></div></div>
+ <div class="pic" id="cvcard"><div class="mini board" id="m7"></div><h2>Convert it</h2><p>Your endings, by how they slipped. Play them out against Stockfish, or find the move.</p>
+  <div id="cgo"></div>
+  <div class="row" style="margin-top:12px"><button id="bctog" aria-pressed="false">Blunder check: off</button></div><p class="pmv" id="bcstat"></p></div>
  <div class="links"><a href="#which">Which picture?</a><a href="#games">Your games</a></div>
  </details>
 </section>
@@ -103,9 +110,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <section class="view" id="v-fin">
  <div class="top"><a href="#home" id="fback">← Home</a><span id="fname"></span><span class="clock" id="fclock"></span></div>
  <div class="board" id="fb"></div>
- <p class="say" id="fsay"></p><p class="pmv" id="fends"></p><p class="deep" id="fdeep"></p><p class="mantra" id="fmantra"></p>
+ <div class="pre" id="fpre"></div><p class="say" id="fsay"></p><p class="pmv" id="fends"></p><p class="deep" id="fdeep"></p><p class="mantra" id="fmantra"></p>
  <div class="row"><button id="fw">why?</button><button id="fh">hint</button><button id="fs">show</button><button id="fn">next</button><button id="fa">again</button><button id="ff">fingertips</button></div>
  <a class="fgame" id="flink" target="_blank" rel="noopener"></a>
+</section>
+<section class="view" id="v-play">
+ <div class="top"><a href="#home" id="qback">← Home</a><span id="qname"></span><span class="clock" id="qclock"></span></div>
+ <p class="ppic" id="qpic"></p>
+ <div class="board" id="qb"></div>
+ <div class="pre" id="qpre"></div>
+ <p class="say" id="qsay"></p><p class="deep on" id="qnote"></p>
+ <div class="row"><button id="qn">next</button><button id="qa">again</button><button id="qr">give up</button></div>
+ <a class="fgame" id="qlink" target="_blank" rel="noopener">Open the game ↗</a>
 </section>
 <section class="view" id="v-which">
  <div class="top"><a href="#home">← Home</a><span id="wn"></span><span></span></div>
@@ -130,6 +146,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <script>/*TACTICS*/</script>
 <script>/*QP*/</script>
 <script>/*RM*/</script>
+<script>/*CONV*/</script>
+<script type="text/plain" id="sfsrc">/*SF*/</script>
 <script>
 {
 const G=MiniChess.Game,$=id=>document.getElementById(id);
@@ -185,14 +203,24 @@ $('bw').onclick=()=>{deep=deep?'':(window._why||'');rend();};
 /* finish it: one quiet move per position, from my own endings */
 const SETS={fin:{drills:FINISH,ideas:FINISH_IDEAS,title:'Finish it',clock:false,go:'fgo',mini:'m3'},tac:{drills:TACTICS,ideas:TACTIC_IDEAS,title:'Endgame tactics',clock:true,go:'tgo',mini:'m4'},
  qp:{drills:QP,ideas:QP_PLANS,title:'Queen\'s Pawn plans',clock:false,go:'qgo',mini:'m5',plan:'plan'},
- rm:{drills:RM,ideas:RM_PLANS,title:'Rook + minor endings',clock:false,go:'rgo',mini:'m6',plan:'rplan',trade:true}};
-for(const [pre,S] of Object.entries(SETS)){$(S.go).innerHTML=Object.entries(S.ideas).map(([k,v])=>`<a class="pill" href="#${S.plan||pre}-${k}">${esc(v.name)}</a>`).join('')+(S.trade?`<a class="pill" href="#${pre}-trade">Every trade decision</a>`:'')+`<a class="pill" href="#${pre}-all">${S.plan?'All drills':'All of them'}</a>`;
+ rm:{drills:RM,ideas:RM_PLANS,title:'Rook + minor endings',clock:false,go:'rgo',mini:'m6',plan:'rplan',trade:true},
+ cv:{drills:CONV,ideas:CONV_IDEAS,title:'Convert it',clock:false,go:null,mini:'m7',bc:true}};
+for(const [pre,S] of Object.entries(SETS)){if(S.go)$(S.go).innerHTML=Object.entries(S.ideas).map(([k,v])=>`<a class="pill" href="#${S.plan||pre}-${k}">${esc(v.name)}</a>`).join('')+(S.trade?`<a class="pill" href="#${pre}-trade">Every trade decision</a>`:'')+`<a class="pill" href="#${pre}-all">${S.plan?'All drills':'All of them'}</a>`;
  draw($(S.mini),new G(S.drills[0].fen),{mini:1,flip:S.drills[0].side==='b'});}
 for(const [pre,S] of Object.entries(SETS))S.drills.forEach(d=>d._set=pre);
-const IDEA=d=>SETS[d._set].ideas[d.idea],PHASE={qp:'middlegame',fin:'endgame',rm:'endgame',tac:'tactics'};
+const IDEA=d=>SETS[d._set].ideas[d.idea],PHASE={qp:'middlegame',fin:'endgame',rm:'endgame',cv:'endgame',tac:'tactics'};
 /* results, kept on this device only: {"fin:<game#ply>":{n,ok,last}}; right = solved first try with no hint or show */
 const RK='tp-results',rget=()=>{try{return JSON.parse(store.get(RK)||'{}')||{}}catch(e){return {}}};
-function record(d,ok){const R=rget(),k=d._set+':'+d.key,r=R[k]||{n:0,ok:0,last:0};r.n++;if(ok)r.ok++;r.last=Date.now();R[k]=r;store.set(RK,JSON.stringify(R));}
+function record(d,ok,bc){const R=rget(),k=d._set+':'+d.key,r=R[k]||{n:0,ok:0,last:0};r.n++;if(ok)r.ok++;r.last=Date.now();
+ if(bc!==undefined){r.bn=(r.bn||0)+(bc?1:0);r.bok=(r.bok||0)+(bc&&ok?1:0);}R[k]=r;store.set(RK,JSON.stringify(R));}
+/* blunder check (Convert it only): an optional "their checks, captures, threats?" tap before each move; results are kept
+   with and without it (bn/bok = tries and rights with the check on) so the card can show whether it helps */
+const BC={on:()=>store.get('tp-bc')==='1',set:v=>store.set('tp-bc',v?'1':'0')};
+function bcStats(){const R=rget(),o={wn:0,wok:0,nn:0,nok:0};for(const [k,r] of Object.entries(R)){if(!/^(cv|po):/.test(k))continue;const bn=r.bn||0,bok=r.bok||0;o.wn+=bn;o.wok+=bok;o.nn+=r.n-bn;o.nok+=r.ok-bok;}return o;}
+function bcRender(){const on=BC.on(),b=$('bctog');b.textContent='Blunder check: '+(on?'on':'off');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+ const o=bcStats(),f=(ok,n)=>n?`${ok} of ${n} right`:'no tries yet';
+ $('bcstat').textContent=(o.wn||o.nn)?`With the check: ${f(o.wok,o.wn)}. Without: ${f(o.nok,o.nn)}.`:'Before each move, one tap: their checks, captures, threats? The app keeps your results with and without it.';}
+$('bctog').onclick=()=>{BC.set(!BC.on());bcRender();};
 function ideaStats(){const R=rget(),st={};for(const S of Object.values(SETS))for(const d of S.drills){const k=d._set+':'+d.idea,r=R[d._set+':'+d.key],x=st[k]=st[k]||{n:0,miss:0};if(r){x.n+=r.n;x.miss+=r.n-r.ok;}}return st;}
 const day=()=>{const t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();};
 function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296;};}
@@ -218,35 +246,39 @@ function home(){const T=today(),D=T.keys.map(byKey),n={};D.forEach(d=>n[PHASE[d.
  $('tsub').textContent=(T.done?'Done for today. ':'')+`${D.length} positions from your games: `+['middlegame','endgame','tactics'].filter(k=>n[k]).map(k=>`${n[k]} ${k==='tactics'?(n[k]>1?'tactics':'tactic'):k}`).join(', ')+'. '+
   (tried?'Picked from the ideas you miss most.':'No results yet, so a mix to start. It learns from what you miss.');
  $('tstart').textContent=T.done?'Again':'Start';$('tnew').style.display=T.done?'':'none';
- draw($('m0'),new G(D[0].fen),{mini:1,flip:D[0].side==='b'});}
+ draw($('m0'),new G(D[0].fen),{mini:1,flip:D[0].side==='b'});
+ const pp=pickPlay();$('tpo').innerHTML=`Then one play-out: <a href="#po-${pp.grp}-${pp.i}" id="tpogo">${esc(POG[pp.grp].name)}</a> (a minute or two).`;bcRender();}
 const TODAY={title:'Today',clock:false,today:true};
 $('lib').open=store.get('tp-lib')==='1';$('lib').addEventListener('toggle',()=>store.set('tp-lib',$('lib').open?'1':'0'));
 let SRC=SETS.fin,spre='fin';
-let FS=[],fset='',fi=0,fg,fsel=-1,flast=null,fgood=-1,fno=-1,fhint=-1,fsolved=false,fline='',fdeep='',fwhy='',ffast=false,ft0=0,ftick=null,fmiss=0,ftok=0,fdirty=false,fdone=false;
+let FS=[],fset='',fi=0,fg,fsel=-1,flast=null,fgood=-1,fno=-1,fhint=-1,fsolved=false,fline='',fdeep='',fwhy='',ffast=false,ft0=0,ftick=null,fmiss=0,ftok=0,fdirty=false,fdone=false,fstage='move',fbc=false;
 const fd=()=>FS[fi];
 function fstart(set,pre){if(pre){spre=pre;SRC=pre==='today'?TODAY:SETS[pre];}const toPlan=SRC.plan&&SRC.ideas[set];$('fback').href=toPlan?'#'+SRC.plan+'-'+set:'#home';$('fback').textContent=toPlan?'← The plan':'← Home';ftok++;fset=set;FS=SRC.today?today().keys.map(byKey):set==='all'?SRC.drills.slice():SRC.trade&&set==='trade'?SRC.drills.filter(d=>d.trade):SRC.drills.filter(d=>d.idea===set);fi=0;fmiss=0;clearInterval(ftick);$('fclock').textContent='';
  if(ffast||SRC.clock){ft0=Date.now();ftick=setInterval(()=>{$('fclock').textContent=Math.floor((Date.now()-ft0)/1000)+'s'},250);}
  fload();}
-function fload(){const d=fd();fg=new G(d.fen);fsel=-1;flast=null;fgood=-1;fno=-1;fhint=-1;fsolved=false;fdeep='';fwhy='';fdirty=false;fdone=false;
- fline=`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.side==='w'?'White':'Black'} to move.`;
+function fload(){const d=fd();fg=new G(d.fen);fsel=-1;flast=d.lastMove||null;fgood=-1;fno=-1;fhint=-1;fsolved=false;fdeep='';fwhy='';fdirty=false;fdone=false;fbc=false;
+ fstage=d.ask?'ask':(d._set==='cv'&&BC.on())?'bc':'move';
+ fline=d.ask?d.ask.q:`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.side==='w'?'White':'Black'} to move.`;
  const a=$('flink');a.href=d.link;a.textContent='Open the game ↗';frend();}
 function fend(){clearInterval(ftick);fsolved=true;if(SRC.today){const T=today();T.done=true;store.set('tp-today',JSON.stringify(T));}
  if(ffast||SRC.clock){const sec=Math.round((Date.now()-ft0)/1000),k=({fin:'fbest-',tac:'tbest-',qp:'qbest-',rm:'rbest-'}[spre]||'ybest-')+fset+(ffast?'':'-calm'),b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
   fline=`Done in ${sec}s`+(fmiss?`, ${fmiss} miss${fmiss>1?'es':''}`:'')+'.'+(b?` Best ${Math.min(b,sec)}s.`:'');}
  else fline='That\'s the set. Again tomorrow.';fi=FS.length;frend();}
-function fnext(){const d=fd();if(d&&!fdone&&fdirty){record(d,false);fdone=true;}if(fi+1>=FS.length){fend();return;}fi++;fload();}
+function fnext(){const d=fd();if(d&&!fdone&&fdirty){record(d,false,d._set==='cv'?fbc:undefined);fdone=true;}if(fi+1>=FS.length){fend();return;}fi++;fload();}
 function frend(){const over=fi>=FS.length,d=over?FS[FS.length-1]:fd();
  draw($('fb'),fg,{flip:d.side==='b',last:flast,sel:fsel,hint:fhint,good:fgood,no:fno,tg:fsel>=0?fg.moves().filter(m=>m.from===fsel).map(m=>m.to):[]});
  $('fname').textContent=(SRC.today||fset==='all'?SRC.title:SRC.trade&&fset==='trade'?'When to trade':SRC.ideas[fset].name)+(over?'':` · ${fi+1}/${FS.length}`);
  $('fsay').textContent=ffast&&!over&&!fsolved?'':fline;const blind=fset==='all'||(SRC.trade&&fset==='trade')||SRC.today,I=IDEA(d);$('fmantra').textContent=!blind?I.mantra:(fsolved||over)?(SRC.today?SETS[d._set].title+' · ':'')+I.name+'. '+I.mantra:'';
  const E=!over&&fsolved&&d.ends;$('fends').innerHTML=E?`<b>Trade the rooks:</b> ${esc(E.trade)} (${E.by}: ${E.tradeSays}).<br><b>Keep them:</b> ${esc(E.keep)} (${E.by}: ${E.keepSays}).`:'';$('fends').style.display=E?'':'none';
+ fpre(d,over);
  $('fdeep').textContent=fdeep;$('fdeep').classList.toggle('on',!!fdeep&&!ffast);$('ff').classList.toggle('on',ffast);
  $('fw').style.display=ffast?'none':'';$('fh').style.display=$('fs').style.display=(ffast||fsolved||over)?'none':'';
  $('fn').style.display=(over||(ffast))?'none':'';$('flink').style.display=over?'none':'';}
-function fsolve(m,eqNote){const d=fd();if(!fdone){record(d,!fdirty);fdone=true;}const mv=fg.move(m);flast=[mv.from,mv.to];fgood=mv.to;fsel=-1;fhint=-1;fsolved=true;fdeep='';fwhy=d.why;
+function fsolve(m,eqNote){const d=fd();if(!fdone){record(d,!fdirty,d._set==='cv'?fbc:undefined);fdone=true;}const mv=fg.move(m);flast=[mv.from,mv.to];fgood=mv.to;fsel=-1;fhint=-1;fsolved=true;fdeep='';fwhy=d.why;
  fline=d.say+(eqNote?` (${eqNote} works too.)`:'');frend();
  if(ffast){const t=ftok;setTimeout(()=>{if(t===ftok)fnext();},350);}}
 $('fb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||fsolved||fi>=FS.length)return;const d=fd();
+ if(fstage!=='move'){fline=fstage==='ask'?d.ask.q+' Answer first.':'Their checks, captures, threats? Tap when you\'ve looked.';frend();return;}
  const i=+b.dataset.i,p=fg.b[i],mine=p&&((p===p.toUpperCase())===(fg.turn==='w'));fno=-1;fgood=-1;
  if(fsel<0||(mine&&i!==fsel)){if(mine){fsel=i;fhint=-1;frend();}return;}
  if(i===fsel){fsel=-1;frend();return;}
@@ -254,14 +286,21 @@ $('fb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||fsol
  const san=clean(m.san);
  if(san===clean(d.m)){fsolve(m);return;}
  if(d.eq.map(clean).includes(san)){fsolve(m,m.san);return;}
- fno=from;fmiss++;fdirty=true;fline='Not that one.';fdeep='';fwhy=san===clean(d.played)||(d.alt||[]).map(clean).includes(san)?d.wrong:d.hint;frend();setTimeout(()=>{fno=-1;},400);});
+ fno=from;fmiss++;fdirty=true;fline='Not that one.';fdeep='';fwhy=(d.played&&san===clean(d.played))||(d.alt||[]).map(clean).includes(san)?d.wrong:d.hint;frend();setTimeout(()=>{fno=-1;},400);});
 $('fw').onclick=()=>{fdeep=fdeep?'':fwhy;frend();};
-$('fh').onclick=()=>{const d=fd();fdirty=true;const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fhint=m?m.from:-1;fline=d.hint;fwhy='';fdeep='';frend();};
-$('fs').onclick=()=>{const d=fd();fdirty=true;const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fsolve(m);};
+$('fh').onclick=()=>{const d=fd();if(fstage!=='move')return;fdirty=true;const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fhint=m?m.from:-1;fline=d.hint;fwhy='';fdeep='';frend();};
+$('fs').onclick=()=>{const d=fd();if(fstage==='ask')return;fstage='move';fdirty=true;const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fsolve(m);};
 $('fn').onclick=()=>fnext();
 $('fa').onclick=()=>fstart(fset);
 $('ff').onclick=()=>{ffast=!ffast;fstart(fset);};
 
+function fpre(d,over){const el=$('fpre');if(over||fsolved||fstage==='move'){el.innerHTML='';return;}
+ if(fstage==='ask')el.innerHTML=d.ask.opts.map((o,i)=>`<button class="big" data-a="${i}">${esc(o)}</button>`).join('');
+ else el.innerHTML='<span>Their checks, captures, threats?</span><button class="big" id="fbcgo">Checked</button>';}
+$('fpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=fd();
+ if(b.id==='fbcgo'){fbc=true;fstage='move';fline='Your move.';frend();return;}
+ const a=+b.dataset.a;if(isNaN(a))return;const right=a===d.ask.right;if(!right){fdirty=true;fmiss++;}
+ fline=(right?'':'Not quite. ')+d.ask.note+' Now find the move.';fstage=BC.on()?'bc':'move';frend();});
 /* plan pages (Queen's Pawn structures, rook + minor imbalances; Silman: what's different, where to play, the dream),
    then their drills. Rook + minor pages also step through one model line from my games (Stockfish-checked). */
 let PM=null,pmi=0;
@@ -279,6 +318,82 @@ function pmodel(){const g=new G(PM.fen);let last=null;for(let i=0;i<pmi;i++){con
  $('pmb').disabled=pmi===0;$('pmn').disabled=pmi>=PM.line.length;}
 $('pmb').onclick=()=>{if(pmi>0){pmi--;pmodel();}};$('pmn').onclick=()=>{if(PM&&pmi<PM.line.length){pmi++;pmodel();}};
 
+/* convert it: play-outs from my positions against Stockfish 10 (in this page, a Web Worker) or, online with 7 pieces or
+   fewer, the Lichess tablebase. Clock: 1 minute + 2 s per move (mine only). Close it: win by mate, a tablebase win, or
+   Stockfish +5; it slips below +0.4. Hold it: a draw (rules or tablebase), or still above -1.2 after 20 moves; lost at -3. */
+const POG={close:{name:'Close it',goal:'win'},hold:{name:'Hold it',goal:'hold'},after:{name:'After the trade'}},POW={hold:.35,close:.2,after:.15};
+let SFW=null,sfq=null,sfBusy=Promise.resolve();
+function sfWorker(){if(SFW)return SFW;try{SFW=new Worker(URL.createObjectURL(new Blob([$('sfsrc').textContent],{type:'text/javascript'})));SFW.onmessage=e=>{if(sfq)sfq(String(e.data));};SFW.postMessage('uci');}catch(e){SFW=null;}return SFW;}
+function engine(fen,ms){if(window.ENGINE_STUB)return Promise.resolve(window.ENGINE_STUB(fen));
+ const run=()=>new Promise(res=>{const w=sfWorker();if(!w){res(null);return;}let last={cp:0};
+  sfq=l=>{if(l.startsWith('info')&&/ score /.test(l)&&!/bound/.test(l)){const m=l.match(/score (cp|mate) (-?\d+)/);if(m)last={cp:m[1]==='cp'?+m[2]:(+m[2]>0?10000-+m[2]:-10000-+m[2])};}
+   if(l.startsWith('bestmove')){sfq=null;const u=l.split(' ')[1];res({uci:u&&u!=='(none)'?u:null,cp:last.cp});}};
+  w.postMessage('ucinewgame');w.postMessage('position fen '+fen);w.postMessage('go movetime '+ms);});
+ return sfBusy=sfBusy.then(run,run);}
+const npc=fen=>fen.split(' ')[0].replace(/[^a-zA-Z]/g,'').length;
+async function tbase(fen){if('TB_STUB' in window)return window.TB_STUB?window.TB_STUB(fen):null;
+ if(npc(fen)>7||navigator.onLine===false)return null;
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);const r=await fetch('https://tablebase.lichess.ovh/standard?fen='+encodeURIComponent(fen),{signal:c.signal});clearTimeout(t);return r.ok?await r.json():null;}catch(e){return null;}}
+const tbRes=c=>({win:'W','maybe-win':'W',loss:'L','maybe-loss':'L',draw:'D','cursed-win':'D','blessed-loss':'D'})[c]||null;
+const word=cp=>cp>=300?'winning':cp>=120?'clearly better':cp>=40?'a little better':cp>-40?'about level':cp>-120?'a little worse':cp>-300?'clearly worse':'losing';
+const uciMove=(g,u)=>g.moves().find(m=>MiniChess.name(m.from)+MiniChess.name(m.to)===u.slice(0,4)&&(!m.promo||m.promo===(u[4]||'q').toUpperCase()));
+function drawRule(g,reps){const f=g.fen().split(' '),k=f.slice(0,4).join(' ');reps[k]=(reps[k]||0)+1;if(reps[k]>=3)return 'Draw by repetition.';
+ if(+f[4]>=100)return 'Draw by the 50-move rule.';const pcs=g.b.filter(p=>p&&!'Kk'.includes(p));
+ if(!pcs.length||(pcs.length===1&&'BNbn'.includes(pcs[0])))return 'Draw: not enough material.';return null;}
+let Q={list:[],i:0,tok:0};
+function cvPlay(){return Q;} /* read by tests/testconvert.js */
+function qstart(grp,i){Q={list:CONV_PLAYS.filter(x=>x.group===grp),grp,i:i||0,tok:Q.tok+1};qload();}
+function qload(){const d=Q.list[Q.i];clearInterval(Q.tick);Object.assign(Q,{d,g:new G(d.fen),last:null,sel:-1,reps:{},my:0,left:60000,over:false,busy:false,bcp:false,bcAll:BC.on(),cp:d.cp,tok:Q.tok+1});
+ drawRule(Q.g,Q.reps);$('qname').textContent=POG[Q.grp].name+` · ${Q.i+1}/${Q.list.length}`;$('qback').href='#home';
+ $('qpic').innerHTML='<b>The picture.</b> '+esc(d.picture);$('qlink').href=d.link;
+ $('qnote').textContent=`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.goal==='win'?'Win it':'Hold it'}: ${d.goal==='win'?'mate, a tablebase win, or Stockfish +5':'a draw, or still standing after 20 moves'}. 1 minute + 2 seconds a move.`;
+ qturn();}
+function qturn(){Q.turnAt=Date.now();Q.bcp=BC.on();$('qsay').textContent=Q.bcp?'':'Your move.';const t=Q.tok;clearInterval(Q.tick);
+ Q.tick=setInterval(()=>{if(t!==Q.tok)return;const l=Q.left-(Date.now()-Q.turnAt);$('qclock').textContent=fmtc(l);if(l<=0)qend(false,'Out of time.');},250);qrend();}
+const fmtc=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function qrend(){const d=Q.d,g=Q.g;draw($('qb'),g,{flip:d.side==='b',last:Q.last,sel:Q.sel,tg:Q.sel>=0?g.moves().filter(m=>m.from===Q.sel).map(m=>m.to):[]});
+ $('qpre').innerHTML=!Q.over&&!Q.busy&&Q.bcp?'<span>Their checks, captures, threats?</span><button class="big" id="qbcgo">Checked</button>':'';
+ $('qn').style.display=Q.over?'':'none';$('qa').style.display=Q.over?'':'none';$('qr').style.display=Q.over?'none':'';
+ if(!Q.over)$('qclock').textContent=fmtc(Q.left-(Q.busy?0:Date.now()-Q.turnAt));}
+$('qpre').addEventListener('click',e=>{if(e.target.id==='qbcgo'){Q.bcp=false;$('qsay').textContent='Your move.';qrend();}});
+$('qb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||Q.over||Q.busy)return;if(Q.bcp){$('qsay').textContent='Look first: their checks, captures, threats.';return;}
+ const g=Q.g,i=+b.dataset.i,p=g.b[i],mine=p&&((p===p.toUpperCase())===(g.turn==='w'));
+ if(Q.sel<0||(mine&&i!==Q.sel)){if(mine){Q.sel=i;qrend();}return;}if(i===Q.sel){Q.sel=-1;qrend();return;}
+ const m=g.moves().find(x=>x.from===Q.sel&&x.to===i&&(!x.promo||x.promo==='Q'));Q.sel=-1;if(!m){qrend();return;}qmine(m);});
+async function qmine(m){const g=Q.g,t=Q.tok,d=Q.d;Q.left=Q.left-(Date.now()-Q.turnAt)+2000;if(Q.left<=2000){qend(false,'Out of time.');return;}
+ const mv=g.move(m);Q.last=[mv.from,mv.to];Q.my++;Q.busy=true;$('qsay').textContent='…';qrend();
+ const after=await qcheck(true);if(t!==Q.tok||Q.over)return;
+ let reply=after.reply;if(!reply){const r=await engine(g.fen(),500);if(t!==Q.tok||Q.over)return;if(!r){qend(false,'No engine in this browser, so no play-outs here.');return;}
+  const my=-r.cp;Q.cp=my;
+  if(d.goal==='win'){if(my>=500){qend(true,`Closed. Stockfish: ${word(my)}.`);return;}if(my<40){qend(false,`That let it slip. Stockfish: ${word(my)}.`);return;}if(Q.my>=60){qend(false,'Still better, but not closed in 60 moves.');return;}}
+  else{if(my<=-300){qend(false,'That one is lost now. Stockfish: losing.');return;}if(Q.my>=20){qend(my>-120,my>-120?`Held: 20 moves and Stockfish says ${word(my)}.`:`20 moves, but still ${word(my)}.`);return;}}
+  reply=r.uci;}
+ const om=uciMove(g,reply);if(!om){qend(false,'Something went wrong with the engine move.');return;}const ov=g.move(om);Q.last=[ov.from,ov.to];Q.busy=false;
+ const e=await qcheck(false);if(t!==Q.tok||Q.over)return;qturn();}
+/* after a move: mate, stalemate, draw rules, then the tablebase (7 pieces or fewer, online). mine = I just moved. */
+async function qcheck(mine){const g=Q.g,d=Q.d,win=d.goal==='win';
+ if(!g.moves().length){if(g.inCheck())qend(mine,mine?'Mate. Closed.':'Mated.');else qend(!win,win?'Stalemate. That one got away.':'Stalemate. Held.');return {};}
+ const dr=drawRule(g,Q.reps);if(dr){qend(!win,dr+(win?' That one got away.':' Held.'));return {};}
+ if(!mine)return {};
+ const tb=await tbase(g.fen());if(!tb||!tbRes(tb.category))return {};
+ const me={W:'L',L:'W',D:'D'}[tbRes(tb.category)];
+ if(me==='W'){qend(true,win?'Tablebase win. Closed.':'Better than held: the tablebase says you win.');return {};}
+ if(me==='D'&&!win){qend(true,'Tablebase draw. Held.');return {};}
+ qend(false,me==='D'?'The tablebase says draw now. That one got away.':'The tablebase says this is lost now.');return {};}
+function qend(ok,text){if(Q.over)return;Q.over=true;Q.busy=false;clearInterval(Q.tick);$('qsay').textContent=text;
+ record({_set:'po',key:Q.d.key},ok,Q.bcAll);$('qnote').textContent=ok?'Nicely done.':'Again, or look at the game.';qrend();}
+$('qn').onclick=()=>{if(Q.i+1<Q.list.length){Q.i++;qload();}else location.hash='#home';};
+$('qa').onclick=()=>qload();$('qr').onclick=()=>qend(false,'Given up. The picture first, then the moves.');
+/* Today's play-out: the play-out group with the most weight x misses, then the least-seen position */
+function pickPlay(){const R=rget(),r=rng(day()+'po');let best=null;
+ for(const [k,w] of Object.entries(POW)){const L=CONV_PLAYS.filter(x=>x.group===k);if(!L.length)continue;let n=0,miss=0;for(const x of L){const q=R['po:'+x.key];if(q){n+=q.n;miss+=q.n-q.ok;}}
+  const sc=w*(miss+1)/(n+2);if(!best||sc>best.sc)best={k,sc};}
+ const L=CONV_PLAYS.map((x,i)=>({x,i})).filter(o=>o.x.group===best.k).map(o=>{const q=R['po:'+o.x.key];return {...o,s:q?1+q.ok/q.n:0,t:r()};}).sort((a,b)=>a.s-b.s||a.t-b.t);
+ return {grp:best.k,i:CONV_PLAYS.filter(x=>x.group===best.k).indexOf(L[0].x)};}
+function cvCard(){const pill=(h,t)=>`<a class="pill" href="#${h}">${esc(t)}</a>`,n=k=>CONV.filter(d=>d.idea===k).length,m=k=>CONV_PLAYS.filter(x=>x.group===k).length;
+ $('cgo').innerHTML=CONV_GROUPS.map(G0=>`<div class="grp"><b>${esc(G0.name)}</b> <span>${esc(G0.sub)}</span><div class="go">${G0.links.map(([h,t])=>pill(h,t.replace('{n}',h.startsWith('po-')?m(h.slice(3)):h==='rm-trade'?RM.filter(d=>d.trade).length:n(h.slice(3))))).join('')}</div></div>`).join('');
+ draw($('m7'),new G(CONV_PLAYS[0].fen),{mini:1,flip:CONV_PLAYS[0].side==='b'});bcRender();}
+cvCard();
 /* which picture */
 let wi=0,wa=null;
 function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$('wn').textContent=`${wi+1} / ${PICS.length}`;
@@ -291,12 +406,14 @@ function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$
 /* routing */
 function route(){const h=(location.hash||'#home').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
  if(ZEN.some(z=>z.id===h)){$('v-lesson').classList.add('on');window._why='';start(h);}
- else if(/^(fin|tac|qp|rm)-./.test(h)&&(()=>{const [p,k]=[h.split('-')[0],h.slice(h.indexOf('-')+1)];return k==='all'||(k==='trade'&&SETS[p].trade)||SETS[p].ideas[k];})()){$('v-fin').classList.add('on');fstart(h.slice(h.indexOf('-')+1),h.split('-')[0]);}
+ else if(/^po-(close|hold|after)(-\d+)?$/.test(h)){const [,g0,i0]=h.split('-');$('v-play').classList.add('on');ftok++;clearInterval(ftick);qstart(g0,Math.min(+i0||0,CONV_PLAYS.filter(x=>x.group===g0).length-1));}
+ else if(/^(fin|tac|qp|rm|cv)-./.test(h)&&(()=>{const [p,k]=[h.split('-')[0],h.slice(h.indexOf('-')+1)];return k==='all'||(k==='trade'&&SETS[p].trade)||SETS[p].ideas[k];})()){$('v-fin').classList.add('on');fstart(h.slice(h.indexOf('-')+1),h.split('-')[0]);}
  else if(h==='today'||h==='today-new'){if(h==='today-new'){today(true);history.replaceState(null,'','#today');}$('v-fin').classList.add('on');fstart('today','today');}
  else if(/^r?plan-/.test(h)&&(()=>{const pre=h[0]==='r'?'rm':'qp';return SETS[pre].ideas[h.slice(h.indexOf('-')+1)];})()){$('v-plan').classList.add('on');ftok++;clearInterval(ftick);$('fclock').textContent='';plan(h.slice(h.indexOf('-')+1),h[0]==='r'?'rm':'qp');}
  else if(h==='which'){$('v-which').classList.add('on');which();}
  else if(h==='games'){$('v-games').classList.add('on');}
  else{$('v-home').classList.add('on');tok++;ftok++;clearInterval(tick);clearInterval(ftick);home();}
+ if(!/^po-/.test(h)){Q.tok++;clearInterval(Q.tick);}
  scrollTo(0,0);}
 addEventListener('hashchange',route);route();
 }

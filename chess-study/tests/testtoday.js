@@ -2,9 +2,9 @@
 // a collapsible Library, results kept in localStorage, and idea + mantra hidden until after the move in Today and All modes.
 // Run from the project root after node scripts/build.js.
 const puppeteer = require('puppeteer'); const { Game } = require('../src/chess.js');
-const SETS = { fin: require('../src/finish-data.js').FINISH, tac: require('../src/tactics-data.js').TACTICS, qp: require('../src/qp-data.js').QP, rm: require('../src/rm-data.js').RM };
-const IDEAS = { fin: require('../src/finish-data.js').FINISH_IDEAS, tac: require('../src/tactics-data.js').TACTIC_IDEAS, qp: require('../src/qp-data.js').QP_PLANS, rm: require('../src/rm-data.js').RM_PLANS };
-const PHASE = { qp: 'middlegame', fin: 'endgame', rm: 'endgame', tac: 'tactics' };
+const SETS = { fin: require('../src/finish-data.js').FINISH, tac: require('../src/tactics-data.js').TACTICS, qp: require('../src/qp-data.js').QP, rm: require('../src/rm-data.js').RM, cv: require('../src/conv-data.js').CONV };
+const IDEAS = { fin: require('../src/finish-data.js').FINISH_IDEAS, tac: require('../src/tactics-data.js').TACTIC_IDEAS, qp: require('../src/qp-data.js').QP_PLANS, rm: require('../src/rm-data.js').RM_PLANS, cv: require('../src/conv-data.js').CONV_IDEAS };
+const PHASE = { qp: 'middlegame', fin: 'endgame', rm: 'endgame', cv: 'endgame', tac: 'tactics' };
 const byKey = k => { const [s, key] = [k.split(':')[0], k.slice(k.indexOf(':') + 1)]; const d = SETS[s].find(x => x.key === key); return d && { ...d, set: s }; };
 const U = 'file://' + process.cwd() + '/dist/two-pictures.html#'; const sl = ms => new Promise(r => setTimeout(r, ms));
 const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).moves().find(x => c(x.san) === c(san));
@@ -15,6 +15,9 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   const tap = async (f, t) => { await p.click(`#fb .sq[data-i="${f}"]`); await p.click(`#fb .sq[data-i="${t}"]`); await sl(20); };
   const ls = k => p.evaluate(k => localStorage.getItem(k), k); const today = async () => JSON.parse(await ls('tp-today'));
   const txt = id => p.$eval('#' + id, e => e.textContent);
+  // Convert it drills ask a question before the move: answer it right first
+  const ans = async d => { if (d.ask) { await p.click(`#fpre button[data-a="${d.ask.right}"]`); await sl(30); } };
+  const wrongMove = d => d.played ? mv(d.fen, d.played) : new Game(d.fen).moves().find(x => ![d.m, ...d.eq].map(c).includes(c(x.san)));
 
   // home: one question, Today card, Library closed by default and remembered when opened
   await go('home'); await p.evaluate(() => localStorage.clear()); await go('home');
@@ -36,9 +39,10 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     if (!(await txt('fname')).startsWith(`Today · ${i + 1}/5`)) errs.push('today counter ' + await txt('fname'));
     if (await txt('fmantra') !== '') errs.push(`today ${i} mantra shown before the move: ${await txt('fmantra')}`);
     if (await p.$eval('#fback', e => e.getAttribute('href')) !== '#home') errs.push('today back link');
-    if (i === 0) { const w = mv(d.fen, d.played); await tap(w.from, w.to); await sl(420); if (await txt('fmantra') !== '') errs.push('mantra shown after a miss'); }
+    await ans(d);
+    if (i === 0) { const w = wrongMove(d); await tap(w.from, w.to); await sl(420); if (await txt('fmantra') !== '') errs.push('mantra shown after a miss'); }
     const m = mv(d.fen, d.m); await tap(m.from, m.to);
-    const want = { fin: 'Finish it', tac: 'Endgame tactics', qp: "Queen's Pawn plans", rm: 'Rook + minor endings' }[d.set] + ' · ' + IDEAS[d.set][d.idea].name + '. ' + IDEAS[d.set][d.idea].mantra;
+    const want = { fin: 'Finish it', tac: 'Endgame tactics', qp: "Queen's Pawn plans", rm: 'Rook + minor endings', cv: 'Convert it' }[d.set] + ' · ' + IDEAS[d.set][d.idea].name + '. ' + IDEAS[d.set][d.idea].mantra;
     if (await txt('fmantra') !== want) errs.push(`today ${i} mantra after: ${await txt('fmantra')}`);
     if (i === 0) await p.screenshot({ path: 'tests/shots/today-right.png' });
     await p.click('#fn'); await sl(20); }
@@ -56,9 +60,9 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   if (!(await txt('fname')).startsWith('Today · 1/5')) errs.push('another set did not start');
 
   // hint, show and skipping after a miss count as wrong; skipping untouched records nothing
-  { const d = byKey(T2.keys[0]); await p.click('#fh'); await sl(20); const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.click('#fn'); await sl(20);
+  { const d = byKey(T2.keys[0]); await p.click('#fh'); await sl(20); await ans(d); const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.click('#fn'); await sl(20);
     const d2 = byKey(T2.keys[1]); await p.click('#fn'); await sl(20);
-    const d3 = byKey(T2.keys[2]); const w = mv(d3.fen, d3.played); await tap(w.from, w.to); await sl(420); await p.click('#fn'); await sl(20);
+    const d3 = byKey(T2.keys[2]); await ans(d3); const w = wrongMove(d3); await tap(w.from, w.to); await sl(420); await p.click('#fn'); await sl(20);
     const R2 = JSON.parse(await ls('tp-results'));
     if (!R2[T2.keys[0]] || R2[T2.keys[0]].ok !== 0) errs.push('hint counted as right');
     if (R2[T2.keys[1]]) errs.push('untouched skip recorded');
@@ -73,7 +77,7 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   await p.evaluate((keys) => { const R = {}; for (const k of keys) R[k] = { n: 3, ok: 0, last: 1 }; localStorage.setItem('tp-results', JSON.stringify(R)); localStorage.removeItem('tp-today'); },
     SETS.rm.filter(d => d.idea === 'bn').map(d => 'rm:' + d.key));
   await go('home'); const T4 = await today(); if (!T4.keys.map(byKey).some(d => d.set === 'rm' && d.idea === 'bn')) errs.push('weak rook + minor idea not picked');
-  await go('today'); { const d = byKey(T4.keys[0]); const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.click('#fn'); await sl(20);
+  await go('today'); { const d = byKey(T4.keys[0]); await ans(d); const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.click('#fn'); await sl(20);
     const R4 = JSON.parse(await ls('tp-results')); if (!R4[T4.keys[0]] || R4[T4.keys[0]].ok !== 1) errs.push('today result after rook + minor run ' + T4.keys[0]); }
 
   // All mode hides the mantra until the move; an idea set shows it from the start
