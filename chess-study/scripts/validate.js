@@ -37,7 +37,7 @@ for(const [name,cand,tfile] of [['finish','../analysis/finish_candidates.json','
   if(vp&&vp!==word(p.playedCp)){console.log(k,'wrong says',vp,'but eval is',p.playedCp,word(p.playedCp));tb++;}}
  console.log(name+' text checks bad',tb);if(tb)process.exitCode=1;}
 // Stored top-3 lines must start with three different moves (a stopped MultiPV search once repeated a move and hid a real one).
-{let dup=0;for(const f of ['finish','qp','rm'])for(const p of require('../analysis/'+f+'_candidates.json').positions){const s=(p.lines||[]).map(l=>l.san);if(new Set(s).size<s.length){console.log(f,p.key,'top 3 repeats a move:',s.join(' '));dup++;}}
+{let dup=0;for(const f of ['finish_candidates','qp_candidates','rm_candidates','rm_trades'])for(const p of require('../analysis/'+f+'.json').positions){const s=(p.lines||[]).map(l=>l.san);if(new Set(s).size<s.length){console.log(f,p.key,'top 3 repeats a move:',s.join(' '));dup++;}}
  console.log('top-3 duplicates',dup);if(dup)process.exitCode=1;}
 // Rook + minor plan pages: the model line is legal from its position, matches the stored Stockfish line, and every quoted
 // run of 3+ moves in the plan text is part of it; the verdict word matches the stored eval.
@@ -53,3 +53,20 @@ for(const [name,cand,tfile] of [['finish','../analysis/finish_candidates.json','
   const v=(m.say.match(/Stockfish: ([a-z ]+?)(?:\.|,| but)/)||[])[1];if(v&&v!==word(st.cp)){console.log(k,'model says',v,'but eval is',st.cp);mb++;}
   if(!RM.some(d=>d.idea===k&&d.trade)){console.log(k,'no when-to-trade drill');mb++;}}
  console.log('rook + minor plans bad',mb);if(mb)process.exitCode=1;}
+// "Trade the rooks or keep them?" drills: every quoted run of 3+ moves is in the stored trade line, keep line or top 3;
+// the why verdict matches the better choice, the wrong verdict the other one (tablebase: win/draw/loss words).
+{const T=require('../analysis/rm_trades.json').positions,{TRADES}=require('./rm-text.js'),{RM}=require('../src/rm-data.js');const c=s=>s.replace(/[+#]/g,'');let tb=0;
+ const SAN=/^(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8](?:=Q)?)[+#]?$/;
+ const word=cp=>cp>=300?'winning':cp>=120?'clearly better':cp>=40?'a little better':cp>-40?'about level':cp>-120?'a little worse':cp>-300?'clearly worse':'losing';
+ for(const [k,t] of Object.entries(TRADES)){const p=T.find(x=>x.key.endsWith('/'+k));if(!p||!p.kept){console.log(k,'trade text for a position that is not kept');tb++;continue;}
+  const A=p.answer==='trade'?p.trade:p.keep,O=p.answer==='trade'?p.keep:p.trade;
+  const lines=[p.trade.line,p.keep.line,...p.lines.map(l=>l.line)].map(l=>' '+l.map(c).join(' ')+' ');
+  for(const txt of [t.why,t.wrong]){let cur=[];const runs=[];
+   for(const w of txt.split(/(\s+|[,():;])/)){const x=w.replace(/\.$/,'');if(SAN.test(x)){cur.push(c(x));if(w.endsWith('.')){runs.push(cur);cur=[];}}else if(!/^\s+$/.test(w)&&w!==''){runs.push(cur);cur=[];}}
+   runs.push(cur);for(const r of runs.filter(r=>r.length>=3))if(!lines.some(l=>l.includes(' '+r.join(' ')+' '))){console.log(k,'quoted line not in the checked lines:',r.join(' '));tb++;}}
+  if(p.check==='tablebase'){const n={W:'win',D:'draw',L:'loss'};if(!t.why.includes('Tablebase: '+n[A.tb])){console.log(k,'why should say Tablebase:',n[A.tb]);tb++;}if(!t.wrong.includes('Tablebase: '+n[O.tb])){console.log(k,'wrong should say Tablebase:',n[O.tb]);tb++;}continue;}
+  const vb=(t.why.match(/Stockfish: ([a-z ]+?)(?:\.|,| but)/)||[])[1],vp=(t.wrong.match(/Stockfish: ([a-z ]+?)(?:\.|,| but)/)||[])[1];
+  if(vb!==word(A.cp)){console.log(k,'why says',vb,'but the better choice is',A.cp,word(A.cp));tb++;}
+  if(vp!==word(O.cp)){console.log(k,'wrong says',vp,'but the other choice is',O.cp,word(O.cp));tb++;}
+  const d=RM.find(x=>x.key===k);if(!d||d.found!==!!p.gameRight||/You found this/.test(t.why)!==!!p.gameRight&&!/You found it/.test(t.why)){console.log(k,'"you found it" note does not match the game');tb++;}}
+ console.log('rook trade text checks bad',tb);if(tb)process.exitCode=1;}

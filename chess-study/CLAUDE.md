@@ -27,6 +27,7 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `src/rm-data.js` | **Generated** Rook + minor endings by `scripts/rmbuild.js`: one plan page per imbalance (`#rplan-<k>`, with a steppable Stockfish-checked model line), 21 drills (`#rm-<k>`, `#rm-all`) and the "when to trade" set (`#rm-trade`, drills with `trade: true`). Do not edit. |
 | `scripts/rm-text.js` | **Hand-written** plans (both sides, named in `sides`; game counts; model text) and drill text for rook + minor, keyed by game id + ply. |
 | `scripts/rmimb.js` + `rmcollect.js` + `rmmodels.js` | Rook + minor phase and imbalance labels (pawn up, active rook, bad bishop / bishop vs knight on both wings, opposite bishops); candidates from all 203 games that reach the ending → `analysis/rm_candidates.json` (filter with `{trades: true}`: material counted after the reply, so an even trade is not a swing); model lines (Stockfish 2 s) → `analysis/rm_models.json`. |
+| `scripts/rmtrade.js` | "Trade the rooks or keep them?": every position where it was my move and my rook could take theirs; Stockfish 1 s on the best trade and the best keep move (tablebase ≤7) → `analysis/rm_trades.json`. A clear choice = ≥8 win% apart; only the better choice's moves are accepted, the other choice is the wrong move, and the drill shows the ending each choice leads to (`ending()` in `rmimb.js`). Text in `TRADES` in `scripts/rm-text.js`. |
 | `scripts/annotate.js` | Stockfish over every game (100 ms/position) → `analysis/evals.json`: eval per ply, turning move, eval at endgame entry. Resumable (saves every 5 games, skips done games). |
 | `scripts/tablebase.js` | Lichess tablebase for every ≤7-piece position → `analysis/tablebase_games.json` (+ `tablebase_cache.json`). `--report` rebuilds without network. |
 | `scripts/evalsummary.js` | `analysis/eval_summary.json`: scores by entry eval, turning-move phase, tablebase errors, per opening group. |
@@ -39,7 +40,7 @@ Build: `node scripts/build.js` (creates `dist/` if missing; runs from any folder
 In the cloud container: `apt-get install stockfish` (native, at /usr/games/stockfish), `PUPPETEER_SKIP_DOWNLOAD=1 npm i`,
 and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
 Rebuild the drills: `node scripts/finishbuild.js && node scripts/tacticsbuild.js && node scripts/qpbuild.js && node scripts/rmbuild.js && node scripts/build.js` (no engine).
-Only re-run `node scripts/finishit.js 1000`, `node scripts/qpcollect.js 1000`, `node scripts/rmcollect.js 1000` or `node scripts/rmmodels.js` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
+Only re-run `node scripts/finishit.js 1000`, `node scripts/qpcollect.js 1000`, `node scripts/rmcollect.js 1000`, `node scripts/rmtrade.js 1000` or `node scripts/rmmodels.js` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
 top-3 set can shift. `validate.js` then flags every hand-written line or verdict that no longer matches; fix the text.
 `sf.js` reads the last complete MultiPV batch whose lines start with different moves: when the clock stops Stockfish it prints
 a mixed batch, and the old reader once listed a move twice and hid a real top-3 move. `validate.js` fails on any repeated top-3 move.
@@ -95,8 +96,12 @@ per idea (unseen first, then the lowest right rate, then the longest ago), in a 
    drills (standoff 5, fluid 4, locked 4, open 4, isolated d-pawn 2: only 3 IQP positions passed and one was really a tactic).
    Rook + minor endings done (all games): 203 games, 225 positions → 103 tactical, 14 not real errors, 108 kept → 34 already Finish it/tactics
    drills, 74 fresh → 21 hand-picked (pawn up 4, active rook 6, when to trade the rooks 3, bishop vs knight 4, opposite bishops 4), 9 of them
-   "when to trade". Games per imbalance: pawn up 57, active rook 52, last rooks traded 52, bishop vs knight 38, opposite bishops 15.
-   Waiting on: my list of tag fixes for Finish it. Then King's Indian as Black (locked center) the same way.
+   "when to trade". Then 10 more "trade the rooks or keep them?" drills (`rmtrade.js`): 73 positions where I could take their rook, 37 clear
+   choices (keep 26, trade 11), 22 technical; won, drawn and lost games. Now 31 drills, 19 about trades. Games per imbalance: pawn up 57, active rook 52, last rooks traded 52, bishop vs knight 38, opposite bishops 15.
+   Waiting on: my list of tag fixes for Finish it (none yet; I'll send them if I find any).
+   **Coming: "Convert it"** (turning better positions into wins). It must have a fourth group for worse positions, **"Hold it"**:
+   defending a pawn down with activity (Philidor thinking: active rook, king in front, trade toward the drawn endings), not only
+   converting. Reason: a pawn down in rook + minor endings I score 7–7–21 (35 games). Then King's Indian as Black (locked center) the same way.
 1. **Add Stockfish** (e.g. `brew install stockfish` or the npm `stockfish` package) and annotate every game:
    eval per move, the move where the eval swung, and the eval at endgame entry. Cache results in `analysis/`.
    Use tablebase (≤7 pieces) where possible; Stockfish otherwise.

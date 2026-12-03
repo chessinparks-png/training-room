@@ -39,4 +39,16 @@ function labels(fen, me) { const g = new Game(fen), b = g.b; if (!phase(b)) retu
   if (M.R.length && T.R.length && M.B.length + M.N.length && T.B.length + T.N.length && M.R.length === T.R.length && M.B.length + M.N.length === T.B.length + T.N.length) {
     const d = M.P.length - T.P.length; if (d === 1) out.pawnup = 'I am a pawn up'; if (d === -1) out.pawnup = 'they are a pawn up'; }
   return out; }
-module.exports = { phase, labels, side, VAL };
+// The ending a line leads to, in words, from my side: the pieces left (besides kings and pawns) after the given moves,
+// and the pawn balance. Used to show which ending a rook trade (or keeping the rooks) leads to.
+function ending(fen, me, sans) { const g = new Game(fen), clean = s => s.replace(/[+#]/g, '');
+  for (const s of sans) { const m = g.moves().find(x => clean(x.san) === clean(s)); if (!m) break; g.move(m); }
+  const M = side(g.b, me === 'w'), T = side(g.b, me !== 'w'), Q = w => g.b.filter(p => p === (w === (me === 'w') ? 'Q' : 'q')).length;
+  const nm = (s, q) => [...Array(q).fill('queen'), ...s.R.map(() => 'rook'), ...s.B.map(() => 'bishop'), ...s.N.map(() => 'knight')].join(' + ') || 'king';
+  const a = nm(M, Q(true)), b = nm(T, Q(false)); let kind;
+  if (a === 'bishop' && b === 'bishop') kind = color(M.B[0]) === color(T.B[0]) ? 'bishop ending' : 'opposite bishops, no rooks';
+  else if (a === 'knight' && b === 'knight') kind = 'knight ending'; else if (a === 'king' && b === 'king') kind = 'pawn ending';
+  else if (a === b && a.includes('rook')) kind = a + ' each'; else kind = a + ' against ' + b;
+  const d = M.P.length - T.P.length;
+  return kind + ', ' + (d === 0 ? 'pawns level' : d > 0 ? 'you ' + (d === 1 ? 'a pawn' : d + ' pawns') + ' up' : 'you ' + (d === -1 ? 'a pawn' : -d + ' pawns') + ' down'); }
+module.exports = { phase, labels, side, VAL, ending };

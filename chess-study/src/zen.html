@@ -103,7 +103,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 <section class="view" id="v-fin">
  <div class="top"><a href="#home" id="fback">← Home</a><span id="fname"></span><span class="clock" id="fclock"></span></div>
  <div class="board" id="fb"></div>
- <p class="say" id="fsay"></p><p class="deep" id="fdeep"></p><p class="mantra" id="fmantra"></p>
+ <p class="say" id="fsay"></p><p class="pmv" id="fends"></p><p class="deep" id="fdeep"></p><p class="mantra" id="fmantra"></p>
  <div class="row"><button id="fw">why?</button><button id="fh">hint</button><button id="fs">show</button><button id="fn">next</button><button id="fa">again</button><button id="ff">fingertips</button></div>
  <a class="fgame" id="flink" target="_blank" rel="noopener"></a>
 </section>
@@ -239,6 +239,7 @@ function frend(){const over=fi>=FS.length,d=over?FS[FS.length-1]:fd();
  draw($('fb'),fg,{flip:d.side==='b',last:flast,sel:fsel,hint:fhint,good:fgood,no:fno,tg:fsel>=0?fg.moves().filter(m=>m.from===fsel).map(m=>m.to):[]});
  $('fname').textContent=(SRC.today||fset==='all'?SRC.title:SRC.trade&&fset==='trade'?'When to trade':SRC.ideas[fset].name)+(over?'':` · ${fi+1}/${FS.length}`);
  $('fsay').textContent=ffast&&!over&&!fsolved?'':fline;const blind=fset==='all'||(SRC.trade&&fset==='trade')||SRC.today,I=IDEA(d);$('fmantra').textContent=!blind?I.mantra:(fsolved||over)?(SRC.today?SETS[d._set].title+' · ':'')+I.name+'. '+I.mantra:'';
+ const E=!over&&fsolved&&d.ends;$('fends').innerHTML=E?`<b>Trade the rooks:</b> ${esc(E.trade)} (${E.by}: ${E.tradeSays}).<br><b>Keep them:</b> ${esc(E.keep)} (${E.by}: ${E.keepSays}).`:'';$('fends').style.display=E?'':'none';
  $('fdeep').textContent=fdeep;$('fdeep').classList.toggle('on',!!fdeep&&!ffast);$('ff').classList.toggle('on',ffast);
  $('fw').style.display=ffast?'none':'';$('fh').style.display=$('fs').style.display=(ffast||fsolved||over)?'none':'';
  $('fn').style.display=(over||(ffast))?'none':'';$('flink').style.display=over?'none':'';}
@@ -253,7 +254,7 @@ $('fb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||fsol
  const san=clean(m.san);
  if(san===clean(d.m)){fsolve(m);return;}
  if(d.eq.map(clean).includes(san)){fsolve(m,m.san);return;}
- fno=from;fmiss++;fdirty=true;fline='Not that one.';fdeep='';fwhy=san===clean(d.played)?d.wrong:d.hint;frend();setTimeout(()=>{fno=-1;},400);});
+ fno=from;fmiss++;fdirty=true;fline='Not that one.';fdeep='';fwhy=san===clean(d.played)||(d.alt||[]).map(clean).includes(san)?d.wrong:d.hint;frend();setTimeout(()=>{fno=-1;},400);});
 $('fw').onclick=()=>{fdeep=fdeep?'':fwhy;frend();};
 $('fh').onclick=()=>{const d=fd();fdirty=true;const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fhint=m?m.from:-1;fline=d.hint;fwhy='';fdeep='';frend();};
 $('fs').onclick=()=>{const d=fd();fdirty=true;const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fsolve(m);};

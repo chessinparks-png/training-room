@@ -34,7 +34,7 @@ const PLANS = { // order here = order in the app
     rules: ['Wake the rook up before you grab anything.', 'Their rook is on your 2nd rank? Get yours out now.', 'If their rook is better and yours can\'t be, offer the trade.'],
     model: { n: 5, say: 'Your game, move 24, a pawn up. You played Rd8: the open file first, then the rook guards b7 from the 7th: Rd8 Rb1 g5 h3 Rd7. Stockfish: clearly better.' } },
   rooks: { name: 'When to trade the rooks', games: 52, mantra: 'Before you trade, picture the ending without them.',
-    look: 'The last pair of rooks comes off and a minor-piece ending is left. In 52 of your games the last rooks came off in the ending (12–11–29).',
+    look: 'The last pair of rooks comes off and a minor-piece ending is left. In 52 of your games the last rooks came off in the ending (12–11–29). In 73 positions you could take their rook: 37 were clear choices, and 26 of those said keep the rooks.',
     sides: ['The side ahead', 'The side behind'],
     white: ['Every trade makes your extra material count for more, but the last rooks decide which ending you get.',
       'Trade the rooks when the minor-piece ending is won: their king far away, your piece able to stop their pawns alone.',
@@ -158,5 +158,54 @@ const T = {
   wrong: 'Kf6 Kg2 Rd2 Rh1 Bc3 Rh7. Their rook got to the 7th next to the g6 pawn. Stockfish: losing.',
   hint: 'What makes them react?' }
 };
+// "Trade the rooks or keep them?": positions from analysis/rm_trades.json (scripts/rmtrade.js), where it was my move and I
+// could take their rook with mine, and the two choices differ by >= 8 win%. The main move is the better choice; the
+// other choice's best move is the wrong move shown (`wrong`), and the app shows which ending each choice leads to.
+// Lines and verdicts are read off the stored trade line, keep line and top 3; validate.js checks them.
+// Not used: 183982075288#75 (the two searches disagree: -0.52 against -2.76), 173300090156#67 and 172317661988#96 (lost
+// either way), 172301517654#59, 165302773212#79 and 172770753356#81 (my game move was neither choice), the positions
+// already drills elsewhere, and 170087162290#69 (it is the model line on the plan page).
+const TRADES = {
+ '184676974990#123': { say: 'Kc4. Keep the rooks. Knight and pawn alone won\'t win.',
+  why: 'With the rooks on, your king walks in: Kc4 Kf2 Rd4 Ra3 Kd5. Tablebase: win. Nf1+ even wins their rook, and Kd4 (your game move) and Kc2 win too.',
+  wrong: 'Rxe3 fxe3 Kd3 Kf2 f4. Knight and pawn against a pawn, and their king holds. Tablebase: draw.',
+  hint: 'If the rooks come off, what do you have left?' },
+ '172301517654#69': { say: 'Rxd7+. Trade one pair, with check, then save the other rook.',
+  why: 'Their knight hits c8 and their rook hits c7. Rxd7+ comes with check, so the c8 rook gets out in time: Rxd7+ Kxd7 Rg8 Ne8 Rh8. Stockfish: about level. You found this in the game.',
+  wrong: 'Kd3 Nxc8 Rxc8 e5 Rc6. Keeping both rooks lost one of them. Stockfish: losing.',
+  hint: 'Count what attacks your two rooks.' },
+ '174463494580#78': { say: 'Rd2+. Keep the rooks. Opposite bishops without them are hard to win.',
+  why: 'A pawn up with opposite bishops, the rooks are your winning chances. The check wins g2 and the rook stays: Rd2+ Ke1 Rxg2 Rc3 Bf4. Stockfish: winning. You found this in the game.',
+  wrong: 'Rxf3+ Kxf3 c5 Bf7 c4. Opposite bishops with no rooks: their bishop holds the light squares and your extra pawn does little. Stockfish: a little better.',
+  hint: 'Opposite bishops: rooks on or off?' },
+ '184036031604#72': { say: 'Rb3. Keep the rooks. Yours is the active one.',
+  why: 'Your rook is already in their camp. On b3 it hits a3 and g3, then goes to d3 for the d5 pawn: Rb3 a4 Rd3 Rc2 Rd4. Stockfish: clearly better.',
+  wrong: 'Rxe2 Kxe2 Kf7 Kd3 Ne5+. The knight ending is still better for you, but their king reached the center first and your active rook was gone. Stockfish: clearly better, but much less.',
+  hint: 'Whose rook is doing more?' },
+ '184038678458#82': { say: 'Rg8. Keep the rooks. Without them their h-pawn runs.',
+  why: 'Your rook ties their bishop to g4 and the knight takes e4: Rg8 Bg4 Nxe4 Re7 Nf6. Stockfish: about level. You found this in the game.',
+  wrong: 'Rxh7 Bxh7 Kc7 Bg8 Kd7. With the rooks off, their h-pawn is free and your king is on the other wing. Stockfish: losing.',
+  hint: 'If the rooks come off, which pawn is the fastest?' },
+ '172905875962#104': { say: 'Rd2+. Keep the rooks. The check wins b2.',
+  why: 'Your rook gets to their pawns, and then your b-pawns are free: Rd2+ Kg3 Rxb2 f4+ gxf4+. Stockfish: winning. You found this in the game.',
+  wrong: 'Rxe1 Nxe1 Bb5 Ng2 Ba6. Bishop against knight a pawn up, but their knight and king hold. Stockfish: a little better.',
+  hint: 'Is there a check that wins something?' },
+ '173126406730#104': { say: 'Ra1. Keep the rook. It\'s the piece that stops the a-pawn.',
+  why: 'Their a-pawn is the danger and your bishop can\'t stop it alone. The rook gets behind it: Ra1 a5 Rd1+ Nd3 Ra1. Stockfish: clearly worse, but holding on. You found it here; five moves later you traded (Rxd3+) and lost.',
+  wrong: 'Rxc3 Kxc3 Kc7 a5 g6. Bishop against knight, and the a-pawn walks. Stockfish: losing.',
+  hint: 'If the rooks come off, who stops the a-pawn?' },
+ '173272184056#96': { say: 'Rxc5. Take the pawn and keep the rooks.',
+  why: 'You\'re a knight up for pawns. With a rook still on, you can attack their pawns and defend yours: Rxc5 Rf2 Ne5 Kf1 Rc1+. Stockfish: clearly better. You found this in the game.',
+  wrong: 'Rxe2+ Kxe2 Ne5 h3 Kf6. Knight and one pawn against three: a lot harder. Stockfish: a little better.',
+  hint: 'Can you win a pawn and keep the rooks?' },
+ '173513561416#80': { say: 'Rf2. Keep the rooks and hit their bishop.',
+  why: 'Your knight is the better piece and your rook is the active one. Rf2 drives the bishop back and takes the 2nd rank: Rf2 Bd1 Rd2 a4 e4. Stockfish: a little better. You found this in the game.',
+  wrong: 'Rxb1 Bxb1 Kh6 Bc2 g5. Without rooks you\'re just a pawn down with a good knight. Stockfish: about level.',
+  hint: 'What does your rook attack if it stays on?' },
+ '173724204734#68': { say: 'Rd4. Keep your rook. Rook and bishop together still fight.',
+  why: 'You\'re the exchange down. Your rook and the a3 pawn keep them busy: Rd4 Re4 Rd2 R1e2 Rd1+. Stockfish: clearly worse. Rd3 and Rd7 too. You found this in the game.',
+  wrong: 'Rxe2 Rxe2 Kg7 g3 Kf7. Bishop against rook with nothing to attack. Stockfish: losing.',
+  hint: 'The exchange down: more pieces or fewer?' }
+};
 const TEXT = T;
-if (typeof module !== 'undefined') module.exports = { PLANS, TEXT };
+if (typeof module !== 'undefined') module.exports = { PLANS, TEXT, TRADES };

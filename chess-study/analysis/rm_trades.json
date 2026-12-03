@@ -1,0 +1,6911 @@
+{
+ "meta": {
+  "generated": "2026-12-03T21:33:47.629Z",
+  "ms": 1000,
+  "games": 203,
+  "summary": {
+   "positions": 73,
+   "decisions": 37,
+   "kept": 22,
+   "reasons": {
+    "material swings on the line": 15,
+    "trade and keep about the same": 36
+   },
+   "keptAnswer": {
+    "trade": 4,
+    "keep": 18
+   },
+   "keptGameRight": 13,
+   "keptByResult": {
+    "D": 5,
+    "L": 12,
+    "W": 5
+   }
+  }
+ },
+ "positions": [
+  {
+   "key": "https://www.chess.com/game/live/184676974990#123",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "ply": 123,
+   "moveNo": "62.",
+   "played": "Kd4",
+   "fen": "8/8/8/8/5p2/2KRrPk1/3N4/8 w - - 5 62",
+   "lines": [
+    {
+     "san": "Nf1+",
+     "cp": 523,
+     "line": [
+      "Nf1+",
+      "Kf2",
+      "Nxe3",
+      "fxe3",
+      "f4",
+      "e2"
+     ]
+    },
+    {
+     "san": "Kc2",
+     "cp": 321,
+     "line": [
+      "Kc2",
+      "Re8",
+      "Rd4",
+      "Re5",
+      "Kd1",
+      "Kf2"
+     ]
+    },
+    {
+     "san": "Kc4",
+     "cp": 290,
+     "line": [
+      "Kc4",
+      "Kf2",
+      "Rd4",
+      "Ra3",
+      "Kd5",
+      "Kg3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe3",
+    "cp": 0,
+    "line": [
+     "Rxe3",
+     "fxe3",
+     "Kd3",
+     "Kf2",
+     "f4",
+     "e2",
+     "Ne4+",
+     "Kf3"
+    ],
+    "tb": "D",
+    "ending": "knight against king, pawns level"
+   },
+   "keep": {
+    "san": "Nf1+",
+    "cp": 503,
+    "line": [
+     "Nf1+",
+     "Kxf3",
+     "Nxe3",
+     "fxe3",
+     "Rd5",
+     "e2",
+     "Re5",
+     "e1=N"
+    ],
+    "tb": "W",
+    "ending": "rook + knight against rook, you a pawn down"
+   },
+   "check": "tablebase",
+   "tbMoves": [
+    {
+     "san": "Nf1+",
+     "r": "W"
+    },
+    {
+     "san": "Kc2",
+     "r": "W"
+    },
+    {
+     "san": "Kc4",
+     "r": "W"
+    },
+    {
+     "san": "Kd4",
+     "r": "W"
+    },
+    {
+     "san": "Rxe3",
+     "r": "D"
+    },
+    {
+     "san": "Nb1",
+     "r": "D"
+    },
+    {
+     "san": "Nb3",
+     "r": "D"
+    },
+    {
+     "san": "Nc4",
+     "r": "D"
+    },
+    {
+     "san": "Ne4+",
+     "r": "D"
+    },
+    {
+     "san": "Kb2",
+     "r": "L"
+    },
+    {
+     "san": "Kb3",
+     "r": "L"
+    },
+    {
+     "san": "Kb4",
+     "r": "L"
+    }
+   ],
+   "gap": -36.4,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Nf1+",
+    "Kc2",
+    "Kc4",
+    "Kd4"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184676974990#125",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "ply": 125,
+   "moveNo": "63.",
+   "played": "Kc3",
+   "fen": "8/8/8/8/3K1p2/3RrP2/3N1k2/8 w - - 7 63",
+   "lines": [
+    {
+     "san": "Kc4",
+     "cp": 279,
+     "line": [
+      "Kc4",
+      "Kg3",
+      "Rd4",
+      "Ra3",
+      "Rd3",
+      "Ra7"
+     ]
+    },
+    {
+     "san": "Rc3",
+     "cp": 25,
+     "line": [
+      "Rc3",
+      "Ke2",
+      "Rc2",
+      "Re7",
+      "Ra2",
+      "Re8"
+     ]
+    },
+    {
+     "san": "Ne4+",
+     "cp": 0,
+     "line": [
+      "Ne4+",
+      "Kxf3",
+      "Rxe3+",
+      "fxe3",
+      "Ng5+",
+      "Kf2"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe3",
+    "cp": -1,
+    "line": [
+     "Rxe3",
+     "fxe3",
+     "Kd3",
+     "e2",
+     "Ne4+",
+     "Kxf3",
+     "Ng5+",
+     "Kf4"
+    ],
+    "tb": "D",
+    "ending": "knight against king, pawns level"
+   },
+   "keep": {
+    "san": "Kc4",
+    "cp": 295,
+    "line": [
+     "Kc4",
+     "Re8",
+     "Ne4+",
+     "Ke2",
+     "Ra3",
+     "Rd8",
+     "Ng5",
+     "Kf2"
+    ],
+    "tb": "W",
+    "ending": "rook + knight against rook, pawns level"
+   },
+   "check": "tablebase",
+   "tbMoves": [
+    {
+     "san": "Kc4",
+     "r": "W"
+    },
+    {
+     "san": "Rxe3",
+     "r": "D"
+    },
+    {
+     "san": "Nb1",
+     "r": "D"
+    },
+    {
+     "san": "Nf1",
+     "r": "D"
+    },
+    {
+     "san": "Nb3",
+     "r": "D"
+    },
+    {
+     "san": "Nc4",
+     "r": "D"
+    },
+    {
+     "san": "Ne4+",
+     "r": "D"
+    },
+    {
+     "san": "Rb3",
+     "r": "D"
+    },
+    {
+     "san": "Rc3",
+     "r": "D"
+    },
+    {
+     "san": "Kc3",
+     "r": "D"
+    },
+    {
+     "san": "Ra3",
+     "r": "L"
+    },
+    {
+     "san": "Kc5",
+     "r": "L"
+    },
+    {
+     "san": "Kd5",
+     "r": "L"
+    }
+   ],
+   "gap": -24.9,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Kc4"
+   ],
+   "gameRight": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184676974990#127",
+   "link": "https://www.chess.com/game/live/184676974990",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "ply": 127,
+   "moveNo": "64.",
+   "played": "Rxe3+",
+   "fen": "8/8/8/8/5p2/2KRrP2/3Nk3/8 w - - 9 64",
+   "lines": [
+    {
+     "san": "Rxe3+",
+     "cp": -1,
+     "line": [
+      "Rxe3+",
+      "fxe3",
+      "Nc4",
+      "Kxf3",
+      "Nxe3",
+      "Kxe3"
+     ]
+    },
+    {
+     "san": "Kd4",
+     "cp": -507,
+     "line": [
+      "Kd4",
+      "Rxd3+",
+      "Ke5",
+      "Kxd2",
+      "Kxf4",
+      "Ke2"
+     ]
+    },
+    {
+     "san": "Ne4",
+     "cp": -518,
+     "line": [
+      "Ne4",
+      "Rxd3+",
+      "Kc4",
+      "Rxf3",
+      "Ng5",
+      "Re3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe3+",
+    "cp": 0,
+    "line": [
+     "Rxe3+",
+     "fxe3",
+     "Nc4",
+     "Kxf3",
+     "Nxe3",
+     "Kxe3",
+     "Kc4",
+     "Ke2"
+    ],
+    "tb": "D",
+    "ending": "knight against king, pawns level"
+   },
+   "keep": {
+    "san": "Kd4",
+    "cp": -505,
+    "line": [
+     "Kd4",
+     "Rxd3+",
+     "Ke4",
+     "Rxd2",
+     "Kxf4",
+     "Ra2",
+     "Ke4",
+     "Ra4+"
+    ],
+    "tb": "L",
+    "ending": "knight against rook, pawns level"
+   },
+   "check": "tablebase",
+   "tbMoves": [
+    {
+     "san": "Rxe3+",
+     "r": "D"
+    },
+    {
+     "san": "Nb1",
+     "r": "L"
+    },
+    {
+     "san": "Nf1",
+     "r": "L"
+    },
+    {
+     "san": "Nb3",
+     "r": "L"
+    },
+    {
+     "san": "Nc4",
+     "r": "L"
+    },
+    {
+     "san": "Ne4",
+     "r": "L"
+    },
+    {
+     "san": "Kb2",
+     "r": "L"
+    },
+    {
+     "san": "Kc2",
+     "r": "L"
+    },
+    {
+     "san": "Kb3",
+     "r": "L"
+    },
+    {
+     "san": "Kb4",
+     "r": "L"
+    },
+    {
+     "san": "Kc4",
+     "r": "L"
+    },
+    {
+     "san": "Kd4",
+     "r": "L"
+    }
+   ],
+   "gap": 36.5,
+   "answer": "trade",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184818190898#59",
+   "link": "https://www.chess.com/game/live/184818190898",
+   "me": "w",
+   "sc": "W",
+   "onTime": false,
+   "ply": 59,
+   "moveNo": "30.",
+   "played": "Rxg3",
+   "fen": "8/p2k1p1p/2pPp2p/8/5PbP/2P1R1r1/1KP5/8 w - - 0 30",
+   "lines": [
+    {
+     "san": "Rxg3",
+     "cp": 182,
+     "line": [
+      "Rxg3",
+      "Bf5",
+      "c4",
+      "Kxd6",
+      "Ra3",
+      "h5"
+     ]
+    },
+    {
+     "san": "Rd3",
+     "cp": -567,
+     "line": [
+      "Rd3",
+      "Rxd3",
+      "cxd3",
+      "Kxd6",
+      "Kc2",
+      "e5"
+     ]
+    },
+    {
+     "san": "Re4",
+     "cp": -571,
+     "line": [
+      "Re4",
+      "Rf3",
+      "f5",
+      "Bxf5",
+      "Ra4",
+      "Kxd6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxg3",
+    "cp": 185,
+    "line": [
+     "Rxg3",
+     "Bf5",
+     "c4",
+     "Kxd6",
+     "Ra3",
+     "h5",
+     "Kc3",
+     "f6"
+    ],
+    "ending": "rook against bishop, you a pawn down"
+   },
+   "keep": {
+    "san": "Rd3",
+    "cp": -557,
+    "line": [
+     "Rd3",
+     "Rxd3",
+     "cxd3",
+     "Kxd6",
+     "Kc1",
+     "c5",
+     "Kd2",
+     "h5"
+    ],
+    "ending": "king against rook + bishop, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 55,
+   "answer": "trade",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184981194408#61",
+   "link": "https://www.chess.com/game/live/184981194408",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 61,
+   "moveNo": "31.",
+   "played": "Rf4",
+   "fen": "2k5/pp3p2/2p3p1/P4nP1/8/1PN1rR2/1KP5/8 w - - 1 31",
+   "lines": [
+    {
+     "san": "Rxe3",
+     "cp": -117,
+     "line": [
+      "Rxe3",
+      "Nxe3",
+      "Ne4",
+      "Kd7",
+      "Nc5+",
+      "Kc7"
+     ]
+    },
+    {
+     "san": "Rf4",
+     "cp": -239,
+     "line": [
+      "Rf4",
+      "Nd6",
+      "a6",
+      "b5",
+      "Nb1",
+      "Re5"
+     ]
+    },
+    {
+     "san": "Rf2",
+     "cp": -264,
+     "line": [
+      "Rf2",
+      "Kc7",
+      "a6",
+      "bxa6",
+      "Nb1",
+      "Rg3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe3",
+    "cp": -117,
+    "line": [
+     "Rxe3",
+     "Nxe3",
+     "Ne4",
+     "Kd7",
+     "Nc5+",
+     "Kc7",
+     "Kc3",
+     "b6"
+    ],
+    "ending": "knight ending, you a pawn down"
+   },
+   "keep": {
+    "san": "Rf4",
+    "cp": -194,
+    "line": [
+     "Rf4",
+     "Nd6",
+     "Na4",
+     "Re5",
+     "c4",
+     "Rxa5",
+     "c5",
+     "Nf5"
+    ],
+    "ending": "rook + knight each, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 6.5,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173840034686#95",
+   "link": "https://www.chess.com/game/live/173840034686",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 95,
+   "moveNo": "48.",
+   "played": "Rxd2",
+   "fen": "3R4/8/p4p2/4k1p1/1p2n1P1/7P/3rK3/8 w - - 0 48",
+   "lines": [
+    {
+     "san": "Rxd2",
+     "cp": -759,
+     "line": [
+      "Rxd2",
+      "Nxd2",
+      "Kxd2",
+      "Kd4",
+      "Kc2",
+      "a5"
+     ]
+    },
+    {
+     "san": "Kf3",
+     "cp": -9994,
+     "line": [
+      "Kf3",
+      "Rxd8",
+      "h4",
+      "Rd2",
+      "Ke3",
+      "b3"
+     ]
+    },
+    {
+     "san": "Ke3",
+     "cp": -9994,
+     "line": [
+      "Ke3",
+      "Rxd8",
+      "h4",
+      "b3",
+      "hxg5",
+      "b2"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd2",
+    "cp": -768,
+    "line": [
+     "Rxd2",
+     "Nxd2",
+     "Kxd2",
+     "a5",
+     "Kc2",
+     "a4",
+     "Kd3",
+     "b3"
+    ],
+    "ending": "king against knight, you 2 pawns down"
+   },
+   "keep": {
+    "san": "Kf3",
+    "cp": -9994,
+    "line": [
+     "Kf3",
+     "Rxd8",
+     "h4",
+     "Rd2",
+     "Ke3",
+     "b3",
+     "hxg5",
+     "b2"
+    ],
+    "ending": "king against rook + knight, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 5.2,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174279213638#75",
+   "link": "https://www.chess.com/game/live/174279213638",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 75,
+   "moveNo": "38.",
+   "played": "Rxc2",
+   "fen": "6k1/5p1p/p5p1/8/bp3P2/7P/2rK2P1/2R5 w - - 0 38",
+   "lines": [
+    {
+     "san": "Rxc2",
+     "cp": -527,
+     "line": [
+      "Rxc2",
+      "Bxc2",
+      "Kxc2",
+      "Kg7",
+      "Kd3",
+      "Kf6"
+     ]
+    },
+    {
+     "san": "Kd1",
+     "cp": -888,
+     "line": [
+      "Kd1",
+      "Rxg2+",
+      "Ke1",
+      "b3",
+      "Rc4",
+      "b2"
+     ]
+    },
+    {
+     "san": "Ke3",
+     "cp": -1247,
+     "line": [
+      "Ke3",
+      "Rxc1",
+      "f5",
+      "b3",
+      "fxg6",
+      "fxg6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc2",
+    "cp": -535,
+    "line": [
+     "Rxc2",
+     "Bxc2",
+     "Kxc2",
+     "f5",
+     "Kb3",
+     "a5",
+     "Kc4",
+     "Kf7"
+    ],
+    "ending": "king against bishop, you 2 pawns down"
+   },
+   "keep": {
+    "san": "Kd1",
+    "cp": -970,
+    "line": [
+     "Kd1",
+     "Rxg2+",
+     "Ke1",
+     "b3",
+     "Rc4",
+     "b2",
+     "Kf1",
+     "Rc2"
+    ],
+    "ending": "rook against rook + bishop, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 9.5,
+   "answer": "trade",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174345014170#73",
+   "link": "https://www.chess.com/game/live/174345014170",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 73,
+   "moveNo": "37.",
+   "played": "a7",
+   "fen": "5k2/6pp/P1N5/8/3Ppp2/7P/2pK1PP1/Rr6 w - - 2 37",
+   "lines": [
+    {
+     "san": "Kxc2",
+     "cp": -3,
+     "line": [
+      "Kxc2",
+      "Rxa1",
+      "a7",
+      "Ra6",
+      "d5",
+      "Kf7"
+     ]
+    },
+    {
+     "san": "Rxb1",
+     "cp": -485,
+     "line": [
+      "Rxb1",
+      "cxb1=Q",
+      "a7",
+      "Qb2+",
+      "Kd1",
+      "Qa2"
+     ]
+    },
+    {
+     "san": "Ke2",
+     "cp": -9995,
+     "line": [
+      "Ke2",
+      "Rxa1",
+      "a7",
+      "c1=Q",
+      "a8=Q+",
+      "Rxa8"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxb1",
+    "cp": -597,
+    "line": [
+     "Rxb1",
+     "cxb1=Q",
+     "a7",
+     "Qb2+",
+     "Kd1",
+     "Qa2",
+     "Ne7",
+     "e3"
+    ],
+    "ending": "knight against queen, you a pawn up"
+   },
+   "keep": {
+    "san": "Kxc2",
+    "cp": -2,
+    "line": [
+     "Kxc2",
+     "Rxa1",
+     "a7",
+     "Ke8",
+     "d5",
+     "e3",
+     "fxe3",
+     "fxe3"
+    ],
+    "ending": "knight against rook, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -39.8,
+   "answer": "keep",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/183982075288#75",
+   "link": "https://www.chess.com/game/live/183982075288",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "ply": 75,
+   "moveNo": "38.",
+   "played": "Rc1",
+   "fen": "5k2/6p1/1R4P1/5p1p/2p5/1pn1PK2/r7/R7 w - - 3 38",
+   "lines": [
+    {
+     "san": "Rc1",
+     "cp": -52,
+     "line": [
+      "Rc1",
+      "Ne4",
+      "Kf4",
+      "Nd2",
+      "Ke5",
+      "h4"
+     ]
+    },
+    {
+     "san": "Rh1",
+     "cp": -254,
+     "line": [
+      "Rh1",
+      "b2",
+      "Rxh5",
+      "b1=Q",
+      "Rxb1",
+      "Nxb1"
+     ]
+    },
+    {
+     "san": "Rf1",
+     "cp": -326,
+     "line": [
+      "Rf1",
+      "b2",
+      "Kg3",
+      "Ke8",
+      "Rb8+",
+      "Ke7"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxa2",
+    "cp": -450,
+    "line": [
+     "Rxa2",
+     "bxa2",
+     "Ra6",
+     "Ke7",
+     "Kg3",
+     "Kd7",
+     "Kh4",
+     "Kc7"
+    ],
+    "ending": "rook against knight, you 3 pawns down"
+   },
+   "keep": {
+    "san": "Rg1",
+    "cp": -276,
+    "line": [
+     "Rg1",
+     "Ke7",
+     "Rc1",
+     "Rd2",
+     "Ra1",
+     "Ne4",
+     "Kf4",
+     "Nc5"
+    ],
+    "ending": "rook + rook against rook + knight, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -10.6,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rg1",
+    "Rc1",
+    "Rh1"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/183982075288#77",
+   "link": "https://www.chess.com/game/live/183982075288",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "ply": 77,
+   "moveNo": "39.",
+   "played": "Ra1",
+   "fen": "5k2/6p1/1R4P1/5p1p/2p5/1pn1PK2/2r5/2R5 w - - 5 39",
+   "lines": [
+    {
+     "san": "Ra1",
+     "cp": -37,
+     "line": [
+      "Ra1",
+      "Ra2",
+      "Rc1",
+      "Ne4",
+      "Kf4",
+      "Nd2"
+     ]
+    },
+    {
+     "san": "Rh1",
+     "cp": -145,
+     "line": [
+      "Rh1",
+      "b2",
+      "Rxh5",
+      "b1=Q",
+      "Rxf5+",
+      "Ke8"
+     ]
+    },
+    {
+     "san": "Rb8+",
+     "cp": -273,
+     "line": [
+      "Rb8+",
+      "Ke7",
+      "Ra1",
+      "b2",
+      "Rb7+",
+      "Kf6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc2",
+    "cp": -674,
+    "line": [
+     "Rxc2",
+     "bxc2",
+     "Ra6",
+     "c1=Q",
+     "Kf4",
+     "Qh1",
+     "Kg3",
+     "Qg1+"
+    ],
+    "ending": "rook against knight, you 3 pawns down"
+   },
+   "keep": {
+    "san": "Rh1",
+    "cp": -180,
+    "line": [
+     "Rh1",
+     "b2",
+     "Rxh5",
+     "b1=Q",
+     "Rxf5+",
+     "Ke8",
+     "Rxb1",
+     "Nxb1"
+    ],
+    "ending": "rook + rook against rook + knight, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -26.3,
+   "answer": "keep",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/183982075288#79",
+   "link": "https://www.chess.com/game/live/183982075288",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "ply": 79,
+   "moveNo": "40.",
+   "played": "Rc1",
+   "fen": "5k2/6p1/1R4P1/5p1p/2p5/1pn1PK2/r7/R7 w - - 7 40",
+   "lines": [
+    {
+     "san": "Rc1",
+     "cp": -32,
+     "line": [
+      "Rc1",
+      "Ne4",
+      "Kf4",
+      "Nd2",
+      "Rd1",
+      "Ke7"
+     ]
+    },
+    {
+     "san": "Rb8+",
+     "cp": -284,
+     "line": [
+      "Rb8+",
+      "Ke7",
+      "Rc1",
+      "Rc2",
+      "Ra1",
+      "b2"
+     ]
+    },
+    {
+     "san": "Rh1",
+     "cp": -305,
+     "line": [
+      "Rh1",
+      "b2",
+      "Rxh5",
+      "b1=Q",
+      "Rxb1",
+      "Nxb1"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxa2",
+    "cp": -450,
+    "line": [
+     "Rxa2",
+     "bxa2",
+     "Ra6",
+     "Ke7",
+     "Kg3",
+     "Kd7",
+     "Kh4",
+     "Kc7"
+    ],
+    "ending": "rook against knight, you 3 pawns down"
+   },
+   "keep": {
+    "san": "Rc1",
+    "cp": -269,
+    "line": [
+     "Rc1",
+     "Ke7",
+     "Rb8",
+     "Rc2",
+     "Ra1",
+     "b2",
+     "Rb7+",
+     "Kd6"
+    ],
+    "ending": "rook + rook against rook + knight, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -11.1,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rc1",
+    "Rb8+",
+    "Rh1"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/183982075288#81",
+   "link": "https://www.chess.com/game/live/183982075288",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "ply": 81,
+   "moveNo": "41.",
+   "played": "Ra1",
+   "fen": "5k2/6p1/1R4P1/5p1p/2p5/1pn1PK2/2r5/2R5 w - - 9 41",
+   "lines": [
+    {
+     "san": "Ra1",
+     "cp": -77,
+     "line": [
+      "Ra1",
+      "Ra2",
+      "Rc1",
+      "Ne4",
+      "Kf4",
+      "Nd2"
+     ]
+    },
+    {
+     "san": "Rh1",
+     "cp": -238,
+     "line": [
+      "Rh1",
+      "b2",
+      "Rb7",
+      "b1=Q",
+      "Rhxb1",
+      "Nxb1"
+     ]
+    },
+    {
+     "san": "Rb8+",
+     "cp": -304,
+     "line": [
+      "Rb8+",
+      "Ke7",
+      "Ra1",
+      "b2",
+      "Rb7+",
+      "Kf6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc2",
+    "cp": -674,
+    "line": [
+     "Rxc2",
+     "bxc2",
+     "Ra6",
+     "c1=Q",
+     "Kf4",
+     "Qh1",
+     "Kg3",
+     "Qg1+"
+    ],
+    "ending": "rook against knight, you 3 pawns down"
+   },
+   "keep": {
+    "san": "Rh1",
+    "cp": -212,
+    "line": [
+     "Rh1",
+     "b2",
+     "Rxh5",
+     "b1=Q",
+     "Rxb1",
+     "Nxb1",
+     "Rxf5+",
+     "Ke8"
+    ],
+    "ending": "rook + rook against rook + knight, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -23.7,
+   "answer": "keep",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184127501016#83",
+   "link": "https://www.chess.com/game/live/184127501016",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 83,
+   "moveNo": "42.",
+   "played": "Rxc8",
+   "fen": "2r1n3/3k2p1/1p2p1Pp/pN3p2/2RP3P/4PP2/5K2/8 w - - 1 42",
+   "lines": [
+    {
+     "san": "Rxc8",
+     "cp": -262,
+     "line": [
+      "Rxc8",
+      "Kxc8",
+      "Ke2",
+      "Kd7",
+      "e4",
+      "Nc7"
+     ]
+    },
+    {
+     "san": "Ra4",
+     "cp": -300,
+     "line": [
+      "Ra4",
+      "Rc2+",
+      "Kg3",
+      "Nf6",
+      "Ra1",
+      "Rc4"
+     ]
+    },
+    {
+     "san": "Na3",
+     "cp": -319,
+     "line": [
+      "Na3",
+      "Nd6",
+      "Rxc8",
+      "Kxc8",
+      "Ke2",
+      "Kd7"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc8",
+    "cp": -322,
+    "line": [
+     "Rxc8",
+     "Kxc8",
+     "Ke2",
+     "Kd7",
+     "Na3",
+     "Nd6",
+     "Kd3",
+     "b5"
+    ],
+    "ending": "knight ending, you a pawn down"
+   },
+   "keep": {
+    "san": "Na3",
+    "cp": -305,
+    "line": [
+     "Na3",
+     "Nd6",
+     "Ra4",
+     "Ra8",
+     "Nc2",
+     "b5",
+     "Ra1",
+     "Rc8"
+    ],
+    "ending": "rook + knight each, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -1.1,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172398710584#57",
+   "link": "https://www.chess.com/game/live/172398710584",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 57,
+   "moveNo": "29.",
+   "played": "Rxc8",
+   "fen": "2r5/pp5p/1n2kppP/3p4/3PP3/1P3PN1/P2K4/2R5 w - - 3 29",
+   "lines": [
+    {
+     "san": "Rg1",
+     "cp": 45,
+     "line": [
+      "Rg1",
+      "Rf8",
+      "Rc1",
+      "Rc8",
+      "Rf1",
+      "Rd8"
+     ]
+    },
+    {
+     "san": "Rf1",
+     "cp": 32,
+     "line": [
+      "Rf1",
+      "Rd8",
+      "Ne2",
+      "dxe4",
+      "fxe4",
+      "f5"
+     ]
+    },
+    {
+     "san": "Re1",
+     "cp": 30,
+     "line": [
+      "Re1",
+      "Rd8",
+      "Kd3",
+      "dxe4+",
+      "Nxe4",
+      "Kf7"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc8",
+    "cp": -7,
+    "line": [
+     "Rxc8",
+     "Nxc8",
+     "exd5+",
+     "Ke7",
+     "Ne4",
+     "Nd6",
+     "Kd3",
+     "b6"
+    ],
+    "ending": "knight ending, pawns level"
+   },
+   "keep": {
+    "san": "Rg1",
+    "cp": 17,
+    "line": [
+     "Rg1",
+     "Re8",
+     "Rc1",
+     "Rc8",
+     "Rf1",
+     "Rd8",
+     "Ke3",
+     "Nc8"
+    ],
+    "ending": "rook + knight each, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -2.2,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172666624752#73",
+   "link": "https://www.chess.com/game/live/172666624752",
+   "me": "w",
+   "sc": "W",
+   "onTime": false,
+   "ply": 73,
+   "moveNo": "37.",
+   "played": "Rh6",
+   "fen": "8/1pbr3R/p3kp2/2P1p1p1/1P2P3/5PK1/5B2/8 w - - 3 37",
+   "lines": [
+    {
+     "san": "Rh1",
+     "cp": -8,
+     "line": [
+      "Rh1",
+      "Rf7",
+      "c6",
+      "bxc6",
+      "Ra1",
+      "Bd6"
+     ]
+    },
+    {
+     "san": "Rh8",
+     "cp": -21,
+     "line": [
+      "Rh8",
+      "Bd8",
+      "Re8+",
+      "Kf7",
+      "Rh8",
+      "Kg7"
+     ]
+    },
+    {
+     "san": "Rh6",
+     "cp": -32,
+     "line": [
+      "Rh6",
+      "a5"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd7",
+    "cp": -68,
+    "line": [
+     "Rxd7",
+     "Kxd7",
+     "Be1",
+     "b6",
+     "cxb6",
+     "Bxb6",
+     "Kg4",
+     "Ke6"
+    ],
+    "ending": "bishop ending, you a pawn down"
+   },
+   "keep": {
+    "san": "Rh1",
+    "cp": -6,
+    "line": [
+     "Rh1",
+     "Rf7",
+     "Rh8",
+     "f5",
+     "Rh6+",
+     "Kd7",
+     "exf5",
+     "Rxf5"
+    ],
+    "ending": "rook + bishop each, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -5.7,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172667937592#39",
+   "link": "https://www.chess.com/game/live/172667937592",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 39,
+   "moveNo": "20.",
+   "played": "Rxd8",
+   "fen": "3r4/1pk1bppp/p3p3/2p5/2P1N3/4P3/PP4PP/2KR4 w - - 1 20",
+   "lines": [
+    {
+     "san": "Rxd8",
+     "cp": -167,
+     "line": [
+      "Rxd8",
+      "Kxd8",
+      "Kd2",
+      "b6",
+      "Ke2",
+      "f5"
+     ]
+    },
+    {
+     "san": "b3",
+     "cp": -172,
+     "line": [
+      "b3",
+      "f5",
+      "Nf2",
+      "Rd6",
+      "Rxd6",
+      "Bxd6"
+     ]
+    },
+    {
+     "san": "Nf2",
+     "cp": -173,
+     "line": [
+      "Nf2",
+      "Bd6",
+      "h3",
+      "f5",
+      "g4",
+      "b5"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd8",
+    "cp": -125,
+    "line": [
+     "Rxd8",
+     "Kxd8",
+     "Kd1",
+     "f5",
+     "Nf2",
+     "Bd6",
+     "h3",
+     "Ke7"
+    ],
+    "ending": "knight against bishop, you a pawn down"
+   },
+   "keep": {
+    "san": "Nf2",
+    "cp": -158,
+    "line": [
+     "Nf2",
+     "Rf8",
+     "Kd2",
+     "f5",
+     "Ke2",
+     "h5",
+     "Nd3",
+     "g5"
+    ],
+    "ending": "rook + knight against rook + bishop, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 2.8,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172770753356#81",
+   "link": "https://www.chess.com/game/live/172770753356",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 81,
+   "moveNo": "41.",
+   "played": "Re5",
+   "fen": "8/3k4/ppnr4/2pR4/P7/2P5/1P6/1K6 w - - 3 41",
+   "lines": [
+    {
+     "san": "Rh5",
+     "cp": -399,
+     "line": [
+      "Rh5",
+      "Re6",
+      "b4",
+      "cxb4",
+      "cxb4",
+      "Nxb4"
+     ]
+    },
+    {
+     "san": "Rf5",
+     "cp": -409,
+     "line": [
+      "Rf5",
+      "Rh6",
+      "Rf7+",
+      "Ne7",
+      "Kc2",
+      "Kd6"
+     ]
+    },
+    {
+     "san": "Rg5",
+     "cp": -410,
+     "line": [
+      "Rg5",
+      "Rh6",
+      "Kc2",
+      "Ke6",
+      "Rxc5",
+      "bxc5"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd6+",
+    "cp": -669,
+    "line": [
+     "Rxd6+",
+     "Kxd6",
+     "Kc2",
+     "Kd5",
+     "Kd3",
+     "c4+",
+     "Kd2",
+     "Ke4"
+    ],
+    "ending": "king against knight, pawns level"
+   },
+   "keep": {
+    "san": "Rh5",
+    "cp": -409,
+    "line": [
+     "Rh5",
+     "Re6",
+     "Kc2",
+     "Ne5",
+     "Rh8",
+     "Nc4",
+     "b4",
+     "Nd6"
+    ],
+    "ending": "rook against rook + knight, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -10.3,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rh5",
+    "Rf5",
+    "Rg5"
+   ],
+   "gameRight": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173081100044#67",
+   "link": "https://www.chess.com/game/live/173081100044",
+   "me": "w",
+   "sc": "W",
+   "onTime": false,
+   "ply": 67,
+   "moveNo": "34.",
+   "played": "Rxe6+",
+   "fen": "8/1p2k3/p3r3/P2p1P2/2nP3p/2P2K1P/8/4R3 w - - 0 34",
+   "lines": [
+    {
+     "san": "Rxe6+",
+     "cp": 564,
+     "line": [
+      "Rxe6+",
+      "Kd7",
+      "Kf4",
+      "Nxa5",
+      "Rg6",
+      "Nc4"
+     ]
+    },
+    {
+     "san": "fxe6",
+     "cp": 473,
+     "line": [
+      "fxe6",
+      "Nxa5",
+      "Kg4",
+      "b5",
+      "Kxh4",
+      "Nc4"
+     ]
+    },
+    {
+     "san": "Rg1",
+     "cp": -411,
+     "line": [
+      "Rg1",
+      "Re3+",
+      "Kf4",
+      "Rxh3",
+      "Rg7+",
+      "Kf6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe6+",
+    "cp": 550,
+    "line": [
+     "Rxe6+",
+     "Kd7",
+     "Rh6",
+     "Nxa5",
+     "Rh7+",
+     "Ke8",
+     "Kf4",
+     "b5"
+    ],
+    "ending": "rook against knight, you a pawn up"
+   },
+   "keep": {
+    "san": "fxe6",
+    "cp": 520,
+    "line": [
+     "fxe6",
+     "Nxa5",
+     "Kg4",
+     "b5",
+     "Kxh4",
+     "Nb3",
+     "Kg4",
+     "b4"
+    ],
+    "ending": "rook against knight, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 1.2,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173090433116#97",
+   "link": "https://www.chess.com/game/live/173090433116",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "ply": 97,
+   "moveNo": "49.",
+   "played": "Nf5+",
+   "fen": "8/7p/6nk/R6r/2KN4/8/8/8 w - - 1 49",
+   "lines": [
+    {
+     "san": "Nf5+",
+     "cp": 14,
+     "line": [
+      "Nf5+",
+      "Rxf5",
+      "Rxf5",
+      "Nh4",
+      "Rf7",
+      "Kg5"
+     ]
+    },
+    {
+     "san": "Rxh5+",
+     "cp": 0,
+     "line": [
+      "Rxh5+",
+      "Kxh5",
+      "Kd3",
+      "Ne5+",
+      "Ke3",
+      "Kg4"
+     ]
+    },
+    {
+     "san": "Ra7",
+     "cp": 0,
+     "line": [
+      "Ra7",
+      "Kg5",
+      "Kd3",
+      "Kf4",
+      "Ne2+",
+      "Kg4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxh5+",
+    "cp": 0,
+    "line": [
+     "Rxh5+",
+     "Kxh5",
+     "Kd3",
+     "Ne7",
+     "Ne6",
+     "Kg4",
+     "Ke2",
+     "Kg3"
+    ],
+    "tb": "D",
+    "ending": "knight ending, you a pawn down"
+   },
+   "keep": {
+    "san": "Nf5+",
+    "cp": 25,
+    "line": [
+     "Nf5+",
+     "Rxf5",
+     "Rxf5",
+     "Kg7",
+     "Rh5",
+     "Kf6",
+     "Rxh7",
+     "Nf4"
+    ],
+    "tb": "D",
+    "ending": "rook against rook + knight, you a pawn down"
+   },
+   "check": "tablebase",
+   "tbMoves": [
+    {
+     "san": "Rxh5+",
+     "r": "D"
+    },
+    {
+     "san": "Nb3",
+     "r": "D"
+    },
+    {
+     "san": "Nb5",
+     "r": "D"
+    },
+    {
+     "san": "Nf5+",
+     "r": "D"
+    },
+    {
+     "san": "Nc6",
+     "r": "D"
+    },
+    {
+     "san": "Ra1",
+     "r": "D"
+    },
+    {
+     "san": "Ra2",
+     "r": "D"
+    },
+    {
+     "san": "Ra3",
+     "r": "D"
+    },
+    {
+     "san": "Ra4",
+     "r": "D"
+    },
+    {
+     "san": "Rb5",
+     "r": "D"
+    },
+    {
+     "san": "Rc5",
+     "r": "D"
+    },
+    {
+     "san": "Rd5",
+     "r": "D"
+    },
+    {
+     "san": "Rf5",
+     "r": "D"
+    },
+    {
+     "san": "Ra6",
+     "r": "D"
+    },
+    {
+     "san": "Ra7",
+     "r": "D"
+    },
+    {
+     "san": "Ra8",
+     "r": "D"
+    },
+    {
+     "san": "Kb4",
+     "r": "D"
+    },
+    {
+     "san": "Nc2",
+     "r": "L"
+    },
+    {
+     "san": "Ne2",
+     "r": "L"
+    },
+    {
+     "san": "Nf3",
+     "r": "L"
+    },
+    {
+     "san": "Ne6",
+     "r": "L"
+    },
+    {
+     "san": "Re5",
+     "r": "L"
+    },
+    {
+     "san": "Rg5",
+     "r": "L"
+    },
+    {
+     "san": "Kb3",
+     "r": "L"
+    },
+    {
+     "san": "Kc3",
+     "r": "L"
+    },
+    {
+     "san": "Kd3",
+     "r": "L"
+    }
+   ],
+   "gap": -2.3,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173090433116#99",
+   "link": "https://www.chess.com/game/live/173090433116",
+   "me": "w",
+   "sc": "D",
+   "onTime": false,
+   "ply": 99,
+   "moveNo": "50.",
+   "played": "Rxf5",
+   "fen": "8/7p/6nk/R4r2/2K5/8/8/8 w - - 0 50",
+   "lines": [
+    {
+     "san": "Rxf5",
+     "cp": 10,
+     "line": [
+      "Rxf5",
+      "Kg7",
+      "Rh5",
+      "Kf6",
+      "Rxh7",
+      "Ke5"
+     ]
+    },
+    {
+     "san": "Ra7",
+     "cp": -557,
+     "line": [
+      "Ra7",
+      "Ne5+",
+      "Kc3",
+      "Kg6",
+      "Kd2",
+      "h5"
+     ]
+    },
+    {
+     "san": "Ra1",
+     "cp": -566,
+     "line": [
+      "Ra1",
+      "Ne5+",
+      "Kd5",
+      "Ng4+",
+      "Kc6",
+      "Kg6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxf5",
+    "cp": 16,
+    "line": [
+     "Rxf5",
+     "Kg7",
+     "Rh5",
+     "Kf6",
+     "Kd4",
+     "Ne7",
+     "Rxh7",
+     "Nf5+"
+    ],
+    "tb": "D",
+    "ending": "rook against knight, you a pawn down"
+   },
+   "keep": {
+    "san": "Ra8",
+    "cp": -562,
+    "line": [
+     "Ra8",
+     "Kg5",
+     "Ra3",
+     "Ne5+",
+     "Kd5",
+     "h5",
+     "Rg3+",
+     "Ng4+"
+    ],
+    "tb": "L",
+    "ending": "rook against rook + knight, you a pawn down"
+   },
+   "check": "tablebase",
+   "tbMoves": [
+    {
+     "san": "Rxf5",
+     "r": "D"
+    },
+    {
+     "san": "Ra7",
+     "r": "L"
+    },
+    {
+     "san": "Ra1",
+     "r": "L"
+    },
+    {
+     "san": "Ra2",
+     "r": "L"
+    },
+    {
+     "san": "Ra3",
+     "r": "L"
+    },
+    {
+     "san": "Ra6",
+     "r": "L"
+    },
+    {
+     "san": "Ra8",
+     "r": "L"
+    },
+    {
+     "san": "Rb5",
+     "r": "L"
+    },
+    {
+     "san": "Rc5",
+     "r": "L"
+    },
+    {
+     "san": "Rd5",
+     "r": "L"
+    },
+    {
+     "san": "Ra4",
+     "r": "L"
+    },
+    {
+     "san": "Kb4",
+     "r": "L"
+    },
+    {
+     "san": "Kb3",
+     "r": "L"
+    },
+    {
+     "san": "Kc3",
+     "r": "L"
+    },
+    {
+     "san": "Kd3",
+     "r": "L"
+    },
+    {
+     "san": "Kd4",
+     "r": "L"
+    },
+    {
+     "san": "Re5",
+     "r": "L"
+    }
+   ],
+   "gap": 40.3,
+   "answer": "trade",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173169655872#61",
+   "link": "https://www.chess.com/game/live/173169655872",
+   "me": "w",
+   "sc": "W",
+   "onTime": true,
+   "ply": 61,
+   "moveNo": "31.",
+   "played": "Rxd7",
+   "fen": "2b5/R2rBk2/p3p3/1p3p1P/8/P1P5/5PPK/8 w - - 1 31",
+   "lines": [
+    {
+     "san": "Rxd7",
+     "cp": 64,
+     "line": [
+      "Rxd7",
+      "Bxd7",
+      "Bd8",
+      "Bc6",
+      "Kh3",
+      "Kg7"
+     ]
+    },
+    {
+     "san": "Bc5",
+     "cp": 42,
+     "line": [
+      "Bc5",
+      "Rxa7",
+      "Bxa7",
+      "Kf6",
+      "Be3",
+      "e5"
+     ]
+    },
+    {
+     "san": "Ra8",
+     "cp": -316,
+     "line": [
+      "Ra8",
+      "Bb7",
+      "Rh8",
+      "Rxe7",
+      "Rh6",
+      "Bd5"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd7",
+    "cp": 42,
+    "line": [
+     "Rxd7",
+     "Bxd7",
+     "Bd8",
+     "Kg7",
+     "Kh3",
+     "Bc6",
+     "g3",
+     "Bf3"
+    ],
+    "ending": "opposite bishops, no rooks, you a pawn up"
+   },
+   "keep": {
+    "san": "Bc5",
+    "cp": 20,
+    "line": [
+     "Bc5",
+     "Rxa7",
+     "Bxa7",
+     "Kf6",
+     "Be3",
+     "e5",
+     "g3",
+     "Be6"
+    ],
+    "ending": "bishop against rook + bishop, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 2,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173300090156#67",
+   "link": "https://www.chess.com/game/live/173300090156",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 67,
+   "moveNo": "34.",
+   "played": "Kf2",
+   "fen": "4k3/5p2/p3p3/1p3pr1/1P6/P3BPP1/2p4P/3rR1K1 w - - 2 34",
+   "lines": [
+    {
+     "san": "Kf2",
+     "cp": -530,
+     "line": [
+      "Kf2",
+      "f4",
+      "Bxf4",
+      "Rgd5",
+      "h4",
+      "Kf8"
+     ]
+    },
+    {
+     "san": "Rf1",
+     "cp": -564,
+     "line": [
+      "Rf1",
+      "Rg6",
+      "f4",
+      "e5",
+      "fxe5",
+      "Re6"
+     ]
+    },
+    {
+     "san": "Bxg5",
+     "cp": -557,
+     "line": [
+      "Bxg5",
+      "Rxe1+",
+      "Kf2",
+      "Rb1",
+      "Ke2",
+      "c1=Q"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd1",
+    "cp": -9991,
+    "line": [
+     "Rxd1",
+     "cxd1=Q+",
+     "Kg2",
+     "f4",
+     "Bf2",
+     "Rd5",
+     "a4",
+     "Rd2"
+    ],
+    "ending": "bishop against queen + rook, pawns level"
+   },
+   "keep": {
+    "san": "Kf2",
+    "cp": -521,
+    "line": [
+     "Kf2",
+     "f4",
+     "Bxf4",
+     "Rgd5",
+     "h4",
+     "Ke7",
+     "g4",
+     "R5d4"
+    ],
+    "ending": "rook + bishop against rook + rook, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -12.4,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Kf2",
+    "Rf1",
+    "Bxg5"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173300090156#69",
+   "link": "https://www.chess.com/game/live/173300090156",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 69,
+   "moveNo": "35.",
+   "played": "h4",
+   "fen": "4k3/5p2/p3p3/1p3p1r/1P6/P3BPP1/2p2K1P/3rR3 w - - 4 35",
+   "lines": [
+    {
+     "san": "h4",
+     "cp": -537,
+     "line": [
+      "h4",
+      "f4",
+      "Bxf4",
+      "Rf5",
+      "Re2",
+      "Rxf4"
+     ]
+    },
+    {
+     "san": "h3",
+     "cp": -689,
+     "line": [
+      "h3",
+      "Rxh3",
+      "Rf1",
+      "Rh2+",
+      "Kg1",
+      "Re2"
+     ]
+    },
+    {
+     "san": "Rg1",
+     "cp": -695,
+     "line": [
+      "Rg1",
+      "Rxh2+",
+      "Rg2",
+      "Rhh1",
+      "g4",
+      "fxg4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd1",
+    "cp": -9990,
+    "line": [
+     "Rxd1",
+     "cxd1=Q",
+     "Kg2",
+     "Qe2+",
+     "Bf2",
+     "f4",
+     "gxf4",
+     "Rd5"
+    ],
+    "ending": "bishop against queen + rook, pawns level"
+   },
+   "keep": {
+    "san": "h4",
+    "cp": -527,
+    "line": [
+     "h4",
+     "f4",
+     "Bxf4",
+     "Rf5",
+     "Re2",
+     "Rxf4",
+     "Rxc2",
+     "Rc4"
+    ],
+    "ending": "rook + bishop against rook + rook, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -12.2,
+   "answer": "keep",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173300090156#71",
+   "link": "https://www.chess.com/game/live/173300090156",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 71,
+   "moveNo": "36.",
+   "played": "Bxf4",
+   "fen": "4k3/5p2/p3p3/1p5r/1P3p1P/P3BPP1/2p2K2/3rR3 w - - 0 36",
+   "lines": [
+    {
+     "san": "Bxf4",
+     "cp": -527,
+     "line": [
+      "Bxf4",
+      "Rf5",
+      "Re2",
+      "c1=Q",
+      "Bxc1",
+      "Rxc1"
+     ]
+    },
+    {
+     "san": "gxf4",
+     "cp": -626,
+     "line": [
+      "gxf4",
+      "Rxh4",
+      "Rg1",
+      "Rh2+",
+      "Rg2",
+      "Rxg2+"
+     ]
+    },
+    {
+     "san": "Rxd1",
+     "cp": -835,
+     "line": [
+      "Rxd1",
+      "cxd1=N+",
+      "Ke2",
+      "Nxe3",
+      "Kd3",
+      "Ke7"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd1",
+    "cp": -997,
+    "line": [
+     "Rxd1",
+     "cxd1=N+",
+     "Ke2",
+     "Nxe3",
+     "g4",
+     "Rxh4",
+     "Kd2",
+     "Nc4+"
+    ],
+    "ending": "bishop against rook + knight, pawns level"
+   },
+   "keep": {
+    "san": "Bxf4",
+    "cp": -543,
+    "line": [
+     "Bxf4",
+     "Rf5",
+     "Re2",
+     "Rxf4",
+     "Rxc2",
+     "Rc4",
+     "Rxc4",
+     "bxc4"
+    ],
+    "ending": "rook + bishop against rook + rook, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -9.4,
+   "answer": "keep",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173300090156#73",
+   "link": "https://www.chess.com/game/live/173300090156",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 73,
+   "moveNo": "37.",
+   "played": "Ke2",
+   "fen": "4k3/5p2/p3p3/1p1r4/1P3B1P/P4PP1/2p2K2/3rR3 w - - 1 37",
+   "lines": [
+    {
+     "san": "g4",
+     "cp": -525,
+     "line": [
+      "g4",
+      "R5d3",
+      "Re5",
+      "c1=R",
+      "Bxc1",
+      "Rxc1"
+     ]
+    },
+    {
+     "san": "Rf1",
+     "cp": -544,
+     "line": [
+      "Rf1",
+      "e5",
+      "Bg5",
+      "f6",
+      "Bc1",
+      "Rxf1+"
+     ]
+    },
+    {
+     "san": "Bg5",
+     "cp": -555,
+     "line": [
+      "Bg5",
+      "R5d3",
+      "h5",
+      "Rxf3+",
+      "Kxf3",
+      "Rxe1"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd1",
+    "cp": -9992,
+    "line": [
+     "Rxd1",
+     "cxd1=Q",
+     "g4",
+     "Rd3",
+     "Be3",
+     "Qc2+",
+     "Kg3",
+     "Qe2"
+    ],
+    "ending": "bishop against queen + rook, you a pawn up"
+   },
+   "keep": {
+    "san": "g4",
+    "cp": -523,
+    "line": [
+     "g4",
+     "Rxe1",
+     "Kxe1",
+     "Rd1+",
+     "Ke2",
+     "Kf8",
+     "Bd2",
+     "Kg8"
+    ],
+    "ending": "bishop against rook + rook, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -12.3,
+   "answer": "keep",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173334500660#67",
+   "link": "https://www.chess.com/game/live/173334500660",
+   "me": "w",
+   "sc": "L",
+   "onTime": true,
+   "ply": 67,
+   "moveNo": "34.",
+   "played": "Rxd3",
+   "fen": "6k1/3R4/p3p1p1/1p4B1/4bP2/3r4/8/1K6 w - - 0 34",
+   "lines": [
+    {
+     "san": "Re7",
+     "cp": -357,
+     "line": [
+      "Re7",
+      "Rd7+",
+      "Kb2",
+      "Rxe7",
+      "Bxe7",
+      "e5"
+     ]
+    },
+    {
+     "san": "Rxd3",
+     "cp": -367,
+     "line": [
+      "Rxd3",
+      "Bxd3+",
+      "Kb2",
+      "e5",
+      "fxe5",
+      "Kf7"
+     ]
+    },
+    {
+     "san": "Ra7",
+     "cp": -629,
+     "line": [
+      "Ra7",
+      "Rd7+",
+      "Kb2",
+      "Rxa7",
+      "Bf6",
+      "Bf5"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd3",
+    "cp": -441,
+    "line": [
+     "Rxd3",
+     "Bxd3+",
+     "Kb2",
+     "e5",
+     "fxe5",
+     "Kf7",
+     "Kc3",
+     "Bc4"
+    ],
+    "ending": "opposite bishops, no rooks, you 3 pawns down"
+   },
+   "keep": {
+    "san": "Re7",
+    "cp": -454,
+    "line": [
+     "Re7",
+     "Rd7+",
+     "Kb2",
+     "Rxe7",
+     "Bxe7",
+     "e5",
+     "fxe5",
+     "Kf7"
+    ],
+    "ending": "rook + bishop each, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 0.6,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173364064808#71",
+   "link": "https://www.chess.com/game/live/173364064808",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 71,
+   "moveNo": "36.",
+   "played": "Rd2",
+   "fen": "8/4n1p1/p2kp1Pp/3p1r2/P1p5/2N5/1P3R2/1K6 w - - 2 36",
+   "lines": [
+    {
+     "san": "Rd2",
+     "cp": -542,
+     "line": [
+      "Rd2",
+      "Rf1+",
+      "Kc2",
+      "Rf4",
+      "a5",
+      "Nc6"
+     ]
+    },
+    {
+     "san": "Rh2",
+     "cp": -547,
+     "line": [
+      "Rh2",
+      "Rf1+",
+      "Kc2",
+      "Nf5",
+      "a5",
+      "Nd4+"
+     ]
+    },
+    {
+     "san": "Re2",
+     "cp": -558,
+     "line": [
+      "Re2",
+      "Rf1+",
+      "Kc2",
+      "Nc6",
+      "Rh2",
+      "Rg1"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxf5",
+    "cp": -602,
+    "line": [
+     "Rxf5",
+     "Nxf5",
+     "b4",
+     "cxb3",
+     "Ne2",
+     "e5",
+     "Kb2",
+     "h5"
+    ],
+    "ending": "knight ending, you 3 pawns down"
+   },
+   "keep": {
+    "san": "Rd2",
+    "cp": -537,
+    "line": [
+     "Rd2",
+     "Rf4",
+     "Ne2",
+     "Rf1+",
+     "Ka2",
+     "Nf5",
+     "Nc3"
+    ],
+    "ending": "rook + knight each, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -2.3,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173364064808#83",
+   "link": "https://www.chess.com/game/live/173364064808",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 83,
+   "moveNo": "42.",
+   "played": "Ra2",
+   "fen": "8/6p1/p1k1p2p/3p1n2/P1r5/8/2R1N3/1K6 w - - 0 42",
+   "lines": [
+    {
+     "san": "Ra2",
+     "cp": -560,
+     "line": [
+      "Ra2",
+      "Kc7",
+      "Nc1",
+      "Rb4+",
+      "Kc2",
+      "h5"
+     ]
+    },
+    {
+     "san": "Rb2",
+     "cp": -574,
+     "line": [
+      "Rb2",
+      "Rxa4",
+      "Nc1",
+      "h5",
+      "Nd3",
+      "h4"
+     ]
+    },
+    {
+     "san": "Nc3",
+     "cp": -579,
+     "line": [
+      "Nc3",
+      "Kb7",
+      "Ka2",
+      "h5",
+      "Ka3",
+      "Kc8"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc4+",
+    "cp": -584,
+    "line": [
+     "Rxc4+",
+     "dxc4",
+     "Kb2",
+     "e5",
+     "Kc3",
+     "Nd6",
+     "Kb4",
+     "h5"
+    ],
+    "ending": "knight ending, you 4 pawns down"
+   },
+   "keep": {
+    "san": "Ra2",
+    "cp": -556,
+    "line": [
+     "Ra2",
+     "h5",
+     "a5",
+     "Kc7",
+     "Rb2",
+     "g5",
+     "Ng3",
+     "h4"
+    ],
+    "ending": "rook + knight each, you 4 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -1,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173596764242#115",
+   "link": "https://www.chess.com/game/live/173596764242",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 115,
+   "moveNo": "58.",
+   "played": "Rh6",
+   "fen": "8/r6R/1k1n4/2p5/8/8/1K6/8 w - - 0 58",
+   "lines": [
+    {
+     "san": "Rh6",
+     "cp": -453,
+     "line": [
+      "Rh6",
+      "Rd7",
+      "Rh3",
+      "Nb5",
+      "Kb3",
+      "Rd4"
+     ]
+    },
+    {
+     "san": "Rh8",
+     "cp": -475,
+     "line": [
+      "Rh8",
+      "Kb5",
+      "Kb3",
+      "Nc4",
+      "Kc2",
+      "Rg7"
+     ]
+    },
+    {
+     "san": "Rh3",
+     "cp": -483,
+     "line": [
+      "Rh3",
+      "Kb5",
+      "Rb3+",
+      "Kc6",
+      "Rh3",
+      "Rg7"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxa7",
+    "cp": -3770,
+    "line": [
+     "Rxa7",
+     "Kxa7",
+     "Kb3",
+     "c4+",
+     "Kc3",
+     "Kb6",
+     "Kb4",
+     "Kc6"
+    ],
+    "tb": "L",
+    "ending": "king against knight, you a pawn down"
+   },
+   "keep": {
+    "san": "Rh6",
+    "cp": -481,
+    "line": [
+     "Rh6",
+     "Rd7",
+     "Kc3",
+     "Kb5",
+     "Re6",
+     "Nc8",
+     "Re1",
+     "Rg7"
+    ],
+    "tb": "L",
+    "ending": "rook against rook + knight, you a pawn down"
+   },
+   "check": "tablebase",
+   "tbMoves": [
+    {
+     "san": "Rh6",
+     "r": "L"
+    },
+    {
+     "san": "Rh1",
+     "r": "L"
+    },
+    {
+     "san": "Rh2",
+     "r": "L"
+    },
+    {
+     "san": "Rh4",
+     "r": "L"
+    },
+    {
+     "san": "Rh5",
+     "r": "L"
+    },
+    {
+     "san": "Rh8",
+     "r": "L"
+    },
+    {
+     "san": "Rh3",
+     "r": "L"
+    },
+    {
+     "san": "Rxa7",
+     "r": "L"
+    },
+    {
+     "san": "Rb7+",
+     "r": "L"
+    },
+    {
+     "san": "Rc7",
+     "r": "L"
+    },
+    {
+     "san": "Kb1",
+     "r": "L"
+    },
+    {
+     "san": "Kc1",
+     "r": "L"
+    },
+    {
+     "san": "Kc2",
+     "r": "L"
+    },
+    {
+     "san": "Kb3",
+     "r": "L"
+    },
+    {
+     "san": "Kc3",
+     "r": "L"
+    },
+    {
+     "san": "Re7",
+     "r": "L"
+    },
+    {
+     "san": "Rf7",
+     "r": "L"
+    },
+    {
+     "san": "Rg7",
+     "r": "L"
+    },
+    {
+     "san": "Rd7",
+     "r": "L"
+    }
+   ],
+   "gap": -14.1,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173596764242#157",
+   "link": "https://www.chess.com/game/live/173596764242",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 157,
+   "moveNo": "79.",
+   "played": "Ra1",
+   "fen": "8/8/8/8/3n4/1kp5/R2r4/6K1 w - - 2 79",
+   "lines": [
+    {
+     "san": "Ra7",
+     "cp": -9989,
+     "line": [
+      "Ra7",
+      "c2",
+      "Rb7+",
+      "Kc3",
+      "Rc7+",
+      "Kb2"
+     ]
+    },
+    {
+     "san": "Ra8",
+     "cp": -9989,
+     "line": [
+      "Ra8",
+      "c2",
+      "Rb8+",
+      "Kc3",
+      "Rc8+",
+      "Kb2"
+     ]
+    },
+    {
+     "san": "Rxd2",
+     "cp": -9990,
+     "line": [
+      "Rxd2",
+      "cxd2",
+      "Kf2",
+      "d1=Q",
+      "Ke3",
+      "Kc3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd2",
+    "cp": -9992,
+    "line": [
+     "Rxd2",
+     "cxd2",
+     "Kf2",
+     "d1=Q",
+     "Kg3",
+     "Qf3+",
+     "Kh4",
+     "Qf5"
+    ],
+    "tb": "L",
+    "ending": "king against knight, you a pawn down"
+   },
+   "keep": {
+    "san": "Ra7",
+    "cp": -3346,
+    "line": [
+     "Ra7",
+     "c2",
+     "Rc7",
+     "Kb2",
+     "Kf1",
+     "c1=Q+",
+     "Rxc1",
+     "Kxc1"
+    ],
+    "tb": "L",
+    "ending": "rook against rook + knight, you a pawn down"
+   },
+   "check": "tablebase",
+   "tbMoves": [
+    {
+     "san": "Ra7",
+     "r": "L"
+    },
+    {
+     "san": "Ra8",
+     "r": "L"
+    },
+    {
+     "san": "Ra1",
+     "r": "L"
+    },
+    {
+     "san": "Ra5",
+     "r": "L"
+    },
+    {
+     "san": "Ra6",
+     "r": "L"
+    },
+    {
+     "san": "Rxd2",
+     "r": "L"
+    },
+    {
+     "san": "Rc2",
+     "r": "L"
+    },
+    {
+     "san": "Kf1",
+     "r": "L"
+    },
+    {
+     "san": "Ra3+",
+     "r": "L"
+    },
+    {
+     "san": "Ra4",
+     "r": "L"
+    },
+    {
+     "san": "Kh1",
+     "r": "L"
+    },
+    {
+     "san": "Rb2+",
+     "r": "L"
+    }
+   ],
+   "gap": 0,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173651432046#91",
+   "link": "https://www.chess.com/game/live/173651432046",
+   "me": "w",
+   "sc": "W",
+   "onTime": false,
+   "ply": 91,
+   "moveNo": "46.",
+   "played": "Rxd6+",
+   "fen": "8/3k4/3r3R/2pp4/1b4P1/4PK2/8/3R4 w - - 1 46",
+   "lines": [
+    {
+     "san": "g5",
+     "cp": 464,
+     "line": [
+      "g5",
+      "Bc3",
+      "Rb1",
+      "Bb4",
+      "Ra1",
+      "c4"
+     ]
+    },
+    {
+     "san": "Rxd6+",
+     "cp": 413,
+     "line": [
+      "Rxd6+",
+      "Kxd6",
+      "g5",
+      "Bc3",
+      "Rb1",
+      "Ke7"
+     ]
+    },
+    {
+     "san": "Rh7+",
+     "cp": 306,
+     "line": [
+      "Rh7+",
+      "Kc6",
+      "g5",
+      "Rd8",
+      "Rg1",
+      "Bc3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd6+",
+    "cp": 438,
+    "line": [
+     "Rxd6+",
+     "Kxd6",
+     "g5",
+     "Bc3",
+     "Rb1",
+     "Ke7",
+     "Rb7+",
+     "Kf8"
+    ],
+    "ending": "rook against bishop, pawns level"
+   },
+   "keep": {
+    "san": "g5",
+    "cp": 489,
+    "line": [
+     "g5",
+     "c4",
+     "Ke2",
+     "Ba3",
+     "Rxd6+",
+     "Kxd6",
+     "e4",
+     "Bb2"
+    ],
+    "ending": "rook + rook against rook + bishop, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -2.4,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#59",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 59,
+   "moveNo": "30.",
+   "played": "Rbc1",
+   "fen": "2Rr2k1/3P1np1/p3pp2/1p1p3p/8/P7/5PPP/1R4K1 w - - 2 30",
+   "lines": [
+    {
+     "san": "Re1",
+     "cp": 370,
+     "line": [
+      "Re1",
+      "e5",
+      "f4",
+      "e4",
+      "Rd1",
+      "Kf8"
+     ]
+    },
+    {
+     "san": "Rbc1",
+     "cp": 256,
+     "line": [
+      "Rbc1",
+      "Kf8",
+      "R1c6",
+      "Ke7",
+      "Rxd8",
+      "Nxd8"
+     ]
+    },
+    {
+     "san": "Rxd8+",
+     "cp": 122,
+     "line": [
+      "Rxd8+",
+      "Nxd8",
+      "Rc1",
+      "Kf8",
+      "Rc7",
+      "Ke7"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd8+",
+    "cp": 116,
+    "line": [
+     "Rxd8+",
+     "Nxd8",
+     "Rc1",
+     "Kf8",
+     "Rc7",
+     "Ke7",
+     "Ra7",
+     "Nc6"
+    ],
+    "ending": "rook against knight, you 2 pawns down"
+   },
+   "keep": {
+    "san": "Re1",
+    "cp": 388,
+    "line": [
+     "Re1",
+     "e5",
+     "f4",
+     "e4",
+     "Rd1",
+     "Kf8",
+     "Rxd8+",
+     "Nxd8"
+    ],
+    "ending": "rook + rook against rook + knight, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -20.2,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Re1"
+   ],
+   "gameRight": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#61",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 61,
+   "moveNo": "31.",
+   "played": "f4",
+   "fen": "2Rr1k2/3P1np1/p3pp2/1p1p3p/8/P7/5PPP/2R3K1 w - - 4 31",
+   "lines": [
+    {
+     "san": "R1c6",
+     "cp": 252,
+     "line": [
+      "R1c6",
+      "Ke7",
+      "Rxd8",
+      "Nxd8",
+      "Rxa6",
+      "e5"
+     ]
+    },
+    {
+     "san": "Rxd8+",
+     "cp": 149,
+     "line": [
+      "Rxd8+",
+      "Nxd8",
+      "Rc7",
+      "Ke7",
+      "Ra7",
+      "Nc6"
+     ]
+    },
+    {
+     "san": "f4",
+     "cp": 62,
+     "line": [
+      "f4",
+      "Ke7",
+      "Rxd8",
+      "Nxd8",
+      "Rc7",
+      "e5"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd8+",
+    "cp": 152,
+    "line": [
+     "Rxd8+",
+     "Nxd8",
+     "Rc7",
+     "Ke7",
+     "Ra7",
+     "Nc6",
+     "Rxa6",
+     "Kxd7"
+    ],
+    "ending": "rook against knight, you 2 pawns down"
+   },
+   "keep": {
+    "san": "R1c6",
+    "cp": 264,
+    "line": [
+     "R1c6",
+     "Ke7",
+     "Rxd8",
+     "Nxd8",
+     "Rxa6",
+     "h4",
+     "Kf1",
+     "g5"
+    ],
+    "ending": "rook + rook against rook + knight, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -8.9,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "R1c6"
+   ],
+   "gameRight": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#63",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 63,
+   "moveNo": "32.",
+   "played": "R1c7",
+   "fen": "2Rr4/3Pknp1/p3pp2/1p1p3p/5P2/P7/6PP/2R3K1 w - - 1 32",
+   "lines": [
+    {
+     "san": "Rxd8",
+     "cp": 48,
+     "line": [
+      "Rxd8",
+      "Nxd8",
+      "Rc7",
+      "e5",
+      "fxe5",
+      "fxe5"
+     ]
+    },
+    {
+     "san": "R1c6",
+     "cp": 0,
+     "line": [
+      "R1c6",
+      "Rxd7",
+      "R8c7",
+      "a5",
+      "Rxd7+",
+      "Kxd7"
+     ]
+    },
+    {
+     "san": "R1c7",
+     "cp": 0,
+     "line": [
+      "R1c7",
+      "a5",
+      "Rxd8",
+      "Kxd8",
+      "Ra7",
+      "a4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd8",
+    "cp": 19,
+    "line": [
+     "Rxd8",
+     "Nxd8",
+     "Rc7",
+     "e5",
+     "fxe5",
+     "fxe5",
+     "Ra7",
+     "Ne6"
+    ],
+    "ending": "rook against knight, you 2 pawns down"
+   },
+   "keep": {
+    "san": "R1c7",
+    "cp": 0,
+    "line": [
+     "R1c7",
+     "a5",
+     "Rxd8",
+     "Kxd8",
+     "Ra7",
+     "a4",
+     "Ra8+",
+     "Kxd7"
+    ],
+    "ending": "rook + rook against rook + knight, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 1.7,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#65",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 65,
+   "moveNo": "33.",
+   "played": "Kf2",
+   "fen": "2R5/2Rrknp1/p3pp2/1p1p3p/5P2/P7/6PP/6K1 w - - 0 33",
+   "lines": [
+    {
+     "san": "Rxd7+",
+     "cp": 0,
+     "line": [
+      "Rxd7+",
+      "Kxd7",
+      "Ra8",
+      "Nd6",
+      "Rxa6",
+      "e5"
+     ]
+    },
+    {
+     "san": "Kf2",
+     "cp": -31,
+     "line": [
+      "Kf2",
+      "Nd6",
+      "Rxd7+",
+      "Kxd7",
+      "Ra8",
+      "e5"
+     ]
+    },
+    {
+     "san": "Kf1",
+     "cp": -34,
+     "line": [
+      "Kf1",
+      "e5",
+      "Rxd7+",
+      "Kxd7",
+      "Ra8",
+      "Nd6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd7+",
+    "cp": 25,
+    "line": [
+     "Rxd7+",
+     "Kxd7",
+     "Ra8",
+     "Nd6",
+     "Rxa6",
+     "Nc4",
+     "Kf2",
+     "e5"
+    ],
+    "ending": "rook against knight, you 3 pawns down"
+   },
+   "keep": {
+    "san": "Kf2",
+    "cp": -28,
+    "line": [
+     "Kf2",
+     "e5",
+     "fxe5",
+     "fxe5",
+     "Rxd7+",
+     "Kxd7",
+     "Ra8",
+     "Nd6"
+    ],
+    "ending": "rook + rook against rook + knight, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 4.9,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#67",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 67,
+   "moveNo": "34.",
+   "played": "Ke2",
+   "fen": "2R5/2Rrknp1/p3pp2/1p5p/3p1P2/P7/5KPP/8 w - - 0 34",
+   "lines": [
+    {
+     "san": "Rxd7+",
+     "cp": -17,
+     "line": [
+      "Rxd7+",
+      "Kxd7",
+      "Ra8",
+      "Nd6",
+      "Rxa6",
+      "g5"
+     ]
+    },
+    {
+     "san": "h3",
+     "cp": -60,
+     "line": [
+      "h3",
+      "e5"
+     ]
+    },
+    {
+     "san": "h4",
+     "cp": -64,
+     "line": [
+      "h4",
+      "Nd6",
+      "Rxd7+",
+      "Kxd7",
+      "Ra8",
+      "g6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd7+",
+    "cp": -12,
+    "line": [
+     "Rxd7+",
+     "Kxd7",
+     "Ra8",
+     "Nd6",
+     "Rxa6",
+     "g5",
+     "fxg5",
+     "fxg5"
+    ],
+    "ending": "rook against knight, you 3 pawns down"
+   },
+   "keep": {
+    "san": "h4",
+    "cp": -43,
+    "line": [
+     "h4",
+     "Nd6",
+     "Rxd7+",
+     "Kxd7",
+     "Ra8",
+     "Kc6",
+     "Rxa6+",
+     "Kd5"
+    ],
+    "ending": "rook + rook against rook + knight, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 2.8,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172301517654#69",
+   "link": "https://www.chess.com/game/live/172301517654",
+   "me": "w",
+   "sc": "L",
+   "onTime": false,
+   "ply": 69,
+   "moveNo": "35.",
+   "played": "Rxd7+",
+   "fen": "2R5/2Rrk1p1/p2npp2/1p5p/3p1P2/P7/4K1PP/8 w - - 2 35",
+   "lines": [
+    {
+     "san": "Rxd7+",
+     "cp": -57,
+     "line": [
+      "Rxd7+",
+      "Kxd7",
+      "Rg8",
+      "Ne8",
+      "Rh8",
+      "e5"
+     ]
+    },
+    {
+     "san": "Kd2",
+     "cp": -469,
+     "line": [
+      "Kd2",
+      "Nxc8",
+      "Rxc8",
+      "e5",
+      "Rc6",
+      "Rd6"
+     ]
+    },
+    {
+     "san": "h4",
+     "cp": -473,
+     "line": [
+      "h4",
+      "Nxc8",
+      "Rxc8",
+      "e5",
+      "fxe5",
+      "fxe5"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd7+",
+    "cp": -39,
+    "line": [
+     "Rxd7+",
+     "Kxd7",
+     "Rg8",
+     "Ne8",
+     "Rh8",
+     "e5",
+     "Rxh5",
+     "Ke6"
+    ],
+    "ending": "rook against knight, you 3 pawns down"
+   },
+   "keep": {
+    "san": "Kd3",
+    "cp": -492,
+    "line": [
+     "Kd3",
+     "Nxc8",
+     "Rxc8",
+     "e5",
+     "Rc6",
+     "Rd6",
+     "Rc7+",
+     "Ke6"
+    ],
+    "ending": "rook against rook + knight, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 32.4,
+   "answer": "trade",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rxd7+"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/170087162290#69",
+   "link": "https://www.chess.com/game/live/170087162290",
+   "me": "w",
+   "sc": "W",
+   "onTime": false,
+   "ply": 69,
+   "moveNo": "35.",
+   "played": "Rxh7+",
+   "fen": "7k/1p2p2r/p7/6p1/4p1B1/8/P4K2/7R w - - 0 35",
+   "lines": [
+    {
+     "san": "Rxh7+",
+     "cp": 192,
+     "line": [
+      "Rxh7+",
+      "Kxh7",
+      "Bc8",
+      "a5",
+      "Bxb7",
+      "Kg6"
+     ]
+    },
+    {
+     "san": "Ra1",
+     "cp": 69,
+     "line": [
+      "Ra1",
+      "b5",
+      "Ke3",
+      "Rh4",
+      "Be6",
+      "Rh6"
+     ]
+    },
+    {
+     "san": "Bh5",
+     "cp": 32,
+     "line": [
+      "Bh5",
+      "b5",
+      "Ke3",
+      "Kg7",
+      "Kxe4",
+      "Kf6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxh7+",
+    "cp": 269,
+    "line": [
+     "Rxh7+",
+     "Kxh7",
+     "Bc8",
+     "Kg6",
+     "Ke3",
+     "b6",
+     "Kxe4",
+     "Kf6"
+    ],
+    "ending": "bishop against king, you 4 pawns down"
+   },
+   "keep": {
+    "san": "Ra1",
+    "cp": 57,
+    "line": [
+     "Ra1",
+     "b5",
+     "Ke3",
+     "Kg7",
+     "Kxe4",
+     "Rh2",
+     "Kf5",
+     "Rg2"
+    ],
+    "ending": "rook + bishop against rook, you 4 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 17.7,
+   "answer": "trade",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rxh7+"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/168614137896#87",
+   "link": "https://www.chess.com/game/live/168614137896",
+   "me": "w",
+   "sc": "W",
+   "onTime": false,
+   "ply": 87,
+   "moveNo": "44.",
+   "played": "Rxe7+",
+   "fen": "8/p3rk2/1p1R4/5P1p/6n1/1P6/P3R1K1/8 w - - 2 44",
+   "lines": [
+    {
+     "san": "Rxe7+",
+     "cp": 521,
+     "line": [
+      "Rxe7+",
+      "Kxe7",
+      "Re6+",
+      "Kf7",
+      "Kg3",
+      "Nf6"
+     ]
+    },
+    {
+     "san": "Kf3",
+     "cp": 461,
+     "line": [
+      "Kf3",
+      "Ne5+",
+      "Kg3",
+      "h4+",
+      "Kh3",
+      "b5"
+     ]
+    },
+    {
+     "san": "Ree6",
+     "cp": 396,
+     "line": [
+      "Ree6",
+      "Ne3+",
+      "Kf3",
+      "Rxe6",
+      "fxe6+",
+      "Ke7"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe7+",
+    "cp": 556,
+    "line": [
+     "Rxe7+",
+     "Kxe7",
+     "Re6+",
+     "Kf7",
+     "Kg3",
+     "Nf6",
+     "Kh4",
+     "Nd5"
+    ],
+    "ending": "rook against knight, pawns level"
+   },
+   "keep": {
+    "san": "Kf3",
+    "cp": 485,
+    "line": [
+     "Kf3",
+     "Ne5+",
+     "Kg3",
+     "Kg8",
+     "f6",
+     "Rd7",
+     "Rxd7",
+     "Nxd7"
+    ],
+    "ending": "rook + rook against rook + knight, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 2.9,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/165302773212#79",
+   "link": "https://www.chess.com/game/live/165302773212",
+   "me": "w",
+   "sc": "W",
+   "onTime": false,
+   "ply": 79,
+   "moveNo": "40.",
+   "played": "Nf4",
+   "fen": "8/p5p1/1p3k1p/3R2rP/2P5/2KN4/P7/8 w - - 1 40",
+   "lines": [
+    {
+     "san": "a4",
+     "cp": 387,
+     "line": [
+      "a4",
+      "g6",
+      "Rd6+",
+      "Kf5",
+      "hxg6",
+      "Rxg6"
+     ]
+    },
+    {
+     "san": "Kb4",
+     "cp": 347,
+     "line": [
+      "Kb4",
+      "g6",
+      "hxg6",
+      "Rxg6",
+      "a4",
+      "Rg3"
+     ]
+    },
+    {
+     "san": "a3",
+     "cp": 341,
+     "line": [
+      "a3",
+      "g6",
+      "hxg6",
+      "Rxg6",
+      "a4",
+      "Rg7"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxg5",
+    "cp": 4,
+    "line": [
+     "Rxg5",
+     "Kxg5",
+     "a4",
+     "Kxh5",
+     "Ne5",
+     "Kh4",
+     "a5",
+     "h5"
+    ],
+    "ending": "knight against king, you a pawn down"
+   },
+   "keep": {
+    "san": "a4",
+    "cp": 384,
+    "line": [
+     "a4",
+     "Ke6",
+     "Nf4+",
+     "Ke7",
+     "Kb4",
+     "Rg4",
+     "Ng6+",
+     "Kf6"
+    ],
+    "ending": "rook + knight against rook, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -30.1,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "a4",
+    "Kb4",
+    "a3"
+   ],
+   "gameRight": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/165302773212#81",
+   "link": "https://www.chess.com/game/live/165302773212",
+   "me": "w",
+   "sc": "W",
+   "onTime": false,
+   "ply": 81,
+   "moveNo": "41.",
+   "played": "Kd4",
+   "fen": "8/p3k1p1/1p5p/3R2rP/2P2N2/2K5/P7/8 w - - 3 41",
+   "lines": [
+    {
+     "san": "a4",
+     "cp": 362,
+     "line": [
+      "a4",
+      "Rg4",
+      "Ng6+",
+      "Kf6",
+      "Ne5",
+      "Rg5"
+     ]
+    },
+    {
+     "san": "Kd4",
+     "cp": 347,
+     "line": [
+      "Kd4",
+      "Rg3",
+      "Re5+",
+      "Kd7",
+      "Nd5",
+      "Rg4+"
+     ]
+    },
+    {
+     "san": "Kb4",
+     "cp": 339,
+     "line": [
+      "Kb4",
+      "Rg1",
+      "Nd3",
+      "Ra1",
+      "a3",
+      "Kf6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxg5",
+    "cp": 381,
+    "line": [
+     "Rxg5",
+     "hxg5",
+     "Nd5+",
+     "Ke6",
+     "Nc7+",
+     "Kf7",
+     "Kd3",
+     "g6"
+    ],
+    "ending": "knight against king, you a pawn down"
+   },
+   "keep": {
+    "san": "a4",
+    "cp": 393,
+    "line": [
+     "a4",
+     "Rg4",
+     "Ng6+",
+     "Kf6",
+     "a5",
+     "Rg5",
+     "axb6",
+     "axb6"
+    ],
+    "ending": "rook + knight against rook, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -0.7,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/165302773212#131",
+   "link": "https://www.chess.com/game/live/165302773212",
+   "me": "w",
+   "sc": "W",
+   "onTime": false,
+   "ply": 131,
+   "moveNo": "66.",
+   "played": "Nxc8",
+   "fen": "2r5/3k4/1KRN4/8/8/7p/8/8 w - - 0 66",
+   "lines": [
+    {
+     "san": "Nxc8",
+     "cp": 3341,
+     "line": [
+      "Nxc8",
+      "Kd8",
+      "Rc1",
+      "h2",
+      "Nd6",
+      "Ke7"
+     ]
+    },
+    {
+     "san": "Rxc8",
+     "cp": 501,
+     "line": [
+      "Rxc8",
+      "Kxd6",
+      "Rh8",
+      "Ke5",
+      "Rxh3",
+      "Kf5"
+     ]
+    },
+    {
+     "san": "Rc5",
+     "cp": -425,
+     "line": [
+      "Rc5",
+      "Rxc5",
+      "Kxc5",
+      "h2",
+      "Ne4",
+      "h1=Q"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc8",
+    "cp": 490,
+    "line": [
+     "Rxc8",
+     "Kxd6",
+     "Rh8",
+     "Kd5",
+     "Rxh3",
+     "Kd4",
+     "Kb5",
+     "Ke5"
+    ],
+    "tb": "W",
+    "ending": "rook against king, you a pawn down"
+   },
+   "keep": {
+    "san": "Nxc8",
+    "cp": 3234,
+    "line": [
+     "Nxc8",
+     "Kd8",
+     "Rc1",
+     "Kd7",
+     "Na7",
+     "Ke7",
+     "Rh1",
+     "Kd6"
+    ],
+    "tb": "W",
+    "ending": "rook + knight against king, you a pawn down"
+   },
+   "check": "tablebase",
+   "tbMoves": [
+    {
+     "san": "Nxc8",
+     "r": "W"
+    },
+    {
+     "san": "Rxc8",
+     "r": "W"
+    },
+    {
+     "san": "Rc5",
+     "r": "L"
+    },
+    {
+     "san": "Rc4",
+     "r": "L"
+    },
+    {
+     "san": "Ne4",
+     "r": "L"
+    },
+    {
+     "san": "Nf5",
+     "r": "L"
+    },
+    {
+     "san": "Rc3",
+     "r": "L"
+    },
+    {
+     "san": "Ka5",
+     "r": "L"
+    },
+    {
+     "san": "Kb5",
+     "r": "L"
+    },
+    {
+     "san": "Nc4",
+     "r": "L"
+    },
+    {
+     "san": "Nf7",
+     "r": "L"
+    },
+    {
+     "san": "Rc2",
+     "r": "L"
+    },
+    {
+     "san": "Rc7+",
+     "r": "L"
+    },
+    {
+     "san": "Kb7",
+     "r": "L"
+    },
+    {
+     "san": "Nb7",
+     "r": "L"
+    },
+    {
+     "san": "Rc1",
+     "r": "L"
+    },
+    {
+     "san": "Nb5",
+     "r": "L"
+    },
+    {
+     "san": "Ne8",
+     "r": "L"
+    },
+    {
+     "san": "Kc5",
+     "r": "L"
+    },
+    {
+     "san": "Ka7",
+     "r": "L"
+    },
+    {
+     "san": "Ka6",
+     "r": "L"
+    }
+   ],
+   "gap": -13.7,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/185032285340#72",
+   "link": "https://www.chess.com/game/live/185032285340",
+   "me": "b",
+   "sc": "W",
+   "onTime": false,
+   "ply": 72,
+   "moveNo": "36...",
+   "played": "Rxd3+",
+   "fen": "1k4r1/pp6/5p1p/3PpP2/1P2P1PP/1PrRK3/4B3/8 b - - 2 36",
+   "lines": [
+    {
+     "san": "Rxd3+",
+     "cp": 134,
+     "line": [
+      "Rxd3+",
+      "Kxd3",
+      "Kc7",
+      "Kd2",
+      "Kd6",
+      "Ke1"
+     ]
+    },
+    {
+     "san": "Rc1",
+     "cp": 106,
+     "line": [
+      "Rc1",
+      "Kf3",
+      "Kc7",
+      "d6+",
+      "Kd8",
+      "Kg3"
+     ]
+    },
+    {
+     "san": "Rgc8",
+     "cp": 75,
+     "line": [
+      "Rgc8",
+      "g5",
+      "hxg5",
+      "hxg5",
+      "Rxd3+",
+      "Bxd3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd3+",
+    "cp": 141,
+    "line": [
+     "Rxd3+",
+     "Kxd3",
+     "Kc7",
+     "Ke3",
+     "a6",
+     "Kf3",
+     "Kd6",
+     "Bf1"
+    ],
+    "ending": "rook against bishop, you 2 pawns down"
+   },
+   "keep": {
+    "san": "Rc1",
+    "cp": 105,
+    "line": [
+     "Rc1",
+     "Kf3",
+     "Kc8",
+     "d6",
+     "Kd8",
+     "Kg3",
+     "a6",
+     "d7"
+    ],
+    "ending": "rook + rook against rook + bishop, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 3.1,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174348894664#88",
+   "link": "https://www.chess.com/game/live/174348894664",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 88,
+   "moveNo": "44...",
+   "played": "Rxd6",
+   "fen": "8/3P4/3R4/4kNp1/4PnK1/3r4/5P2/8 b - - 2 44",
+   "lines": [
+    {
+     "san": "Rxd6",
+     "cp": -737,
+     "line": [
+      "Rxd6",
+      "Nxd6",
+      "Kd4",
+      "d8=R",
+      "Ng2",
+      "Kxg5"
+     ]
+    },
+    {
+     "san": "Nh3",
+     "cp": -3402,
+     "line": [
+      "Nh3",
+      "d8=Q",
+      "Nxf2+",
+      "Kh5",
+      "g4",
+      "Qf6+"
+     ]
+    },
+    {
+     "san": "Ne6",
+     "cp": -3482,
+     "line": [
+      "Ne6",
+      "Rxd3",
+      "Nd8",
+      "Kxg5",
+      "Kxe4",
+      "Re3+"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd6",
+    "cp": -3548,
+    "line": [
+     "Rxd6",
+     "Nxd6",
+     "Ne6",
+     "Nf7+",
+     "Kf6",
+     "d8=Q+",
+     "Kxf7",
+     "Qd7+"
+    ],
+    "ending": "knight ending, you 2 pawns down"
+   },
+   "keep": {
+    "san": "Ne6",
+    "cp": -9985,
+    "line": [
+     "Ne6",
+     "Rxd3",
+     "Nd8",
+     "Rd6",
+     "Kxe4",
+     "Rd4+",
+     "Ke5",
+     "Kxg5"
+    ],
+    "ending": "knight against rook + knight, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 0,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174415794034#68",
+   "link": "https://www.chess.com/game/live/174415794034",
+   "me": "b",
+   "sc": "W",
+   "onTime": false,
+   "ply": 68,
+   "moveNo": "34...",
+   "played": "Rc2",
+   "fen": "5k2/5p2/7p/p1rR4/Kp2Pp2/1P3B2/P4b1P/8 b - - 1 34",
+   "lines": [
+    {
+     "san": "Rc2",
+     "cp": 10,
+     "line": [
+      "Rc2",
+      "Kxa5",
+      "Be1",
+      "Rf5",
+      "Ke7",
+      "Kb5"
+     ]
+    },
+    {
+     "san": "Kg7",
+     "cp": 1,
+     "line": [
+      "Kg7",
+      "Rxc5",
+      "Bxc5",
+      "Kxa5",
+      "Kf6",
+      "Kb5"
+     ]
+    },
+    {
+     "san": "Ke7",
+     "cp": 1,
+     "line": [
+      "Ke7",
+      "Rxc5",
+      "Bxc5",
+      "Kxa5",
+      "Ke6",
+      "Kb5"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd5",
+    "cp": 0,
+    "line": [
+     "Rxd5",
+     "exd5",
+     "Ke7",
+     "Kxa5",
+     "Be1",
+     "Kb5",
+     "Kd6",
+     "Kc4"
+    ],
+    "ending": "opposite bishops, no rooks, you a pawn up"
+   },
+   "keep": {
+    "san": "Rc2",
+    "cp": 13,
+    "line": [
+     "Rc2",
+     "Kxa5",
+     "Be1",
+     "Rf5",
+     "Ke7",
+     "Kb5",
+     "Rxh2",
+     "Rxf4"
+    ],
+    "ending": "rook + bishop each, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -1.2,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/174463494580#78",
+   "link": "https://www.chess.com/game/live/174463494580",
+   "me": "b",
+   "sc": "W",
+   "onTime": false,
+   "ply": 78,
+   "moveNo": "39...",
+   "played": "Rd2+",
+   "fen": "8/k1p5/p6p/1p4b1/8/1B1r1R1P/P4KP1/8 b - - 7 39",
+   "lines": [
+    {
+     "san": "Rd2+",
+     "cp": 361,
+     "line": [
+      "Rd2+",
+      "Kg3",
+      "c5",
+      "Rf7+",
+      "Kb6",
+      "h4"
+     ]
+    },
+    {
+     "san": "Rd6",
+     "cp": 251,
+     "line": [
+      "Rd6",
+      "Rf5"
+     ]
+    },
+    {
+     "san": "Rd8",
+     "cp": 244,
+     "line": [
+      "Rd8",
+      "Rf5",
+      "Kb6",
+      "g3",
+      "c5",
+      "h4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxf3+",
+    "cp": 95,
+    "line": [
+     "Rxf3+",
+     "Kxf3",
+     "c5",
+     "Bf7",
+     "c4",
+     "Ke2",
+     "Kb6",
+     "Kd1"
+    ],
+    "ending": "opposite bishops, no rooks, you a pawn up"
+   },
+   "keep": {
+    "san": "Rd2+",
+    "cp": 357,
+    "line": [
+     "Rd2+",
+     "Ke1",
+     "Rxg2",
+     "Rc3",
+     "Bf4",
+     "Rf3",
+     "Be5",
+     "Rf5"
+    ],
+    "ending": "rook + bishop each, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -20.2,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rd2+"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184036031604#72",
+   "link": "https://www.chess.com/game/live/184036031604",
+   "me": "b",
+   "sc": "L",
+   "onTime": true,
+   "ply": 72,
+   "moveNo": "36...",
+   "played": "Rxe2",
+   "fen": "6k1/1pp3p1/p2p3p/2PP4/2n1N3/P5PP/1r2R3/5K2 b - - 6 36",
+   "lines": [
+    {
+     "san": "Rb3",
+     "cp": 292,
+     "line": [
+      "Rb3",
+      "a4",
+      "Rd3",
+      "cxd6",
+      "cxd6",
+      "g4"
+     ]
+    },
+    {
+     "san": "Rb1+",
+     "cp": 262,
+     "line": [
+      "Rb1+",
+      "Kf2",
+      "dxc5",
+      "Nxc5",
+      "Rb5",
+      "Ne6"
+     ]
+    },
+    {
+     "san": "Rb5",
+     "cp": 240,
+     "line": [
+      "Rb5",
+      "a4",
+      "Rb4",
+      "cxd6",
+      "cxd6",
+      "g4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe2",
+    "cp": 150,
+    "line": [
+     "Rxe2",
+     "Kxe2",
+     "Kf7",
+     "Kd3",
+     "Ne5+",
+     "Kc3",
+     "Ke7",
+     "cxd6+"
+    ],
+    "ending": "knight ending, you a pawn up"
+   },
+   "keep": {
+    "san": "Rb3",
+    "cp": 286,
+    "line": [
+     "Rb3",
+     "a4",
+     "Rd3",
+     "Rc2",
+     "Rd4",
+     "cxd6",
+     "cxd6",
+     "Ke2"
+    ],
+    "ending": "rook + knight each, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -10.7,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rb3",
+    "Rb1+"
+   ],
+   "gameRight": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184038678458#82",
+   "link": "https://www.chess.com/game/live/184038678458",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 82,
+   "moveNo": "41...",
+   "played": "Rg8",
+   "fen": "7r/7R/1kp5/2n1pB2/4Pp1P/1p3P2/1PP5/2K5 b - - 5 41",
+   "lines": [
+    {
+     "san": "Rg8",
+     "cp": 5,
+     "line": [
+      "Rg8",
+      "Bg4",
+      "Nxe4",
+      "Rh5",
+      "Nf6",
+      "Rxe5"
+     ]
+    },
+    {
+     "san": "Ra8",
+     "cp": -30,
+     "line": [
+      "Ra8",
+      "h5",
+      "Ra1+",
+      "Kd2",
+      "Rb1",
+      "cxb3"
+     ]
+    },
+    {
+     "san": "Rb8",
+     "cp": -127,
+     "line": [
+      "Rb8",
+      "h5",
+      "Rg8",
+      "Bg4",
+      "Nxe4",
+      "h6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxh7",
+    "cp": -318,
+    "line": [
+     "Rxh7",
+     "Bxh7",
+     "Kc7",
+     "Bg8",
+     "Kd7",
+     "cxb3",
+     "Ne6",
+     "h5"
+    ],
+    "ending": "knight against bishop, you a pawn down"
+   },
+   "keep": {
+    "san": "Rg8",
+    "cp": 3,
+    "line": [
+     "Rg8",
+     "Bg4",
+     "Nxe4",
+     "Re7",
+     "Nf6",
+     "Rxe5",
+     "Nxg4",
+     "fxg4"
+    ],
+    "ending": "rook + knight against rook + bishop, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -26.6,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rg8"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/184038678458#118",
+   "link": "https://www.chess.com/game/live/184038678458",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 118,
+   "moveNo": "59...",
+   "played": "Rxc6",
+   "fen": "8/8/2R4P/1kr5/4PpB1/3K1P2/8/8 b - - 0 59",
+   "lines": [
+    {
+     "san": "Kxc6",
+     "cp": -609,
+     "line": [
+      "Kxc6",
+      "h7",
+      "Ra5",
+      "h8=R",
+      "Ra4",
+      "Rh6+"
+     ]
+    },
+    {
+     "san": "Re5",
+     "cp": -771,
+     "line": [
+      "Re5",
+      "Rd6",
+      "Kb4",
+      "h7",
+      "Re8",
+      "Kd4"
+     ]
+    },
+    {
+     "san": "Rg5",
+     "cp": -816,
+     "line": [
+      "Rg5",
+      "Rd6",
+      "Rg8",
+      "e5",
+      "Rb8",
+      "Ke4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc6",
+    "cp": -9988,
+    "line": [
+     "Rxc6",
+     "Bd7",
+     "Kc5",
+     "Bxc6",
+     "Kxc6",
+     "h7",
+     "Kd6",
+     "h8=Q"
+    ],
+    "ending": "rook against bishop, you 2 pawns down"
+   },
+   "keep": {
+    "san": "Kxc6",
+    "cp": -639,
+    "line": [
+     "Kxc6",
+     "h7",
+     "Rc1",
+     "h8=R",
+     "Rd1+",
+     "Kc4",
+     "Rd2",
+     "Rh6+"
+    ],
+    "ending": "rook against bishop, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -8.3,
+   "answer": "keep",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184042120390#46",
+   "link": "https://www.chess.com/game/live/184042120390",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 46,
+   "moveNo": "23...",
+   "played": "Re7",
+   "fen": "6k1/pbp3pp/1p6/8/2PR4/5P2/PP2rR1P/6K1 b - - 2 23",
+   "lines": [
+    {
+     "san": "Re7",
+     "cp": -378,
+     "line": [
+      "Re7",
+      "b3",
+      "a5",
+      "Rf1",
+      "g5",
+      "Kf2"
+     ]
+    },
+    {
+     "san": "Re1+",
+     "cp": -439,
+     "line": [
+      "Re1+",
+      "Rf1",
+      "Re7",
+      "Rd8+",
+      "Kf7",
+      "Kf2"
+     ]
+    },
+    {
+     "san": "Re5",
+     "cp": -457,
+     "line": [
+      "Re5",
+      "Rd7",
+      "Rc5",
+      "b3",
+      "Kf8",
+      "Rg2"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxf2",
+    "cp": -537,
+    "line": [
+     "Rxf2",
+     "Kxf2",
+     "Bxf3",
+     "Kxf3",
+     "h6",
+     "Rd8+",
+     "Kh7",
+     "Rd7"
+    ],
+    "ending": "bishop against rook, pawns level"
+   },
+   "keep": {
+    "san": "Re7",
+    "cp": -377,
+    "line": [
+     "Re7",
+     "Rd3",
+     "Bc6",
+     "b4",
+     "g5",
+     "b5",
+     "Bd7",
+     "Ra3"
+    ],
+    "ending": "rook + bishop against rook + rook, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -7.8,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184042120390#52",
+   "link": "https://www.chess.com/game/live/184042120390",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 52,
+   "moveNo": "26...",
+   "played": "c6",
+   "fen": "8/p1pRrkpp/1p6/8/2P5/5b2/PP1R3P/6K1 b - - 3 26",
+   "lines": [
+    {
+     "san": "Bg4",
+     "cp": -298,
+     "line": [
+      "Bg4",
+      "Rxe7+",
+      "Kxe7",
+      "Rg2",
+      "h5",
+      "c5"
+     ]
+    },
+    {
+     "san": "Bc6",
+     "cp": -311,
+     "line": [
+      "Bc6",
+      "Rxe7+",
+      "Kxe7",
+      "c5",
+      "Bd7",
+      "cxb6"
+     ]
+    },
+    {
+     "san": "a5",
+     "cp": -311,
+     "line": [
+      "a5",
+      "Rxe7+",
+      "Kxe7",
+      "c5",
+      "b5",
+      "Kf2"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd7",
+    "cp": -526,
+    "line": [
+     "Rxd7",
+     "Rxd7+",
+     "Kf6",
+     "Rxc7",
+     "a5",
+     "Kf2",
+     "Be4",
+     "Ke3"
+    ],
+    "ending": "bishop against rook, you a pawn up"
+   },
+   "keep": {
+    "san": "Bc6",
+    "cp": -300,
+    "line": [
+     "Bc6",
+     "Rxe7+",
+     "Kxe7",
+     "c5",
+     "b5",
+     "b4",
+     "a6",
+     "Kf2"
+    ],
+    "ending": "bishop against rook + rook, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -12.3,
+   "answer": "keep",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184042120390#54",
+   "link": "https://www.chess.com/game/live/184042120390",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 54,
+   "moveNo": "27...",
+   "played": "Ke6",
+   "fen": "8/p2Rrkpp/1pp5/8/1PP5/5b2/P2R3P/6K1 b - b3 0 27",
+   "lines": [
+    {
+     "san": "Bg4",
+     "cp": -342,
+     "line": [
+      "Bg4",
+      "Rxe7+",
+      "Kxe7",
+      "c5",
+      "b5",
+      "Rd6"
+     ]
+    },
+    {
+     "san": "a6",
+     "cp": -379,
+     "line": [
+      "a6",
+      "Rxe7+",
+      "Kxe7",
+      "Kf2",
+      "Bg4",
+      "c5"
+     ]
+    },
+    {
+     "san": "c5",
+     "cp": -406,
+     "line": [
+      "c5",
+      "bxc5",
+      "bxc5",
+      "R2d3",
+      "Bb7",
+      "Rxe7+"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd7",
+    "cp": -501,
+    "line": [
+     "Rxd7",
+     "Rxd7+",
+     "Ke6",
+     "Rxa7",
+     "Be2",
+     "Rxg7",
+     "Bxc4",
+     "a4"
+    ],
+    "ending": "bishop against rook, you a pawn up"
+   },
+   "keep": {
+    "san": "Bg4",
+    "cp": -378,
+    "line": [
+     "Bg4",
+     "Rxe7+",
+     "Kxe7",
+     "Rd3",
+     "a6",
+     "c5",
+     "bxc5",
+     "bxc5"
+    ],
+    "ending": "bishop against rook + rook, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -6.3,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184042120390#60",
+   "link": "https://www.chess.com/game/live/184042120390",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 60,
+   "moveNo": "30...",
+   "played": "Rxe3",
+   "fen": "8/p3rkpp/1pp5/7b/1PP5/4R3/P2R1K1P/8 b - - 6 30",
+   "lines": [
+    {
+     "san": "Rc7",
+     "cp": -322,
+     "line": [
+      "Rc7",
+      "c5",
+      "Bg6",
+      "Rd6",
+      "Bb1",
+      "cxb6"
+     ]
+    },
+    {
+     "san": "Rb7",
+     "cp": -339,
+     "line": [
+      "Rb7",
+      "Rd6",
+      "Rc7",
+      "c5",
+      "Bg6",
+      "cxb6"
+     ]
+    },
+    {
+     "san": "Bg6",
+     "cp": -376,
+     "line": [
+      "Bg6",
+      "Rxe7+",
+      "Kxe7",
+      "Ke3",
+      "Bf7",
+      "Kd4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe3",
+    "cp": -444,
+    "line": [
+     "Rxe3",
+     "Kxe3",
+     "Ke8",
+     "Rd3",
+     "Bf7",
+     "Ra3",
+     "Bxc4",
+     "Rxa7"
+    ],
+    "ending": "bishop against rook, you a pawn up"
+   },
+   "keep": {
+    "san": "Rc7",
+    "cp": -317,
+    "line": [
+     "Rc7",
+     "c5",
+     "Bg6",
+     "Rd6",
+     "bxc5",
+     "bxc5",
+     "Bf5",
+     "Rf3"
+    ],
+    "ending": "rook + bishop against rook + rook, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -7.4,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184226479128#86",
+   "link": "https://www.chess.com/game/live/184226479128",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 86,
+   "moveNo": "43...",
+   "played": "h2+",
+   "fen": "4N3/2P2k2/2R5/3Pp3/4Pb2/2r4p/5P2/6K1 b - - 3 43",
+   "lines": [
+    {
+     "san": "h2+",
+     "cp": -682,
+     "line": [
+      "h2+",
+      "Kh1",
+      "Rd3",
+      "Rf6+",
+      "Ke7",
+      "Rxf4"
+     ]
+    },
+    {
+     "san": "Rc1+",
+     "cp": -691,
+     "line": [
+      "Rc1+",
+      "Rxc1",
+      "Bxc1",
+      "d6",
+      "Ba3",
+      "d7"
+     ]
+    },
+    {
+     "san": "Rd3",
+     "cp": -692,
+     "line": [
+      "Rd3",
+      "Rf6+",
+      "Ke7",
+      "Rxf4",
+      "Rc3",
+      "Rh4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc6",
+    "cp": -9992,
+    "line": [
+     "Rxc6",
+     "dxc6",
+     "Bd2",
+     "c8=Q",
+     "h2+",
+     "Kh1",
+     "Bg5",
+     "c7"
+    ],
+    "ending": "bishop against knight, you 2 pawns down"
+   },
+   "keep": {
+    "san": "h2+",
+    "cp": -653,
+    "line": [
+     "h2+",
+     "Kh1",
+     "Ra3",
+     "Rf6+",
+     "Kg8",
+     "Rxf4",
+     "exf4",
+     "c8=Q"
+    ],
+    "ending": "rook + bishop against rook + knight, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -7.9,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184226479128#88",
+   "link": "https://www.chess.com/game/live/184226479128",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 88,
+   "moveNo": "44...",
+   "played": "Rh3",
+   "fen": "4N3/2P2k2/2R5/3Pp3/4Pb2/2r5/5PKp/8 b - - 1 44",
+   "lines": [
+    {
+     "san": "Rh3",
+     "cp": -606,
+     "line": [
+      "Rh3",
+      "Nd6+",
+      "Kg6",
+      "Kh1",
+      "Rd3",
+      "Nf5+"
+     ]
+    },
+    {
+     "san": "Rc1",
+     "cp": -660,
+     "line": [
+      "Rc1",
+      "Rxc1",
+      "Bxc1",
+      "d6",
+      "Kf8",
+      "c8=Q"
+     ]
+    },
+    {
+     "san": "Bh6",
+     "cp": -1065,
+     "line": [
+      "Bh6",
+      "Rxc3",
+      "Bd2",
+      "Rf3+",
+      "Kg6",
+      "c8=R"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc6",
+    "cp": -9992,
+    "line": [
+     "Rxc6",
+     "dxc6",
+     "Bd2",
+     "c8=Q",
+     "Bg5",
+     "c7",
+     "Bf6",
+     "Qg4"
+    ],
+    "ending": "bishop against knight, you 2 pawns down"
+   },
+   "keep": {
+    "san": "Rh3",
+    "cp": -774,
+    "line": [
+     "Rh3",
+     "Kh1",
+     "Rb3",
+     "Rf6+",
+     "Kg8",
+     "Rxf4",
+     "exf4",
+     "c8=Q"
+    ],
+    "ending": "rook + bishop against rook + knight, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -5.1,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184229322616#86",
+   "link": "https://www.chess.com/game/live/184229322616",
+   "me": "b",
+   "sc": "W",
+   "onTime": true,
+   "ply": 86,
+   "moveNo": "43...",
+   "played": "Rxc4",
+   "fen": "5k2/8/1p2Pp2/p4P2/2RrNK2/8/1P6/8 b - - 0 43",
+   "lines": [
+    {
+     "san": "Rxc4",
+     "cp": 433,
+     "line": [
+      "Rxc4",
+      "Ke3",
+      "Ke7",
+      "Kd3",
+      "b5",
+      "b3"
+     ]
+    },
+    {
+     "san": "Rd1",
+     "cp": -845,
+     "line": [
+      "Rd1",
+      "Rc7",
+      "Rf1+",
+      "Ke3",
+      "Re1+",
+      "Kf3"
+     ]
+    },
+    {
+     "san": "Rd8",
+     "cp": -800,
+     "line": [
+      "Rd8",
+      "Rc7",
+      "Rd4",
+      "Ke3",
+      "Rxe4+",
+      "Kxe4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc4",
+    "cp": 480,
+    "line": [
+     "Rxc4",
+     "b3",
+     "Rb4",
+     "Ke3",
+     "Rxb3+",
+     "Kd2",
+     "Rb5",
+     "Nxf6"
+    ],
+    "ending": "rook against knight, pawns level"
+   },
+   "keep": {
+    "san": "Rd1",
+    "cp": -839,
+    "line": [
+     "Rd1",
+     "Nxf6",
+     "Re1",
+     "Rc7",
+     "Rf1+",
+     "Ke5",
+     "Re1+",
+     "Kd6"
+    ],
+    "ending": "rook against rook + knight, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 81.1,
+   "answer": "trade",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/184627704950#62",
+   "link": "https://www.chess.com/game/live/184627704950",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 62,
+   "moveNo": "31...",
+   "played": "Rxc2",
+   "fen": "1k6/ppr5/4p3/7p/3pP2P/3P2P1/P1R1BPK1/8 b - - 0 31",
+   "lines": [
+    {
+     "san": "Rxc2",
+     "cp": -85,
+     "line": [
+      "Rxc2",
+      "Bxh5",
+      "Kc7",
+      "Bd1",
+      "Rc1",
+      "h5"
+     ]
+    },
+    {
+     "san": "a5",
+     "cp": -573,
+     "line": [
+      "a5",
+      "Rb2",
+      "Rc3",
+      "Rb1",
+      "Ra3",
+      "Bxh5"
+     ]
+    },
+    {
+     "san": "b5",
+     "cp": -571,
+     "line": [
+      "b5",
+      "Rb2",
+      "Rc5",
+      "Rb1",
+      "a5",
+      "Bd1"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc2",
+    "cp": -108,
+    "line": [
+     "Rxc2",
+     "Bxh5",
+     "Kc7",
+     "Bd1",
+     "Rc1",
+     "h5",
+     "Kd8",
+     "h6"
+    ],
+    "ending": "rook against bishop, you 2 pawns down"
+   },
+   "keep": {
+    "san": "a5",
+    "cp": -573,
+    "line": [
+     "a5",
+     "Rb2",
+     "Rc5",
+     "Bd1",
+     "Kc7",
+     "e5",
+     "b5",
+     "Bxh5"
+    ],
+    "ending": "rook against rook + bishop, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 29.4,
+   "answer": "trade",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172667337354#52",
+   "link": "https://www.chess.com/game/live/172667337354",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 52,
+   "moveNo": "26...",
+   "played": "Rf8",
+   "fen": "3r4/ppk5/2p1p3/2p4p/5P2/5N2/PPK3PP/3R4 b - - 1 26",
+   "lines": [
+    {
+     "san": "Rxd1",
+     "cp": -483,
+     "line": [
+      "Rxd1",
+      "Kxd1",
+      "Kd6",
+      "Kd2",
+      "c4",
+      "Ne5"
+     ]
+    },
+    {
+     "san": "e5",
+     "cp": -531,
+     "line": [
+      "e5",
+      "Rxd8",
+      "Kxd8",
+      "Nxe5",
+      "Ke7",
+      "Nc4"
+     ]
+    },
+    {
+     "san": "Rf8",
+     "cp": -535,
+     "line": [
+      "Rf8",
+      "g3",
+      "h4",
+      "Nxh4",
+      "e5",
+      "Ng6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd1",
+    "cp": -493,
+    "line": [
+     "Rxd1",
+     "Kxd1",
+     "Kd6",
+     "Ne5",
+     "b5",
+     "Kd2",
+     "c4",
+     "g4"
+    ],
+    "ending": "king against knight, you a pawn up"
+   },
+   "keep": {
+    "san": "e5",
+    "cp": -539,
+    "line": [
+     "e5",
+     "Rxd8",
+     "Kxd8",
+     "Nxe5",
+     "Ke7",
+     "Kd3",
+     "Ke6",
+     "Ke4"
+    ],
+    "ending": "king against rook + knight, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 1.9,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172893827852#74",
+   "link": "https://www.chess.com/game/live/172893827852",
+   "me": "b",
+   "sc": "W",
+   "onTime": true,
+   "ply": 74,
+   "moveNo": "37...",
+   "played": "Rxg4",
+   "fen": "4r3/p4k2/3B2pp/1P1KP3/1Pr3R1/7P/6P1/8 b - - 1 37",
+   "lines": [
+    {
+     "san": "Rxg4",
+     "cp": -253,
+     "line": [
+      "Rxg4",
+      "hxg4",
+      "Rc8",
+      "Bc5",
+      "Rc7",
+      "g5"
+     ]
+    },
+    {
+     "san": "Rc2",
+     "cp": -306,
+     "line": [
+      "Rc2",
+      "Rf4+",
+      "Kg8",
+      "Rf3",
+      "Rec8",
+      "Ke6"
+     ]
+    },
+    {
+     "san": "Rc1",
+     "cp": -359,
+     "line": [
+      "Rc1",
+      "Rf4+",
+      "Kg8",
+      "Rf3",
+      "Rec8",
+      "Ke6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxg4",
+    "cp": -344,
+    "line": [
+     "Rxg4",
+     "hxg4",
+     "Rc8",
+     "Bc5",
+     "Rc7",
+     "Kd6",
+     "Re7",
+     "g5"
+    ],
+    "ending": "rook against bishop, you 2 pawns down"
+   },
+   "keep": {
+    "san": "Rc2",
+    "cp": -287,
+    "line": [
+     "Rc2",
+     "Rg3",
+     "Rec8",
+     "Rf3+",
+     "Kg8",
+     "Ke6",
+     "Rd2",
+     "Ra3"
+    ],
+    "ending": "rook + rook against rook + bishop, you 2 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -3.8,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172905875962#104",
+   "link": "https://www.chess.com/game/live/172905875962",
+   "me": "b",
+   "sc": "W",
+   "onTime": false,
+   "ply": 104,
+   "moveNo": "52...",
+   "played": "Rd2+",
+   "fen": "8/8/4p2p/4k1p1/1p1pP1P1/1p1b1P1P/1P3KN1/3rR3 b - - 1 52",
+   "lines": [
+    {
+     "san": "Rd2+",
+     "cp": 514,
+     "line": [
+      "Rd2+",
+      "Kg3",
+      "Rxb2",
+      "f4+",
+      "gxf4+",
+      "Nxf4"
+     ]
+    },
+    {
+     "san": "Rxe1",
+     "cp": 79,
+     "line": [
+      "Rxe1",
+      "Nxe1",
+      "Bb5",
+      "Ng2",
+      "Kd6",
+      "Ke1"
+     ]
+    },
+    {
+     "san": "Bc2",
+     "cp": 16,
+     "line": [
+      "Bc2",
+      "Rxd1",
+      "Bxd1",
+      "Ne1",
+      "Kd6",
+      "Nd3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe1",
+    "cp": 99,
+    "line": [
+     "Rxe1",
+     "Nxe1",
+     "Bb5",
+     "Ng2",
+     "Ba6",
+     "Ke1",
+     "Kd6",
+     "Kf2"
+    ],
+    "ending": "bishop against knight, you a pawn up"
+   },
+   "keep": {
+    "san": "Rd2+",
+    "cp": 518,
+    "line": [
+     "Rd2+",
+     "Kg3",
+     "Rxb2",
+     "f4+",
+     "gxf4+",
+     "Nxf4",
+     "Bc4",
+     "Ng6+"
+    ],
+    "ending": "rook + bishop against rook + knight, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -28.1,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rd2+"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173126406730#104",
+   "link": "https://www.chess.com/game/live/173126406730",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 104,
+   "moveNo": "52...",
+   "played": "Ra1",
+   "fen": "8/6p1/2pk3p/2Nb4/PP1K3P/r1R3P1/8/8 b - - 0 52",
+   "lines": [
+    {
+     "san": "Ra1",
+     "cp": -160,
+     "line": [
+      "Ra1",
+      "a5",
+      "Rd1+",
+      "Nd3",
+      "Ra1",
+      "Nb2"
+     ]
+    },
+    {
+     "san": "Ra2",
+     "cp": -213,
+     "line": [
+      "Ra2",
+      "Re3",
+      "Rd2+",
+      "Kc3",
+      "Rd1",
+      "Nb7+"
+     ]
+    },
+    {
+     "san": "Rxc3",
+     "cp": -425,
+     "line": [
+      "Rxc3",
+      "Kxc3",
+      "Kc7",
+      "a5",
+      "g6",
+      "Kd4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc3",
+    "cp": -473,
+    "line": [
+     "Rxc3",
+     "Kxc3",
+     "Kc7",
+     "a5",
+     "g6",
+     "Kd4",
+     "Bg8",
+     "Ke5"
+    ],
+    "ending": "bishop against knight, you a pawn down"
+   },
+   "keep": {
+    "san": "Ra1",
+    "cp": -148,
+    "line": [
+     "Ra1",
+     "a5",
+     "Rd1+",
+     "Nd3",
+     "Ra1",
+     "Nb2",
+     "Rb1",
+     "Nc4+"
+    ],
+    "ending": "rook + bishop against rook + knight, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -21.8,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Ra1"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173126406730#114",
+   "link": "https://www.chess.com/game/live/173126406730",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 114,
+   "moveNo": "57...",
+   "played": "Rxd3+",
+   "fen": "8/6p1/P1pk3p/2Nb4/1P5P/r2R2P1/3K4/8 b - - 2 57",
+   "lines": [
+    {
+     "san": "Ra2+",
+     "cp": -157,
+     "line": [
+      "Ra2+",
+      "Kc3",
+      "Kc7",
+      "Re3",
+      "Ra3+",
+      "Kd4"
+     ]
+    },
+    {
+     "san": "Ra1",
+     "cp": -221,
+     "line": [
+      "Ra1",
+      "Re3",
+      "g5",
+      "Re8",
+      "gxh4",
+      "gxh4"
+     ]
+    },
+    {
+     "san": "Rxd3+",
+     "cp": -524,
+     "line": [
+      "Rxd3+",
+      "Kxd3",
+      "Ke5",
+      "a7",
+      "Kf5",
+      "a8=Q"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd3+",
+    "cp": -625,
+    "line": [
+     "Rxd3+",
+     "Kxd3",
+     "Ke7",
+     "a7",
+     "Kf7",
+     "a8=Q",
+     "h5",
+     "Kd4"
+    ],
+    "ending": "bishop against knight, you a pawn down"
+   },
+   "keep": {
+    "san": "Ra2+",
+    "cp": -159,
+    "line": [
+     "Ra2+",
+     "Kc3",
+     "Kc7",
+     "Kd4",
+     "Rb2",
+     "Ke5",
+     "Re2+",
+     "Kf5"
+    ],
+    "ending": "rook + bishop against rook + knight, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -26.7,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Ra2+"
+   ],
+   "gameRight": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173272184056#96",
+   "link": "https://www.chess.com/game/live/173272184056",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "ply": 96,
+   "moveNo": "48...",
+   "played": "Rxc5",
+   "fen": "8/5nk1/2p5/2P1r3/8/6P1/4R2P/4K3 b - - 0 48",
+   "lines": [
+    {
+     "san": "Rxc5",
+     "cp": 254,
+     "line": [
+      "Rxc5",
+      "h4",
+      "Kf6",
+      "Kd2",
+      "Rc4",
+      "Rh2"
+     ]
+    },
+    {
+     "san": "Rf5",
+     "cp": 199,
+     "line": [
+      "Rf5",
+      "h4",
+      "Rxc5",
+      "Kd2",
+      "Ne5",
+      "Re4"
+     ]
+    },
+    {
+     "san": "Rd5",
+     "cp": 199,
+     "line": [
+      "Rd5",
+      "Rc2",
+      "Ne5",
+      "Kf2",
+      "Kg6",
+      "h4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe2+",
+    "cp": 102,
+    "line": [
+     "Rxe2+",
+     "Kxe2",
+     "Ne5",
+     "h3",
+     "Kf6",
+     "Ke3",
+     "Kf5",
+     "g4+"
+    ],
+    "ending": "knight against king, you 2 pawns down"
+   },
+   "keep": {
+    "san": "Rxc5",
+    "cp": 265,
+    "line": [
+     "Rxc5",
+     "Rf2",
+     "Ne5",
+     "Kf1",
+     "Rc1+",
+     "Ke2",
+     "Rc2+",
+     "Kf1"
+    ],
+    "ending": "rook + knight against rook, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -13.3,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rxc5"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173466717590#108",
+   "link": "https://www.chess.com/game/live/173466717590",
+   "me": "b",
+   "sc": "W",
+   "onTime": true,
+   "ply": 108,
+   "moveNo": "54...",
+   "played": "Rxb7",
+   "fen": "5k2/1R3p2/4b1p1/1r4P1/7K/5B2/8/8 b - - 34 54",
+   "lines": [
+    {
+     "san": "Rf5",
+     "cp": 86,
+     "line": [
+      "Rf5",
+      "Be2",
+      "Re5",
+      "Bf3",
+      "Re3",
+      "Bg2"
+     ]
+    },
+    {
+     "san": "Ra5",
+     "cp": 11,
+     "line": [
+      "Ra5",
+      "Rb4",
+      "Ke7",
+      "Rd4",
+      "Rf5",
+      "Rd3"
+     ]
+    },
+    {
+     "san": "Rc5",
+     "cp": 11,
+     "line": [
+      "Rc5",
+      "Rb4",
+      "Ke7",
+      "Rd4",
+      "Rf5",
+      "Rd3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxb7",
+    "cp": 0,
+    "line": [
+     "Rxb7",
+     "Bxb7",
+     "Bd5",
+     "Ba6",
+     "Bc4",
+     "Bb7"
+    ],
+    "ending": "bishop ending, you a pawn up"
+   },
+   "keep": {
+    "san": "Rf5",
+    "cp": 30,
+    "line": [
+     "Rf5",
+     "Be2",
+     "Rf2",
+     "Rb2",
+     "Ke7",
+     "Kg3",
+     "Rf5",
+     "Rb5"
+    ],
+    "ending": "rook + bishop each, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -2.8,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173513561416#80",
+   "link": "https://www.chess.com/game/live/173513561416",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 80,
+   "moveNo": "40...",
+   "played": "Rf2",
+   "fen": "8/2p3k1/1p4p1/2nPp2p/2P4P/P3P3/2B3PK/1R3r2 b - - 3 40",
+   "lines": [
+    {
+     "san": "Rf2",
+     "cp": 77,
+     "line": [
+      "Rf2",
+      "Bd1",
+      "Rd2",
+      "a4",
+      "e4",
+      "a5"
+     ]
+    },
+    {
+     "san": "Rf8",
+     "cp": -31,
+     "line": [
+      "Rf8",
+      "Kg3",
+      "Rf6",
+      "a4",
+      "Nb7",
+      "Ra1"
+     ]
+    },
+    {
+     "san": "Rxb1",
+     "cp": -51,
+     "line": [
+      "Rxb1",
+      "Bxb1",
+      "Kf6",
+      "g4",
+      "hxg4",
+      "Kg3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxb1",
+    "cp": -37,
+    "line": [
+     "Rxb1",
+     "Bxb1",
+     "Kh6",
+     "Bc2",
+     "g5",
+     "Kh3",
+     "Nb7",
+     "g3"
+    ],
+    "ending": "knight against bishop, you a pawn down"
+   },
+   "keep": {
+    "san": "Rf2",
+    "cp": 73,
+    "line": [
+     "Rf2",
+     "Bd1",
+     "Rd2",
+     "a4",
+     "e4",
+     "Kg1",
+     "Nd3",
+     "Kf1"
+    ],
+    "ending": "rook + knight against rook + bishop, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -10.1,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rf2"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173699336902#66",
+   "link": "https://www.chess.com/game/live/173699336902",
+   "me": "b",
+   "sc": "W",
+   "onTime": true,
+   "ply": 66,
+   "moveNo": "33...",
+   "played": "Rf1",
+   "fen": "6k1/5p2/5np1/8/2PNp3/4P2P/2RP3K/2r5 b - - 2 33",
+   "lines": [
+    {
+     "san": "Rxc2",
+     "cp": -75,
+     "line": [
+      "Rxc2",
+      "Nxc2",
+      "Nd7",
+      "h4",
+      "Ne5",
+      "c5"
+     ]
+    },
+    {
+     "san": "Rb1",
+     "cp": -205,
+     "line": [
+      "Rb1",
+      "c5",
+      "Nd5",
+      "c6",
+      "Nc7",
+      "Ra2"
+     ]
+    },
+    {
+     "san": "Ra1",
+     "cp": -218,
+     "line": [
+      "Ra1",
+      "Kg3",
+      "Nh5+",
+      "Kg2",
+      "Nf6",
+      "c5"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc2",
+    "cp": -64,
+    "line": [
+     "Rxc2",
+     "Nxc2",
+     "Nd7",
+     "Kg3",
+     "g5",
+     "h4",
+     "Ne5",
+     "c5"
+    ],
+    "ending": "knight ending, you a pawn down"
+   },
+   "keep": {
+    "san": "Rb1",
+    "cp": -219,
+    "line": [
+     "Rb1",
+     "Kg3",
+     "Nh5+",
+     "Kg2",
+     "Nf6",
+     "c5",
+     "Nd5",
+     "c6"
+    ],
+    "ending": "rook + knight each, you a pawn down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 13.3,
+   "answer": "trade",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rxc2"
+   ],
+   "gameRight": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/173724204734#68",
+   "link": "https://www.chess.com/game/live/173724204734",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 68,
+   "moveNo": "34...",
+   "played": "Rd4",
+   "fen": "7k/7p/1p4p1/2b5/5P2/p6P/P2rR1P1/4R2K b - - 6 34",
+   "lines": [
+    {
+     "san": "Rd3",
+     "cp": -208,
+     "line": [
+      "Rd3",
+      "Kh2",
+      "Kg7",
+      "Rc1",
+      "h5",
+      "h4"
+     ]
+    },
+    {
+     "san": "Rd4",
+     "cp": -224,
+     "line": [
+      "Rd4",
+      "Re4",
+      "Rd2",
+      "R1e2",
+      "Rd1+",
+      "Kh2"
+     ]
+    },
+    {
+     "san": "Rd7",
+     "cp": -233,
+     "line": [
+      "Rd7",
+      "g3",
+      "Kg7",
+      "Kg2",
+      "h5",
+      "Re6"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe2",
+    "cp": -450,
+    "line": [
+     "Rxe2",
+     "Rxe2",
+     "Kg7",
+     "g3",
+     "Kf7",
+     "Kg2",
+     "Bd6",
+     "Kf3"
+    ],
+    "ending": "bishop against rook, pawns level"
+   },
+   "keep": {
+    "san": "Rd3",
+    "cp": -209,
+    "line": [
+     "Rd3",
+     "h4",
+     "Bd6",
+     "g4",
+     "Bxf4",
+     "Re8+",
+     "Kg7",
+     "R1e7+"
+    ],
+    "ending": "rook + bishop against rook + rook, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -15.6,
+   "answer": "keep",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rd3",
+    "Rd4",
+    "Rd7"
+   ],
+   "gameRight": true
+  },
+  {
+   "key": "https://www.chess.com/game/live/173725187614#60",
+   "link": "https://www.chess.com/game/live/173725187614",
+   "me": "b",
+   "sc": "D",
+   "onTime": false,
+   "ply": 60,
+   "moveNo": "30...",
+   "played": "Rxb7",
+   "fen": "1r5k/1R5p/p2p2p1/3Bb3/2P5/6PP/P6K/8 b - - 0 30",
+   "lines": [
+    {
+     "san": "Rxb7",
+     "cp": 0,
+     "line": [
+      "Rxb7",
+      "Bxb7",
+      "a5",
+      "Kg2",
+      "Kg7",
+      "g4"
+     ]
+    },
+    {
+     "san": "Rf8",
+     "cp": -4,
+     "line": [
+      "Rf8",
+      "Kg2",
+      "Bd4",
+      "h4",
+      "Rf2+",
+      "Kh3"
+     ]
+    },
+    {
+     "san": "Re8",
+     "cp": -10,
+     "line": [
+      "Re8",
+      "Kg2",
+      "Bd4",
+      "Kf3",
+      "Re3+",
+      "Kf4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxb7",
+    "cp": 0,
+    "line": [
+     "Rxb7",
+     "Bxb7",
+     "a5",
+     "Kg2",
+     "Kg7",
+     "Kf3",
+     "Kf6",
+     "g4"
+    ],
+    "ending": "opposite bishops, no rooks, pawns level"
+   },
+   "keep": {
+    "san": "Rf8",
+    "cp": -3,
+    "line": [
+     "Rf8",
+     "Kg2",
+     "h5",
+     "h4",
+     "a5",
+     "Rd7",
+     "Rf6",
+     "a4"
+    ],
+    "ending": "rook + bishop each, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 0.3,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172241304814#86",
+   "link": "https://www.chess.com/game/live/172241304814",
+   "me": "b",
+   "sc": "W",
+   "onTime": false,
+   "ply": 86,
+   "moveNo": "43...",
+   "played": "Rxe1",
+   "fen": "6k1/1pp5/3p4/3P3p/1PP5/4r2P/4pK2/3rR1N1 b - - 7 43",
+   "lines": [
+    {
+     "san": "Rxe1",
+     "cp": 561,
+     "line": [
+      "Rxe1",
+      "Kxe1",
+      "Rc3",
+      "c5",
+      "Rc1+",
+      "Kxe2"
+     ]
+    },
+    {
+     "san": "Re7",
+     "cp": 496,
+     "line": [
+      "Re7",
+      "Nf3",
+      "Rxe1",
+      "Kxe1",
+      "Re3",
+      "Ng5"
+     ]
+    },
+    {
+     "san": "Re4",
+     "cp": 491,
+     "line": [
+      "Re4",
+      "Rxe2",
+      "Rxe2+",
+      "Nxe2",
+      "Rb1",
+      "Ke3"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe1",
+    "cp": 559,
+    "line": [
+     "Rxe1",
+     "Kxe1",
+     "Rb3",
+     "Kxe2",
+     "Rxb4",
+     "Kd3",
+     "Rb3+",
+     "Kc2"
+    ],
+    "ending": "rook against knight, you a pawn up"
+   },
+   "keep": {
+    "san": "Re5",
+    "cp": 513,
+    "line": [
+     "Re5",
+     "Rxe2",
+     "Rxe2+",
+     "Nxe2",
+     "Rb1",
+     "Ke3",
+     "Rxb4",
+     "Kd3"
+    ],
+    "ending": "rook + rook against rook + knight, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 1.8,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172317661988#84",
+   "link": "https://www.chess.com/game/live/172317661988",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 84,
+   "moveNo": "42...",
+   "played": "Re8",
+   "fen": "2r5/p4pk1/1pR4p/1P1P2p1/P3P1P1/8/6B1/6K1 b - - 2 42",
+   "lines": [
+    {
+     "san": "Rd8",
+     "cp": -557,
+     "line": [
+      "Rd8",
+      "Kf1",
+      "Ra8",
+      "d6",
+      "a6",
+      "bxa6"
+     ]
+    },
+    {
+     "san": "Rh8",
+     "cp": -589,
+     "line": [
+      "Rh8",
+      "Bf3",
+      "Re8",
+      "d6",
+      "f6",
+      "e5"
+     ]
+    },
+    {
+     "san": "Re8",
+     "cp": -570,
+     "line": [
+      "Re8",
+      "d6",
+      "f6",
+      "e5",
+      "fxe5",
+      "d7"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxc6",
+    "cp": -771,
+    "line": [
+     "Rxc6",
+     "bxc6",
+     "Kf6",
+     "c7",
+     "Ke5",
+     "c8=R",
+     "Kf4",
+     "Kf2"
+    ],
+    "ending": "king against bishop, pawns level"
+   },
+   "keep": {
+    "san": "Rd8",
+    "cp": -561,
+    "line": [
+     "Rd8",
+     "Bf3",
+     "f6",
+     "Rc7+",
+     "Kf8",
+     "Rxa7",
+     "Ke8",
+     "e5"
+    ],
+    "ending": "rook against rook + bishop, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -5.7,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/172317661988#96",
+   "link": "https://www.chess.com/game/live/172317661988",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 96,
+   "moveNo": "48...",
+   "played": "Kd8",
+   "fen": "4k3/p3R3/1p1P3p/1P1Br1p1/P5P1/8/8/6K1 b - - 2 48",
+   "lines": [
+    {
+     "san": "Rxe7",
+     "cp": -472,
+     "line": [
+      "Rxe7",
+      "dxe7",
+      "Kxe7",
+      "Kf2",
+      "Kf6",
+      "Ke3"
+     ]
+    },
+    {
+     "san": "Kd8",
+     "cp": -9991,
+     "line": [
+      "Kd8",
+      "Rxe5",
+      "Kd7",
+      "Re6",
+      "h5",
+      "gxh5"
+     ]
+    },
+    {
+     "san": "Kf8",
+     "cp": -9994,
+     "line": [
+      "Kf8",
+      "Rxe5",
+      "Kg7",
+      "d7",
+      "h5",
+      "d8=Q"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxe7",
+    "cp": -496,
+    "line": [
+     "Rxe7",
+     "dxe7",
+     "Kxe7",
+     "Kf2",
+     "Kf6",
+     "Ke3",
+     "Kg6",
+     "Bf3"
+    ],
+    "ending": "king against bishop, pawns level"
+   },
+   "keep": {
+    "san": "Kd8",
+    "cp": -9994,
+    "line": [
+     "Kd8",
+     "Rxe5",
+     "Kd7",
+     "Re6",
+     "a6",
+     "bxa6",
+     "b5",
+     "a7"
+    ],
+    "ending": "king against rook + bishop, pawns level"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 13.5,
+   "answer": "trade",
+   "filtered": [],
+   "kept": true,
+   "accept": [
+    "Rxe7"
+   ],
+   "gameRight": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164204325048#68",
+   "link": "https://www.chess.com/game/live/164204325048",
+   "me": "b",
+   "sc": "W",
+   "onTime": false,
+   "ply": 68,
+   "moveNo": "34...",
+   "played": "Rxb2",
+   "fen": "6k1/6p1/1B2p3/8/4P2p/7P/rR6/6K1 b - - 0 34",
+   "lines": [
+    {
+     "san": "Rxb2",
+     "cp": 543,
+     "line": [
+      "Rxb2",
+      "Bd8",
+      "Re2",
+      "Bxh4",
+      "Rxe4",
+      "Bg5"
+     ]
+    },
+    {
+     "san": "Ra4",
+     "cp": -364,
+     "line": [
+      "Ra4",
+      "Re2",
+      "Kf7",
+      "Bd8",
+      "Ra8",
+      "Rf2+"
+     ]
+    },
+    {
+     "san": "Ra3",
+     "cp": -382,
+     "line": [
+      "Ra3",
+      "Kh2",
+      "Kh7",
+      "Rg2",
+      "Ra4",
+      "Rg4"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxb2",
+    "cp": 572,
+    "line": [
+     "Rxb2",
+     "Bd8",
+     "Re2",
+     "Bxh4",
+     "Rxe4",
+     "Bd8",
+     "Kf7",
+     "Kf2"
+    ],
+    "ending": "rook against bishop, you a pawn up"
+   },
+   "keep": {
+    "san": "Ra3",
+    "cp": -374,
+    "line": [
+     "Ra3",
+     "Kh2",
+     "Kf7",
+     "Rf2+",
+     "Kg6",
+     "Rg2+",
+     "Kf7",
+     "Bf2"
+    ],
+    "ending": "rook against rook + bishop, you a pawn up"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": 69,
+   "answer": "trade",
+   "filtered": [
+    "material swings on the line"
+   ],
+   "kept": false
+  },
+  {
+   "key": "https://www.chess.com/game/live/164877031678#74",
+   "link": "https://www.chess.com/game/live/164877031678",
+   "me": "b",
+   "sc": "L",
+   "onTime": false,
+   "ply": 74,
+   "moveNo": "37...",
+   "played": "Ng4",
+   "fen": "8/p2R1rk1/2P5/7p/2P4P/8/PP3nB1/6K1 b - - 1 37",
+   "lines": [
+    {
+     "san": "Nd1",
+     "cp": -665,
+     "line": [
+      "Nd1",
+      "Rxf7+",
+      "Kxf7",
+      "c7",
+      "Nxb2",
+      "c5"
+     ]
+    },
+    {
+     "san": "Nd3",
+     "cp": -671,
+     "line": [
+      "Nd3",
+      "Rxf7+",
+      "Kxf7",
+      "c7",
+      "Ke6",
+      "c8=R"
+     ]
+    },
+    {
+     "san": "a6",
+     "cp": -682,
+     "line": [
+      "a6",
+      "Rxf7+",
+      "Kxf7",
+      "c7",
+      "Nd1",
+      "c8=R"
+     ]
+    }
+   ],
+   "trade": {
+    "san": "Rxd7",
+    "cp": -9990,
+    "line": [
+     "Rxd7",
+     "cxd7",
+     "Nd3",
+     "d8=Q",
+     "Nf4",
+     "Qc7+",
+     "Kf6",
+     "Qxf4+"
+    ],
+    "ending": "knight against bishop, you 3 pawns down"
+   },
+   "keep": {
+    "san": "Kf6",
+    "cp": -685,
+    "line": [
+     "Kf6",
+     "Rxf7+",
+     "Kxf7",
+     "c7",
+     "Nd3",
+     "c8=R",
+     "Kf6",
+     "Bc6"
+    ],
+    "ending": "knight against rook + bishop, you 3 pawns down"
+   },
+   "check": "stockfish 1000 ms",
+   "gap": -7,
+   "answer": null,
+   "filtered": [
+    "trade and keep about the same"
+   ],
+   "kept": false
+  }
+ ]
+}

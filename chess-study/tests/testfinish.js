@@ -97,6 +97,20 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     if (await p.$eval('#fmantra', e => e.textContent) !== RP[d.idea].name + '. ' + RP[d.idea].mantra) errs.push('trade set idea after the move');
     await p.screenshot({ path: 'tests/shots/rm-trade.png' }); }
 
+  // "trade the rooks or keep them?": the other choice and any other rook trade show the wrong text; after the answer,
+  // the ending each choice leads to is shown with its verdict; game, result and "found" fields are there
+  { const D = SETS[3][1].filter(d => d.decide); if (D.length < 8) errs.push('only ' + D.length + ' rook trade decisions');
+    if (!D.some(d => d.result === 'W') || !D.some(d => d.result === 'L')) errs.push('rook trades need won and lost games');
+    await go('rm-rooks'); const all = SETS[3][1].filter(d => d.idea === 'rooks');
+    for (const [i, d] of all.entries()) { if (!d.decide) { await p.click('#fn'); await sl(20); continue; }
+      if (await p.$eval('#fends', e => e.style.display) !== 'none') errs.push(d.id + ' endings shown before the move');
+      for (const w of [d.played, ...d.alt]) { const m = mv(d.fen, w); await tap(m.from, m.to); await p.click('#fw'); await sl(10);
+        if (await p.$eval('#fdeep', e => e.textContent) !== d.wrong) errs.push(d.id + ' wrong text after ' + w); await p.click('#fw'); await sl(420); }
+      const m = mv(d.fen, d.m); await tap(m.from, m.to); const t = await p.$eval('#fends', e => e.textContent);
+      if (!t.includes(d.ends.trade) || !t.includes(d.ends.keep) || !t.includes(d.ends.tradeSays) || !t.includes(d.ends.keepSays)) errs.push(d.id + ' endings: ' + t);
+      if (d.key === '174463494580#78') await p.screenshot({ path: 'tests/shots/rm-keep.png' });
+      await p.click('#fn'); await sl(20); } }
+
   await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]); await go('plan-iqp'); await p.screenshot({ path: 'tests/shots/qp-dark.png', fullPage: true }); await go('fin-all'); await p.screenshot({ path: 'tests/shots/f-dark.png' });
   const sw = await p.evaluate(() => document.documentElement.scrollWidth); if (sw > 390) errs.push('overflow ' + sw);
   console.log(errs.join('\n') || `no errors (${SETS.map(x => x[0] + ' ' + x[1].length).join(', ')} drills)`); await b.close(); if (errs.length) process.exitCode = 1;
