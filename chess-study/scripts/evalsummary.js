@@ -1,7 +1,8 @@
 // Summarise analysis/evals.json → analysis/eval_summary.json (and print it).
 // Groups: all games, Queen's Pawn as White, other White, Black, King's Indian as Black. Evals in pawns, my side.
 const fs = require('fs'); const d = JSON.parse(fs.readFileSync('analysis/evals.json', 'utf8'));
-const G = d.games; const P = v => v == null ? null : Math.max(-20, Math.min(20, v / 100)); // pawns, mates clipped to ±20
+const G = d.games;
+const TB = fs.existsSync('analysis/tablebase_games.json') ? Object.fromEntries(JSON.parse(fs.readFileSync('analysis/tablebase_games.json', 'utf8')).games.filter(r => r.checked).map(r => [r.link, r])) : {}; const P = v => v == null ? null : Math.max(-20, Math.min(20, v / 100)); // pawns, mates clipped to ±20
 const wp = cp => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * Math.max(-1500, Math.min(1500, cp)))) - 1);
 const score = a => a.length ? +(a.reduce((s, g) => s + (g.sc === 'W' ? 1 : g.sc === 'D' ? .5 : 0), 0) / a.length * 100).toFixed(0) : null;
 const wdl = a => `${a.filter(g => g.sc === 'W').length}-${a.filter(g => g.sc === 'D').length}-${a.filter(g => g.sc === 'L').length}`;
@@ -31,6 +32,12 @@ function group(name, a) {
     gamesWhereIWasUp3PlusButDidNotWin: thrown.length,
     turningMoveInLossesByPhase: tp,
     avgWinPctIGaveAwayPerGame: { opening: sum('opening'), middlegame: sum('middlegame'), endgame: sum('endgame') },
+    tablebase: (() => { const t = a.map(g => TB[g.link]).filter(Boolean); const by = {}; for (const r of t) { const b = by[r.tbAtFirst] = by[r.tbAtFirst] || []; b.push(r); }
+      return { gamesReaching7Pieces: t.length, resultByTbAtFirst7: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, wdl(v)])),
+        myTbErrors: t.reduce((s, r) => s + r.myErrors.length, 0), oppTbErrors: t.reduce((s, r) => s + r.oppErrors.length, 0),
+        gamesIThrewTbResult: t.filter(r => r.myErrors.length).length,
+        finishedWorseThanTb: t.filter(r => ({ W: 2, D: 1, L: 0 })[r.sc] < ({ W: 2, D: 1, L: 0 })[r.tbAtLast]).length,
+        ofThoseOnTime: t.filter(r => ({ W: 2, D: 1, L: 0 })[r.sc] < ({ W: 2, D: 1, L: 0 })[r.tbAtLast] && r.onTime).length }; })(),
     myBlundersPerGame: +(a.reduce((s, g) => s + g.blunders.me, 0) / n).toFixed(2), oppBlundersPerGame: +(a.reduce((s, g) => s + g.blunders.opp, 0) / n).toFixed(2) };
 }
 const qp = g => g.me === 'w' && /^Queens Pawn/.test(g.fam); const kid = g => g.me === 'b' && /^Kings Indian/.test(g.fam);
@@ -39,6 +46,6 @@ const out = { meta: d.meta, groups: [
   group('All Black', G.filter(g => g.me === 'b')), group("King's Indian as Black", G.filter(kid)) ],
   qpWorstEndgameTurns: G.filter(g => qp(g) && g.sc === 'L' && g.eg && g.turn && g.turn.ply >= g.eg.ply && g.eg.evalMine > -100)
     .sort((x, y) => y.turn.winPctLost - x.turn.winPctLost).slice(0, 15)
-    .map(g => ({ link: g.link, opp: g.opp, type: g.eg.type, entryEval: P(g.eg.evalMine), turn: g.turn.move, before: P(g.turn.evalBefore), after: P(g.turn.evalAfter), onTime: g.onTime })) };
+    .map(g => ({ link: g.link, opp: g.opp, tbErrors: TB[g.link] ? TB[g.link].myErrors.map(c => `${c.move} ${c.from}→${c.to} (best ${c.best && c.best.san})`) : undefined, type: g.eg.type, entryEval: P(g.eg.evalMine), turn: g.turn.move, before: P(g.turn.evalBefore), after: P(g.turn.evalAfter), onTime: g.onTime })) };
 fs.writeFileSync('analysis/eval_summary.json', JSON.stringify(out, null, 1));
 console.log(JSON.stringify(out.groups, null, 1));
