@@ -10,11 +10,19 @@ function engine() { const p = spawn(SF); let buf = '', waiter = null;
     async init() { send('uci'); await until(l => l === 'uciok'); send('setoption name Threads value 1'); send('setoption name Hash value 64'); send('isready'); await until(l => l === 'readyok'); },
     // → [{uci, cp, pv:[uci...]}] best first
     async search(fen, ms, multipv = 1, searchmoves) { send('ucinewgame'); send('setoption name MultiPV value ' + multipv); send('isready'); await until(l => l === 'readyok');
-      send('position fen ' + fen); send('go movetime ' + ms + (searchmoves ? ' searchmoves ' + searchmoves.join(' ') : '')); const lines = {};
+      send('position fen ' + fen); send('go movetime ' + ms + (searchmoves ? ' searchmoves ' + searchmoves.join(' ') : '')); const groups = [];
+      // Stockfish prints its MultiPV lines in batches, each starting at multipv 1. The batch printed when the clock stops
+      // can hold line 1 from a new depth and the rest from the previous one; a batch cut short can repeat a move.
+      // Use the last complete batch whose lines all start with different moves.
       await until(l => { if (l.startsWith('info') && / pv /.test(l) && / score /.test(l) && !/bound/.test(l)) { const k = +(l.match(/ multipv (\d+)/) || [0, 1])[1];
         const m = l.match(/score (cp|mate) (-?\d+)/); let v = +m[2]; if (m[1] === 'mate') v = v > 0 ? 10000 - v : -10000 - v;
-        lines[k] = { cp: v, depth: +l.match(/ depth (\d+)/)[1], pv: l.split(' pv ')[1].trim().split(' ') }; } return l.startsWith('bestmove'); });
-      return Object.keys(lines).sort((a, b) => a - b).map(k => ({ uci: lines[k].pv[0], ...lines[k] })); },
+        if (k === 1 || !groups.length) groups.push({}); groups[groups.length - 1][k] = { cp: v, depth: +l.match(/ depth (\d+)/)[1], pv: l.split(' pv ')[1].trim().split(' ') }; }
+        return l.startsWith('bestmove'); });
+      if (!groups.length) return [];
+      const n = Math.max(...groups.map(g => Object.keys(g).length));
+      const ok = g => Object.keys(g).length === n && new Set(Object.values(g).map(v => v.pv[0])).size === n;
+      const g = [...groups].reverse().find(ok) || groups[groups.length - 1]; const seen = new Set();
+      return Object.keys(g).sort((a, b) => a - b).map(k => ({ uci: g[k].pv[0], ...g[k] })).filter(t => !seen.has(t.uci) && seen.add(t.uci)); },
     quit() { send('quit'); } };
   return e; }
 

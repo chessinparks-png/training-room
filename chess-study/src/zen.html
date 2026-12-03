@@ -229,7 +229,7 @@ function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$
 function route(){const h=(location.hash||'#home').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
  if(ZEN.some(z=>z.id===h)){$('v-lesson').classList.add('on');window._why='';start(h);}
  else if(/^(fin|tac|qp)-./.test(h)&&(()=>{const [p,k]=[h.split('-')[0],h.slice(h.indexOf('-')+1)];return k==='all'||SETS[p].ideas[k];})()){$('v-fin').classList.add('on');fstart(h.slice(h.indexOf('-')+1),h.split('-')[0]);}
- else if(/^plan-/.test(h)&&QP_PLANS[h.slice(5)]){$('v-plan').classList.add('on');plan(h.slice(5));}
+ else if(/^plan-/.test(h)&&QP_PLANS[h.slice(5)]){$('v-plan').classList.add('on');ftok++;clearInterval(ftick);$('fclock').textContent='';plan(h.slice(5));}
  else if(h==='which'){$('v-which').classList.add('on');which();}
  else if(h==='games'){$('v-games').classList.add('on');}
  else{$('v-home').classList.add('on');tok++;ftok++;clearInterval(tick);clearInterval(ftick);}

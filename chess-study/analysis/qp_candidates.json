@@ -2414,23 +2414,27 @@
      ]
     },
     {
-     "san": "Rd3",
-     "cp": 3,
+     "san": "Rd4",
+     "cp": 12,
      "line": [
+      "Rd4",
+      "Bc5",
       "Rd3",
-      "Rf2",
-      "f5",
-      "exf5",
-      "exd5",
-      "Rgg2"
+      "R8g6",
+      "e5",
+      "Rf2"
      ]
     },
     {
-     "san": "Rd3",
+     "san": "Rhf1",
      "cp": 0,
      "line": [
-      "Rd3",
-      "Rf2"
+      "Rhf1",
+      "Bxc3",
+      "bxc3",
+      "dxe4",
+      "Rd6",
+      "Rxh2"
      ]
     }
    ],
@@ -3395,13 +3399,13 @@
    "lines": [
     {
      "san": "Qe2",
-     "cp": 204,
+     "cp": 193,
      "line": [
       "Qe2",
       "Bxf3",
       "gxf3",
       "Rbc8",
-      "Kg2",
+      "Rfe1",
       "Qf5"
      ]
     },
@@ -3418,11 +3422,15 @@
      ]
     },
     {
-     "san": "Qg4",
-     "cp": 133,
+     "san": "Qe1",
+     "cp": 136,
      "line": [
-      "Qg4",
-      "e5"
+      "Qe1",
+      "Rbc8",
+      "Qe2",
+      "Bxf3",
+      "gxf3",
+      "Qf5"
      ]
     }
    ],
@@ -3802,26 +3810,26 @@
    "lines": [
     {
      "san": "Be7",
-     "cp": 215,
+     "cp": 201,
      "line": [
       "Be7",
       "Rf7",
-      "Ba3",
-      "f4",
-      "e4",
-      "Bc7"
+      "Bc5",
+      "Rb7",
+      "Rd2",
+      "Rb5"
      ]
     },
     {
-     "san": "f3",
-     "cp": 122,
+     "san": "b4",
+     "cp": 138,
      "line": [
-      "f3",
-      "Rab8",
       "b4",
       "Bb6",
-      "Bf2",
-      "e4"
+      "Be7",
+      "Rf7",
+      "Bd6",
+      "f4"
      ]
     },
     {
@@ -4216,7 +4224,7 @@
    "lines": [
     {
      "san": "Rg4",
-     "cp": -113,
+     "cp": -86,
      "line": [
       "Rg4",
       "Be8",
@@ -4227,20 +4235,20 @@
      ]
     },
     {
-     "san": "c3",
+     "san": "Rg2",
      "cp": -139,
      "line": [
-      "c3",
+      "Rg2",
       "Rf4",
-      "Rg4",
-      "Rxg4",
-      "hxg4",
-      "g5"
+      "Be7",
+      "Re8",
+      "Ba3",
+      "Qc7"
      ]
     },
     {
      "san": "c3",
-     "cp": -139,
+     "cp": -143,
      "line": [
       "c3",
       "Rf4",
@@ -4254,7 +4262,7 @@
    "check": "stockfish 1000 ms, top 3",
    "accept": [
     "Rg4",
-    "c3",
+    "Rg2",
     "c3"
    ],
    "filtered": [
@@ -4885,10 +4893,10 @@
    ],
    "lines": [
     {
-     "san": "Qe1",
-     "cp": -18,
+     "san": "Qd2",
+     "cp": -20,
      "line": [
-      "Qe1",
+      "Qd2",
       "Qh8",
       "Bg2",
       "Qh4",
@@ -4924,7 +4932,7 @@
    "check": "stockfish 1000 ms, top 3",
    "accept": [
     "Qe1",
-    "Qe1",
+    "Qd2",
     "Qd1"
    ],
    "filtered": [],
@@ -5399,15 +5407,15 @@
      ]
     },
     {
-     "san": "Qxe4",
-     "cp": -3,
+     "san": "Bg2",
+     "cp": -23,
      "line": [
-      "Qxe4",
+      "Bg2",
       "Bxb2",
-      "Bd2",
-      "Nxe5",
-      "Qxe5",
-      "Qc6"
+      "Nd1",
+      "Nd4",
+      "Qc4",
+      "Qa5+"
      ]
     }
    ],
@@ -6368,46 +6376,46 @@
    ],
    "lines": [
     {
+     "san": "Qf4",
+     "cp": 0,
+     "line": [
+      "Qf4",
+      "Qa5",
+      "Rf1",
+      "Qxa2",
+      "Rf2",
+      "Bf5"
+     ]
+    },
+    {
+     "san": "Qf2",
+     "cp": -21,
+     "line": [
+      "Qf2",
+      "Qa5",
+      "a3",
+      "Qc3",
+      "Rc1",
+      "a5"
+     ]
+    },
+    {
      "san": "Qg3",
-     "cp": -9,
+     "cp": -23,
      "line": [
       "Qg3",
       "Qa5",
       "R1b2",
       "c3",
       "Qe1",
-      "Qd5"
-     ]
-    },
-    {
-     "san": "Qf2",
-     "cp": -21,
-     "line": [
-      "Qf2",
-      "Qa5",
-      "a3",
-      "Qc3",
-      "Rc1",
-      "a5"
-     ]
-    },
-    {
-     "san": "Qf2",
-     "cp": -21,
-     "line": [
-      "Qf2",
-      "Qa5",
-      "a3",
-      "Qc3",
-      "Rc1",
-      "a5"
+      "Kh7"
      ]
     }
    ],
    "check": "stockfish 1000 ms, top 3",
    "accept": [
     "Qg3",
-    "Qf2",
+    "Qf4",
     "Qf2"
    ],
    "filtered": [
@@ -6701,15 +6709,15 @@
    ],
    "lines": [
     {
-     "san": "Rf3",
-     "cp": -62,
+     "san": "Qg4",
+     "cp": -21,
      "line": [
-      "Rf3",
-      "Qd2",
-      "Qe2",
-      "Rfe8",
-      "Re1",
-      "h5"
+      "Qg4",
+      "Rd4",
+      "Nf5",
+      "Rxg4",
+      "Nxe3",
+      "Rd4"
      ]
     },
     {
@@ -6740,7 +6748,7 @@
    "check": "stockfish 1000 ms, top 3",
    "accept": [
     "Rf3",
-    "Rf3",
+    "Qg4",
     "Re1"
    ],
    "filtered": [],
@@ -8634,14 +8642,15 @@
      ]
     },
     {
-     "san": "Qd3",
-     "cp": -166,
+     "san": "Rc2",
+     "cp": -186,
      "line": [
-      "Qd3",
-      "a6",
       "Rc2",
-      "Qh4",
-      "Rce2"
+      "Qf5",
+      "Rce2",
+      "Rde8",
+      "Qb3",
+      "h5"
      ]
     }
    ],
@@ -8649,7 +8658,7 @@
    "accept": [
     "Qd3",
     "a4",
-    "Qd3"
+    "Rc2"
    ],
    "filtered": [],
    "kept": true
@@ -10853,7 +10862,7 @@
    "lines": [
     {
      "san": "exd4",
-     "cp": 30,
+     "cp": 28,
      "line": [
       "exd4",
       "Ne5",
@@ -10876,11 +10885,15 @@
      ]
     },
     {
-     "san": "Qa3+",
-     "cp": -42,
+     "san": "e4",
+     "cp": -36,
      "line": [
+      "e4",
+      "dxe4",
+      "fxe4",
+      "Ne5",
       "Qa3+",
-      "Kg8"
+      "Nd6"
      ]
     }
    ],
@@ -15590,6 +15603,18 @@
    ],
    "lines": [
     {
+     "san": "Rhe1",
+     "cp": 74,
+     "line": [
+      "Rhe1",
+      "Qxf2",
+      "Rxe6",
+      "Qxf3",
+      "Nxf3",
+      "Rhe8"
+     ]
+    },
+    {
      "san": "h3",
      "cp": 72,
      "line": [
@@ -15612,24 +15637,12 @@
       "Nb3",
       "Qe7"
      ]
-    },
-    {
-     "san": "Bg3",
-     "cp": 57,
-     "line": [
-      "Bg3",
-      "Nge5",
-      "Qe2",
-      "Ng6",
-      "Nb3",
-      "Qe7"
-     ]
     }
    ],
    "check": "stockfish 1000 ms, top 3",
    "accept": [
     "h3",
-    "Bg3",
+    "Rhe1",
     "Bg3"
    ],
    "filtered": [],
@@ -17905,26 +17918,26 @@
    "lines": [
     {
      "san": "gxf7",
-     "cp": 267,
+     "cp": 305,
      "line": [
       "gxf7",
       "Qxf7",
       "Rxc6",
       "bxc6",
-      "Nc5",
-      "Qa7"
+      "Nb4",
+      "Ka8"
      ]
     },
     {
-     "san": "Nc5",
-     "cp": 116,
+     "san": "Nb4",
+     "cp": 121,
      "line": [
-      "Nc5",
+      "Nb4",
       "f5",
-      "Qb3",
-      "Ka7",
-      "Rc3",
-      "Re7"
+      "h5",
+      "Red8",
+      "Rc5",
+      "Qb6"
      ]
     },
     {
@@ -18239,26 +18252,26 @@
    "lines": [
     {
      "san": "Kb1",
-     "cp": -80,
+     "cp": -75,
      "line": [
       "Kb1",
-      "Be7",
-      "Ne4",
-      "Qf5",
+      "Rc4",
       "Bg5",
-      "Rc4"
+      "Qe5",
+      "f4",
+      "Qh8"
      ]
     },
     {
-     "san": "Bd2",
-     "cp": -133,
+     "san": "Rd3",
+     "cp": -141,
      "line": [
-      "Bd2",
-      "Be7",
-      "Bg2",
-      "b4",
-      "Ne2",
-      "Qe5"
+      "Rd3",
+      "Bxb2+",
+      "Kxb2",
+      "Rxc3",
+      "Rxc3",
+      "b4"
      ]
     },
     {
@@ -19645,14 +19658,14 @@
    "lines": [
     {
      "san": "Nac3",
-     "cp": 89,
+     "cp": 97,
      "line": [
       "Nac3",
       "Ne7",
       "Qf3",
       "f6",
-      "Nf4",
-      "fxg5"
+      "Qf4",
+      "Be8"
      ]
     },
     {
@@ -19668,11 +19681,15 @@
      ]
     },
     {
-     "san": "h5",
-     "cp": 33,
+     "san": "Qg3",
+     "cp": 45,
      "line": [
-      "h5",
-      "g6"
+      "Qg3",
+      "Qxg3",
+      "fxg3",
+      "Na7",
+      "Nac3",
+      "c6"
      ]
     }
    ],
@@ -22306,47 +22323,48 @@
    ],
    "lines": [
     {
-     "san": "Rae1",
-     "cp": -25,
+     "san": "f3",
+     "cp": -21,
      "line": [
-      "Rae1",
-      "h6",
       "f3",
+      "Qb6",
+      "Qh4",
+      "Kg7",
+      "Ne4",
+      "Rf5"
+     ]
+    },
+    {
+     "san": "Rfe1",
+     "cp": -23,
+     "line": [
+      "Rfe1",
+      "Qb6",
+      "Re2",
       "Kg7",
       "Qh4",
+      "h6"
+     ]
+    },
+    {
+     "san": "Rad1",
+     "cp": -28,
+     "line": [
+      "Rad1",
+      "Rd6",
+      "Rde1",
+      "Nd5",
+      "Re4",
       "Qb6"
-     ]
-    },
-    {
-     "san": "Rfe1",
-     "cp": -30,
-     "line": [
-      "Rfe1",
-      "Kg7",
-      "f3",
-      "Qb6",
-      "Ne4",
-      "Nh5"
-     ]
-    },
-    {
-     "san": "Rfe1",
-     "cp": -30,
-     "line": [
-      "Rfe1",
-      "Kg7",
-      "f3",
-      "Qb6",
-      "Ne4",
-      "Nh5"
      ]
     }
    ],
    "check": "stockfish 1000 ms, top 3",
    "accept": [
     "Rae1",
+    "f3",
     "Rfe1",
-    "Rfe1"
+    "Rad1"
    ],
    "filtered": [],
    "kept": true
@@ -23639,15 +23657,15 @@
    ],
    "lines": [
     {
-     "san": "Qh5",
-     "cp": 92,
+     "san": "Qg4",
+     "cp": 91,
      "line": [
-      "Qh5",
+      "Qg4",
       "f5",
       "exf6",
-      "Nxd3",
-      "Rxd3",
-      "Rxf6"
+      "Qxf6",
+      "Bd6",
+      "Nxd3"
      ]
     },
     {
@@ -23678,7 +23696,7 @@
    "check": "stockfish 1000 ms, top 3",
    "accept": [
     "Qh5",
-    "Qh5",
+    "Qg4",
     "Be3"
    ],
    "filtered": [
@@ -25151,26 +25169,26 @@
    "lines": [
     {
      "san": "Nxh5",
-     "cp": 169,
+     "cp": 165,
      "line": [
       "Nxh5",
       "Nxh5",
       "Qd2",
-      "Ke7",
-      "Qxb4+",
-      "Kf6"
+      "Qa5",
+      "Qe1",
+      "Nf6"
      ]
     },
     {
-     "san": "Qd2",
-     "cp": 141,
+     "san": "Nc1",
+     "cp": 108,
      "line": [
+      "Nc1",
+      "Qa5",
+      "Nxh5",
+      "Nxh5",
       "Qd2",
-      "Nxg3",
-      "Qxb4+",
-      "Kd7",
-      "Qb7+",
-      "Kd6"
+      "c5"
      ]
     },
     {
@@ -25188,8 +25206,7 @@
    ],
    "check": "stockfish 1000 ms, top 3",
    "accept": [
-    "Nxh5",
-    "Qd2"
+    "Nxh5"
    ],
    "filtered": [
     "best move wins material by force",
@@ -25572,26 +25589,26 @@
    "lines": [
     {
      "san": "h4",
-     "cp": 25,
+     "cp": 2,
      "line": [
       "h4",
       "Qe7",
       "Bxg7",
-      "Kxg7",
-      "d5",
-      "Kg8"
+      "Nxg7",
+      "O-O-O",
+      "Rfd8"
      ]
     },
     {
-     "san": "Bxg7",
-     "cp": 0,
+     "san": "Rg1",
+     "cp": -15,
      "line": [
-      "Bxg7",
+      "Rg1",
       "Qh4+",
-      "Ng3",
-      "Nxg3",
-      "Ng2",
-      "Qh5"
+      "Bg3",
+      "Qd8",
+      "O-O-O",
+      "Qa5"
      ]
     },
     {
@@ -25609,8 +25626,7 @@
    ],
    "check": "stockfish 1000 ms, top 3",
    "accept": [
-    "h4",
-    "Bxg7"
+    "h4"
    ],
    "filtered": [
     "material swings on the best line"
@@ -26161,26 +26177,26 @@
    "lines": [
     {
      "san": "Ra5",
-     "cp": 210,
+     "cp": 196,
      "line": [
       "Ra5",
+      "Qe7",
+      "Qf4",
       "c4",
-      "Rh4",
-      "Qe6",
-      "b3",
-      "Rd6"
+      "Rd1",
+      "Qe6"
      ]
     },
     {
-     "san": "Rd1",
-     "cp": 95,
+     "san": "Rhh4",
+     "cp": 102,
      "line": [
-      "Rd1",
+      "Rhh4",
       "c6",
       "Ra5",
-      "c4",
-      "e4",
-      "Qc7"
+      "Qd6",
+      "Qf4",
+      "c4"
      ]
     },
     {

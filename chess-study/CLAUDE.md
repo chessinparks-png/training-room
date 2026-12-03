@@ -38,6 +38,8 @@ and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
 Rebuild the drills: `node scripts/finishbuild.js && node scripts/tacticsbuild.js && node scripts/qpbuild.js && node scripts/build.js` (no engine).
 Only re-run `node scripts/finishit.js 1000` or `node scripts/qpcollect.js 1000` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
 top-3 set can shift. `validate.js` then flags every hand-written line or verdict that no longer matches; fix the text.
+`sf.js` reads the last complete MultiPV batch whose lines start with different moves: when the clock stops Stockfish it prints
+a mixed batch, and the old reader once listed a move twice and hid a real top-3 move. `validate.js` fails on any repeated top-3 move.
 Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Opening to Endgame") but the source of truth is now this folder.
 
 ## Rules that must not break

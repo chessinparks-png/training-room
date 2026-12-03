@@ -805,6 +805,7 @@ const TACTICS = [
   "side": "b",
   "m": "Bd4",
   "eq": [
+   "Ke3",
    "a5"
   ],
   "played": "Kf3",

@@ -36,3 +36,6 @@ for(const [name,cand,tfile] of [['finish','../analysis/finish_candidates.json','
   if(vb&&vb!==word(p.bestCp)){console.log(k,'why says',vb,'but eval is',p.bestCp,word(p.bestCp));tb++;}
   if(vp&&vp!==word(p.playedCp)){console.log(k,'wrong says',vp,'but eval is',p.playedCp,word(p.playedCp));tb++;}}
  console.log(name+' text checks bad',tb);if(tb)process.exitCode=1;}
+// Stored top-3 lines must start with three different moves (a stopped MultiPV search once repeated a move and hid a real one).
+{let dup=0;for(const f of ['finish','qp'])for(const p of require('../analysis/'+f+'_candidates.json').positions){const s=(p.lines||[]).map(l=>l.san);if(new Set(s).size<s.length){console.log(f,p.key,'top 3 repeats a move:',s.join(' '));dup++;}}
+ console.log('top-3 duplicates',dup);if(dup)process.exitCode=1;}
