@@ -14,7 +14,7 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `src/chess.js` | Own rules engine (FEN, legal moves, SAN in/out). Passes standard perft tests (start pos d4=197281, Kiwipete d3=97862, pos3 d5=674624, pos4 d3=9467). |
 | `src/data.js` | The four lessons (Philidor, Back rank, Lucena, Short side) with every alternative and wrong move, plus the quiz. Long-form explanations. |
 | `src/zen-data.js` | The calm version's one-line "say" text, mantras, and the "Which picture?" positions. Merges the checked move data from `data.js`. |
-| `src/zen.html` → `dist/two-pictures.html` | **Main app ("Two Pictures")**: home with Defending/Attacking, lessons, why? button, fingertips timer mode, Which picture? drill, your-games stats. |
+| `src/zen.html` → `dist/two-pictures.html` | **Main app ("Two Pictures")**: home asks one question ("What's the imbalance?") and offers **Today** (`#today`, `#today-new`): 5 drills from the ideas I miss most, at least one middlegame, endgame and tactics drill. Everything else (lessons, Finish it, Endgame tactics, Queen's Pawn plans, Which picture?, your games) sits in a collapsible **Library**. In Today and "All" modes the idea and mantra stay hidden until after my move. |
 | `src/full-lessons.html` → `dist/full-lessons.html` | Older, wordier version with the map, rules lists, quiz and stats table. Kept for reference. |
 | `src/omap.html` → `dist/opening-map.html` | **Opening → Endgame map**: per opening, the structures at move 15 and the endgames reached, with scores and example positions. |
 | `scripts/` | Game analysis: `sortgames.js` + `classify.js` (rook endings), `eg.js` (all endgames vs overall), `omap.js` + `omapdata.js` (opening map data), `validate.js` (every lesson move legal), `build.js` (inline everything into `dist/`). |
@@ -32,7 +32,7 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `analysis/` | JSON outputs of the scripts. |
 | `data/games-*.pgn` | My 1,165 Chess.com games (almost all 3+2 blitz), white and black. |
 
-Build: `node scripts/build.js`. Check: `npm test` (validate, then all Puppeteer tests incl. `tests/testfinish.js`).
+Build: `node scripts/build.js` (creates `dist/` if missing; runs from any folder). Check: `npm test` (validate, then all Puppeteer tests incl. `tests/testfinish.js`).
 In the cloud container: `apt-get install stockfish` (native, at /usr/games/stockfish), `PUPPETEER_SKIP_DOWNLOAD=1 npm i`,
 and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
 Rebuild the drills: `node scripts/finishbuild.js && node scripts/tacticsbuild.js && node scripts/qpbuild.js && node scripts/build.js` (no engine).
@@ -41,6 +41,13 @@ top-3 set can shift. `validate.js` then flags every hand-written line or verdict
 `sf.js` reads the last complete MultiPV batch whose lines start with different moves: when the clock stops Stockfish it prints
 a mixed batch, and the old reader once listed a move twice and hid a real top-3 move. `validate.js` fails on any repeated top-3 move.
 Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Opening to Endgame") but the source of truth is now this folder.
+
+Results stay on the device (localStorage, read and written through the `store` try/catch wrapper; the page works without it):
+`tp-results` = {"<set>:<game id#ply>": {n, ok, last}}, where right means solved first try with no hint or show; a miss, hint, show,
+or skipping after a miss is wrong, and skipping untouched records nothing. `tp-today` = today's picks {date, keys, done}, `tp-lib` = Library open.
+Today ranks ideas by (misses+1)/(tries+2), takes the weakest idea in each phase, then the next weakest ideas overall, one drill
+per idea (unseen first, then the lowest right rate, then the longest ago), in a phase-mixed order; the set stays fixed for the day.
+`tests/testtoday.js` covers it.
 
 ## Rules that must not break
 - **Every lesson move, alternative and wrong-move claim was checked against the Lichess tablebase**

@@ -62,7 +62,7 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
 
   // Queen's Pawn plan pages: title, both sides' three steps, the drill button leads to that structure's drills and back
   const { QP, QP_PLANS } = require('../src/qp-data.js');
-  for (const [k, P] of Object.entries(QP_PLANS)) { await go('home'); await p.click(`#qgo a[href="#plan-${k}"]`); await sl(200);
+  for (const [k, P] of Object.entries(QP_PLANS)) { await go('home'); if (!(await p.$eval('#lib', e => e.open))) await p.click('#lib summary'); await p.click(`#qgo a[href="#plan-${k}"]`); await sl(200);
     if (await p.$eval('#pname', e => e.textContent) !== P.name) errs.push('plan title ' + k);
     const li = await p.$$eval('#pbody ol li', e => e.map(x => x.textContent)); if (li.length !== 6 || !li[0].includes(P.white[0]) || !li[5].includes(P.black[2])) errs.push('plan steps ' + k);
     if ((await p.$$('#pb .sq .pc')).length < 10) errs.push('plan board ' + k);

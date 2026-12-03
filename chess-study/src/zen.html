@@ -52,11 +52,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .stat{font-size:clamp(40px,12vw,60px);font-weight:700;line-height:1}
 .fgame{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:15px}
 .plan h2{font-size:20px;margin:26px 0 8px;font-weight:700}.plan ol{margin:0;padding-left:20px;color:var(--mute)}.plan li{margin:0 0 10px}.plan li b{color:var(--ink,inherit);font-weight:600}.plan .rules{list-style:none;padding:0}
+.lib{margin-top:8px}.lib>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:700;padding:4px 2px}
+.lib>summary::-webkit-details-marker{display:none}.lib>summary::after{content:"+";color:var(--mute);font-weight:500}.lib[open]>summary::after{content:"–"}
+.lib h3{font-size:28px;line-height:1.1;margin:10px 0 6px;font-weight:700}
+.pic.today{background:var(--card)}.pic.today .go .pill.go1{background:var(--acc);color:var(--bg)}
 .st{margin:0 0 26px}.st p{margin:6px 0 0;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.sq.good,.sq.no .pc{animation:none}}
 </style></head><body><main>
 <section class="view" id="v-home">
- <h1>Two pictures.</h1>
+ <h1>What's the imbalance?</h1>
+ <p class="sub">One question before every move. Then find the move that fits it.</p>
+ <div class="pic today"><div class="mini board" id="m0"></div><h2>Today</h2><p id="tsub"></p>
+  <div class="go"><a class="pill go1" id="tstart" href="#today">Start</a><a class="pill" id="tnew" href="#today-new">Another set</a></div></div>
+ <details class="lib" id="lib"><summary>Library</summary>
+ <h3>Two pictures.</h3>
  <p class="sub">When it gets hectic, forget everything else. Ask one question: which picture am I heading for?</p>
  <div class="pic"><div class="mini board" id="m1"></div><h2>Defending</h2><p>Get your king in front of the pawn. Block it.</p>
   <div class="go"><a class="pill" href="#philidor">Philidor</a><a class="pill" href="#shortside">Short side</a><a class="pill" href="#passive">Back rank</a></div></div>
@@ -69,35 +78,36 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
  <div class="pic"><div class="mini board" id="m5"></div><h2>Queen's Pawn plans</h2><p>Your d4 games, moves 15 to 25. What each structure asks for, then find the plan move.</p>
   <div class="go" id="qgo"></div></div>
  <div class="links"><a href="#which">Which picture?</a><a href="#games">Your games</a></div>
+ </details>
 </section>
 <section class="view" id="v-lesson">
- <div class="top"><a href="#home">← Two pictures</a><span id="lname"></span><span class="clock" id="clock"></span></div>
+ <div class="top"><a href="#home">← Home</a><span id="lname"></span><span class="clock" id="clock"></span></div>
  <div class="board" id="lb"></div>
  <p class="say" id="say"></p><p class="deep" id="deep"></p><p class="mantra" id="mantra"></p>
  <div class="row"><button id="bw">why?</button><button id="bh">hint</button><button id="bs">show</button><button id="bb">back</button><button id="br">again</button><button id="bf">fingertips</button></div>
 </section>
 <section class="view" id="v-plan">
- <div class="top"><a href="#home">← Two pictures</a><span></span><span></span></div>
+ <div class="top"><a href="#home">← Home</a><span></span><span></span></div>
  <h1 id="pname" style="font-size:32px"></h1><p class="sub" id="plook"></p>
  <div class="board" id="pb"></div><p class="mantra" id="pmantra" style="margin-top:14px"></p>
  <div class="plan" id="pbody"></div>
  <div class="row"><a class="pill" id="pgo" style="background:var(--card);margin-top:8px">Find the plan move</a></div>
 </section>
 <section class="view" id="v-fin">
- <div class="top"><a href="#home" id="fback">← Two pictures</a><span id="fname"></span><span class="clock" id="fclock"></span></div>
+ <div class="top"><a href="#home" id="fback">← Home</a><span id="fname"></span><span class="clock" id="fclock"></span></div>
  <div class="board" id="fb"></div>
  <p class="say" id="fsay"></p><p class="deep" id="fdeep"></p><p class="mantra" id="fmantra"></p>
  <div class="row"><button id="fw">why?</button><button id="fh">hint</button><button id="fs">show</button><button id="fn">next</button><button id="fa">again</button><button id="ff">fingertips</button></div>
  <a class="fgame" id="flink" target="_blank" rel="noopener"></a>
 </section>
 <section class="view" id="v-which">
- <div class="top"><a href="#home">← Two pictures</a><span id="wn"></span><span></span></div>
+ <div class="top"><a href="#home">← Home</a><span id="wn"></span><span></span></div>
  <div class="board" id="wb"></div>
  <p class="say" id="wsay"></p><p class="mantra" id="wsub"></p>
  <div class="row" id="wrow"></div>
 </section>
 <section class="view" id="v-games">
- <div class="top"><a href="#home">← Two pictures</a><span></span><span></span></div>
+ <div class="top"><a href="#home">← Home</a><span></span><span></span></div>
  <h1 style="font-size:32px">Your endgames</h1>
  <p class="sub">From 1,165 blitz games. Not a talent problem. A speed-and-pictures problem.</p>
  <div class="st"><div class="stat">47% → 38%</div><p>Your score overall, then once a lasting queenless ending appears (two pieces or fewer each).</p></div>
@@ -169,28 +179,61 @@ const SETS={fin:{drills:FINISH,ideas:FINISH_IDEAS,title:'Finish it',clock:false,
  qp:{drills:QP,ideas:QP_PLANS,title:'Queen\'s Pawn plans',clock:false,go:'qgo',mini:'m5',plan:true}};
 for(const [pre,S] of Object.entries(SETS)){$(S.go).innerHTML=Object.entries(S.ideas).map(([k,v])=>`<a class="pill" href="#${S.plan?'plan':pre}-${k}">${esc(v.name)}</a>`).join('')+`<a class="pill" href="#${pre}-all">${S.plan?'All drills':'All of them'}</a>`;
  draw($(S.mini),new G(S.drills[0].fen),{mini:1,flip:S.drills[0].side==='b'});}
+for(const [pre,S] of Object.entries(SETS))S.drills.forEach(d=>d._set=pre);
+const IDEA=d=>SETS[d._set].ideas[d.idea],PHASE={qp:'middlegame',fin:'endgame',tac:'tactics'};
+/* results, kept on this device only: {"fin:<game#ply>":{n,ok,last}}; right = solved first try with no hint or show */
+const RK='tp-results',rget=()=>{try{return JSON.parse(store.get(RK)||'{}')||{}}catch(e){return {}}};
+function record(d,ok){const R=rget(),k=d._set+':'+d.key,r=R[k]||{n:0,ok:0,last:0};r.n++;if(ok)r.ok++;r.last=Date.now();R[k]=r;store.set(RK,JSON.stringify(R));}
+function ideaStats(){const R=rget(),st={};for(const S of Object.values(SETS))for(const d of S.drills){const k=d._set+':'+d.idea,r=R[d._set+':'+d.key],x=st[k]=st[k]||{n:0,miss:0};if(r){x.n+=r.n;x.miss+=r.n-r.ok;}}return st;}
+const day=()=>{const t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();};
+function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296;};}
+/* Today: 5 drills from the ideas I miss most (misses+1)/(tries+2), at least one per phase, then the next weakest ideas */
+function pickToday(salt,avoid){const r=rng(day()+salt),st=ideaStats(),R=rget(),av=new Set(avoid||[]);
+ const weak=k=>{const x=st[k]||{n:0,miss:0};return (x.miss+1)/(x.n+2);};
+ const ideas=[];for(const [pre,S] of Object.entries(SETS))for(const k of Object.keys(S.ideas))if(S.drills.some(d=>d.idea===k))ideas.push({pre,k,w:weak(pre+':'+k),t:r()});
+ ideas.sort((a,b)=>b.w-a.w||a.t-b.t);
+ const drillFrom=I=>{const c=SETS[I.pre].drills.filter(d=>d.idea===I.k).map(d=>{const x=R[I.pre+':'+d.key];return{d,s:(av.has(I.pre+':'+d.key)?2:0)+(x?1+x.ok/x.n:0),l:x?x.last:0,t:r()};});
+  c.sort((a,b)=>a.s-b.s||a.l-b.l||a.t-b.t);return c[0].d;};
+ const used=new Set(),out=[];const take=I=>{used.add(I.pre+':'+I.k);out.push(drillFrom(I));};
+ for(const pre of ['qp','fin','tac']){const I=ideas.find(x=>x.pre===pre);if(I)take(I);}
+ for(const I of ideas){if(out.length>=5)break;if(!used.has(I.pre+':'+I.k))take(I);}
+ const by={};out.forEach(d=>(by[d._set]=by[d._set]||[]).push(d));const mix=[];let last='';
+ while(mix.length<out.length){const ks=Object.keys(by).filter(k=>by[k].length).sort((a,b)=>by[b].length-by[a].length);const k=ks.find(x=>x!==last)||ks[0];mix.push(by[k].shift());last=k;}
+ return mix.map(d=>d._set+':'+d.key);}
+const ALL=Object.values(SETS).flatMap(S=>S.drills),byKey=k=>ALL.find(d=>d._set+':'+d.key===k);
+function today(fresh){let T=null;try{T=JSON.parse(store.get('tp-today')||'null')}catch(e){}
+ if(fresh||!T||T.date!==day()||!T.keys||!T.keys.every(byKey)){const prev=T&&T.keys||[];T={date:day(),keys:pickToday(fresh?String(Date.now()):'',fresh?prev:[]),done:false};store.set('tp-today',JSON.stringify(T));}
+ return T;}
+function home(){const T=today(),D=T.keys.map(byKey),n={};D.forEach(d=>n[PHASE[d._set]]=(n[PHASE[d._set]]||0)+1);
+ const tried=Object.keys(rget()).length;
+ $('tsub').textContent=(T.done?'Done for today. ':'')+`${D.length} positions from your games: `+['middlegame','endgame','tactics'].filter(k=>n[k]).map(k=>`${n[k]} ${k==='tactics'?(n[k]>1?'tactics':'tactic'):k}`).join(', ')+'. '+
+  (tried?'Picked from the ideas you miss most.':'No results yet, so a mix to start. It learns from what you miss.');
+ $('tstart').textContent=T.done?'Again':'Start';$('tnew').style.display=T.done?'':'none';
+ draw($('m0'),new G(D[0].fen),{mini:1,flip:D[0].side==='b'});}
+const TODAY={title:'Today',clock:false,today:true};
+$('lib').open=store.get('tp-lib')==='1';$('lib').addEventListener('toggle',()=>store.set('tp-lib',$('lib').open?'1':'0'));
 let SRC=SETS.fin,spre='fin';
-let FS=[],fset='',fi=0,fg,fsel=-1,flast=null,fgood=-1,fno=-1,fhint=-1,fsolved=false,fline='',fdeep='',fwhy='',ffast=false,ft0=0,ftick=null,fmiss=0,ftok=0;
+let FS=[],fset='',fi=0,fg,fsel=-1,flast=null,fgood=-1,fno=-1,fhint=-1,fsolved=false,fline='',fdeep='',fwhy='',ffast=false,ft0=0,ftick=null,fmiss=0,ftok=0,fdirty=false,fdone=false;
 const fd=()=>FS[fi];
-function fstart(set,pre){if(pre){spre=pre;SRC=SETS[pre];}$('fback').href=SRC.plan&&set!=='all'?'#plan-'+set:'#home';$('fback').textContent=SRC.plan&&set!=='all'?'← The plan':'← Two pictures';ftok++;fset=set;FS=set==='all'?SRC.drills.slice():SRC.drills.filter(d=>d.idea===set);fi=0;fmiss=0;clearInterval(ftick);$('fclock').textContent='';
+function fstart(set,pre){if(pre){spre=pre;SRC=pre==='today'?TODAY:SETS[pre];}$('fback').href=SRC.today?'#home':SRC.plan&&set!=='all'?'#plan-'+set:'#home';$('fback').textContent=SRC.plan&&set!=='all'?'← The plan':'← Home';ftok++;fset=set;FS=SRC.today?today().keys.map(byKey):set==='all'?SRC.drills.slice():SRC.drills.filter(d=>d.idea===set);fi=0;fmiss=0;clearInterval(ftick);$('fclock').textContent='';
  if(ffast||SRC.clock){ft0=Date.now();ftick=setInterval(()=>{$('fclock').textContent=Math.floor((Date.now()-ft0)/1000)+'s'},250);}
  fload();}
-function fload(){const d=fd();fg=new G(d.fen);fsel=-1;flast=null;fgood=-1;fno=-1;fhint=-1;fsolved=false;fdeep='';fwhy='';
+function fload(){const d=fd();fg=new G(d.fen);fsel=-1;flast=null;fgood=-1;fno=-1;fhint=-1;fsolved=false;fdeep='';fwhy='';fdirty=false;fdone=false;
  fline=`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.side==='w'?'White':'Black'} to move.`;
  const a=$('flink');a.href=d.link;a.textContent='Open the game ↗';frend();}
-function fend(){clearInterval(ftick);fsolved=true;
- if(ffast||SRC.clock){const sec=Math.round((Date.now()-ft0)/1000),k={fin:'fbest-',tac:'tbest-',qp:'qbest-'}[spre]+fset+(ffast?'':'-calm'),b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
+function fend(){clearInterval(ftick);fsolved=true;if(SRC.today){const T=today();T.done=true;store.set('tp-today',JSON.stringify(T));}
+ if(ffast||SRC.clock){const sec=Math.round((Date.now()-ft0)/1000),k=({fin:'fbest-',tac:'tbest-',qp:'qbest-'}[spre]||'ybest-')+fset+(ffast?'':'-calm'),b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
   fline=`Done in ${sec}s`+(fmiss?`, ${fmiss} miss${fmiss>1?'es':''}`:'')+'.'+(b?` Best ${Math.min(b,sec)}s.`:'');}
  else fline='That\'s the set. Again tomorrow.';fi=FS.length;frend();}
-function fnext(){if(fi+1>=FS.length){fend();return;}fi++;fload();}
+function fnext(){const d=fd();if(d&&!fdone&&fdirty){record(d,false);fdone=true;}if(fi+1>=FS.length){fend();return;}fi++;fload();}
 function frend(){const over=fi>=FS.length,d=over?FS[FS.length-1]:fd();
  draw($('fb'),fg,{flip:d.side==='b',last:flast,sel:fsel,hint:fhint,good:fgood,no:fno,tg:fsel>=0?fg.moves().filter(m=>m.from===fsel).map(m=>m.to):[]});
- $('fname').textContent=(fset==='all'?SRC.title:SRC.ideas[fset].name)+(over?'':` · ${fi+1}/${FS.length}`);
- $('fsay').textContent=ffast&&!over&&!fsolved?'':fline;$('fmantra').textContent=SRC.ideas[d.idea].mantra;
+ $('fname').textContent=(fset==='all'||SRC.today?SRC.title:SRC.ideas[fset].name)+(over?'':` · ${fi+1}/${FS.length}`);
+ $('fsay').textContent=ffast&&!over&&!fsolved?'':fline;const blind=fset==='all'||SRC.today,I=IDEA(d);$('fmantra').textContent=!blind?I.mantra:(fsolved||over)?(SRC.today?SETS[d._set].title+' · ':'')+I.name+'. '+I.mantra:'';
  $('fdeep').textContent=fdeep;$('fdeep').classList.toggle('on',!!fdeep&&!ffast);$('ff').classList.toggle('on',ffast);
  $('fw').style.display=ffast?'none':'';$('fh').style.display=$('fs').style.display=(ffast||fsolved||over)?'none':'';
  $('fn').style.display=(over||(ffast))?'none':'';$('flink').style.display=over?'none':'';}
-function fsolve(m,eqNote){const d=fd();const mv=fg.move(m);flast=[mv.from,mv.to];fgood=mv.to;fsel=-1;fhint=-1;fsolved=true;fdeep='';fwhy=d.why;
+function fsolve(m,eqNote){const d=fd();if(!fdone){record(d,!fdirty);fdone=true;}const mv=fg.move(m);flast=[mv.from,mv.to];fgood=mv.to;fsel=-1;fhint=-1;fsolved=true;fdeep='';fwhy=d.why;
  fline=d.say+(eqNote?` (${eqNote} works too.)`:'');frend();
  if(ffast){const t=ftok;setTimeout(()=>{if(t===ftok)fnext();},350);}}
 $('fb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||fsolved||fi>=FS.length)return;const d=fd();
@@ -201,10 +244,10 @@ $('fb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||fsol
  const san=clean(m.san);
  if(san===clean(d.m)){fsolve(m);return;}
  if(d.eq.map(clean).includes(san)){fsolve(m,m.san);return;}
- fno=from;fmiss++;fline='Not that one.';fdeep='';fwhy=san===clean(d.played)?d.wrong:d.hint;frend();setTimeout(()=>{fno=-1;},400);});
+ fno=from;fmiss++;fdirty=true;fline='Not that one.';fdeep='';fwhy=san===clean(d.played)?d.wrong:d.hint;frend();setTimeout(()=>{fno=-1;},400);});
 $('fw').onclick=()=>{fdeep=fdeep?'':fwhy;frend();};
-$('fh').onclick=()=>{const d=fd();const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fhint=m?m.from:-1;fline=d.hint;fwhy='';fdeep='';frend();};
-$('fs').onclick=()=>{const d=fd();const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fsolve(m);};
+$('fh').onclick=()=>{const d=fd();fdirty=true;const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fhint=m?m.from:-1;fline=d.hint;fwhy='';fdeep='';frend();};
+$('fs').onclick=()=>{const d=fd();fdirty=true;const m=fg.moves().find(x=>clean(x.san)===clean(d.m));fsolve(m);};
 $('fn').onclick=()=>fnext();
 $('fa').onclick=()=>fstart(fset);
 $('ff').onclick=()=>{ffast=!ffast;fstart(fset);};
@@ -229,10 +272,11 @@ function which(){const q=PICS[wi];draw($('wb'),new G(q.fen),{flip:q.to==='b'});$
 function route(){const h=(location.hash||'#home').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
  if(ZEN.some(z=>z.id===h)){$('v-lesson').classList.add('on');window._why='';start(h);}
  else if(/^(fin|tac|qp)-./.test(h)&&(()=>{const [p,k]=[h.split('-')[0],h.slice(h.indexOf('-')+1)];return k==='all'||SETS[p].ideas[k];})()){$('v-fin').classList.add('on');fstart(h.slice(h.indexOf('-')+1),h.split('-')[0]);}
+ else if(h==='today'||h==='today-new'){if(h==='today-new'){today(true);history.replaceState(null,'','#today');}$('v-fin').classList.add('on');fstart('today','today');}
  else if(/^plan-/.test(h)&&QP_PLANS[h.slice(5)]){$('v-plan').classList.add('on');ftok++;clearInterval(ftick);$('fclock').textContent='';plan(h.slice(5));}
  else if(h==='which'){$('v-which').classList.add('on');which();}
  else if(h==='games'){$('v-games').classList.add('on');}
- else{$('v-home').classList.add('on');tok++;ftok++;clearInterval(tick);clearInterval(ftick);}
+ else{$('v-home').classList.add('on');tok++;ftok++;clearInterval(tick);clearInterval(ftick);home();}
  scrollTo(0,0);}
 addEventListener('hashchange',route);route();
 }
