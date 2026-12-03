@@ -1,2 +1,4 @@
 tools/.cache/
 dist/
+chess-study/analysis/evals.json.tmp
+chess-study/analysis/evals.json.bak

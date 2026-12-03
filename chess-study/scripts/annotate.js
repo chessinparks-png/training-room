@@ -1,11 +1,12 @@
 // Annotate every game with Stockfish: eval per ply, the turning move, eval at endgame entry.
 // Usage: node scripts/annotate.js [movetimeMs=50] [workers=4] [stockfishPath=stockfish]
-// Output: analysis/evals.json (cached; games already in it are skipped on re-run).
+// Output: analysis/evals.json. Resumable: progress is saved every SAVE_EVERY games (atomic write) and on
+// Ctrl-C / kill; on re-run, games already in evals.json are skipped. Only games in progress are redone.
 // Evals are centipawns from White's side after each ply; mates are stored as ±(10000 - plies).
 const fs = require('fs'); const { spawn } = require('child_process'); const { Game } = require('../src/chess.js');
 const MT = +process.argv[2] || 50, NW = +process.argv[3] || 4;
 const SF = process.argv[4] || (fs.existsSync('/usr/games/stockfish') ? '/usr/games/stockfish' : 'stockfish');
-const OUT = 'analysis/evals.json';
+const OUT = 'analysis/evals.json', SAVE_EVERY = 5;
 const files = [['data/games-white.pgn', 'w'], ['data/games-black.pgn', 'b']];
 const val = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
 
@@ -79,7 +80,11 @@ function summarize(g, ev) {
 }
 
 (async () => {
-  const cache = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { meta: {}, games: [] };
+  let cache = { meta: {}, games: [] };
+  for (const f of [OUT, OUT + '.bak']) { if (!fs.existsSync(f)) continue;
+    try { cache = JSON.parse(fs.readFileSync(f, 'utf8')); console.log(`resuming from ${f}: ${cache.games.length} games already done`); break; }
+    catch (e) { console.log(`${f} unreadable (${e.message}), trying backup`); } }
+  if (cache.meta && cache.meta.movetimeMs && cache.meta.movetimeMs !== MT) console.log(`note: cache was made at ${cache.meta.movetimeMs} ms, now ${MT} ms`);
   const done = new Set(cache.games.map(g => g.link)); const todo = games.filter(g => !done.has(g.link));
   console.log(`${games.length} games, ${todo.length} to analyse, ${todo.reduce((s, g) => s + g.fens.length, 0)} positions, ${MT} ms each, ${NW} engines`);
   const pool = await Promise.all(Array.from({ length: NW }, async () => { const e = engine(); await e.init(); return e; }));
@@ -89,11 +94,15 @@ function summarize(g, ev) {
     turningMove: 'largest win% drop (Lichess win% model) by the side that did not win; in draws the largest drop by either side',
     endgame: 'same test as scripts/omap.js (queenless and ≤2 pieces each, or ≤1 piece each, lasting 3 plies); ply = first ply of that run',
     tablebase: 'not used: tablebase.lichess.ovh was blocked by the network policy. eg.tablebaseCandidate marks ≤7-piece entries to recheck.' };
-    fs.writeFileSync(OUT, JSON.stringify(cache)); };
-  await Promise.all(pool.map(async e => { while (idx < todo.length) { const g = todo[idx++]; await e.newGame();
+    const tmp = OUT + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(cache));
+    if (fs.existsSync(OUT)) fs.copyFileSync(OUT, OUT + '.bak'); fs.renameSync(tmp, OUT); };
+  let stopping = false;
+  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { if (stopping) return; stopping = true;
+    save(); console.log(`\n${sig}: saved ${cache.games.length} games; re-run to continue`); pool.forEach(e => e.p.kill()); process.exit(130); });
+  await Promise.all(pool.map(async e => { while (idx < todo.length && !stopping) { const g = todo[idx++]; await e.newGame();
     const ev = [], dep = []; for (const f of g.fens) { const r = await e.evalFen(f); ev.push(r.cp); dep.push(r.d); }
     const { fens, ...rest } = g; cache.games.push({ ...rest, evals: ev, minDepth: Math.min(...dep), ...summarize(g, ev) });
-    if (++n % 25 === 0) { save(); console.log(`${n}/${todo.length}  ${((Date.now() - t0) / 1000 / 60).toFixed(1)} min`); } }
+    if (++n % SAVE_EVERY === 0) { save(); if (n % 25 === 0) console.log(`${n}/${todo.length}  ${((Date.now() - t0) / 1000 / 60).toFixed(1)} min`); } }
     e.send('quit'); }));
   save(); console.log('done', n);
 })();
