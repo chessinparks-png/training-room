@@ -1,0 +1,8 @@
+dist/
+node_modules/
+chess-study/analysis/evals.json.tmp
+chess-study/analysis/evals.json.bak
+chess-study/analysis/tablebase_cache.json.tmp
+chess-study/analysis/tablebase_cache.json.bak
+chess-study/tests/shots/
+chess-study/analysis/*.png

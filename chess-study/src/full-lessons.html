@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rook Endings: Philidor & Lucena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's endgame notebook — calm, exact, every move with its reason.
+   IDEA: the park-table board plus the margin notes a strong player writes beside each move.
+   PICTURE: the live board, large, at the top of every lesson; the map is a branching flow.
+   COLOUR and TYPE: tournament green ground band, wood board, one hot accent for the critical move; Archivo + Source Sans 3.
+   LAYOUT: tabs row, board left / notes right above 860px, stacked on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f2,#0e1714);--card:light-dark(#fff,#16231e);--ink:light-dark(#14201b,#e8eee9);--mute:light-dark(#5b6b63,#9fb2a8);--green:#123c2f;--line:light-dark(#dfe4dd,#2a3a33);--acc:#e8553a;--ok:light-dark(#1d7a4c,#5fd39a);--warn:light-dark(#9a6a00,#f2c14e);--bad:light-dark(#b8361e,#ff8a70);--lt:#efd8b3;--dk:#b4875f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+header{background:var(--green);color:#eaf3ee;padding:18px max(4vw,14px) 0}
+header h1{font-size:clamp(24px,4vw,34px);font-weight:800}
+header p{margin:4px 0 12px;color:#b9d3c6;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#cfe3d8;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:20px max(4vw,14px) 48px}
+.view{display:none}.view.on{display:block}
+.lay{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr);gap:16px}}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;max-width:560px;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px -12px #0008,0 0 0 4px #5b3d22;user-select:none;touch-action:manipulation}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;padding:0;border:0;border-radius:0;min-height:0}
+.pc{display:block;width:94%;height:94%}
+.sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
+.sq.last{box-shadow:inset 0 0 0 999px #f6d24a55}.sq.sel{box-shadow:inset 0 0 0 999px #3fa36b77}
+.sq.hint{box-shadow:inset 0 0 0 4px var(--acc)}
+.sq.tg::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#1d4d3a66}
+.sq.tg.cap::after{width:84%;height:84%;background:none;border:5px solid #1d4d3a66}
+.pc{pointer-events:none}.pc.w{color:#fff;text-shadow:0 0 1px #000,0 0 1px #000,0 0 2px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}.pc.b{color:#1a1a1a;text-shadow:0 1px 0 #fff6}
+.co{position:absolute;font:700 clamp(10px,2.9vw,13px)/1 "Source Sans 3",sans-serif;pointer-events:none}.co.f{right:3px;bottom:2px}.co.r{left:3px;top:3px}
+.sq.l .co{color:var(--dk)}.sq.d .co{color:var(--lt)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--line);margin-bottom:8px}
+.lt h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+.intro{color:var(--mute);margin:0 0 14px}
+.note{border-left:4px solid var(--line);padding:10px 14px;margin:12px 0;border-radius:0 10px 10px 0;background:light-dark(#f2f5f1,#1b2a24);min-height:70px}
+.note b{font-family:Archivo,sans-serif}
+.note.ok{border-color:var(--ok)}.note.warn{border-color:var(--warn)}.note.bad{border-color:var(--bad)}.note.you{border-color:var(--acc)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--green);color:#fff;border-color:var(--green)}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.done{background:var(--ok)}.dots i.cur{background:var(--acc)}
+.moves{font-size:15px;color:var(--mute);word-spacing:3px}
+ol.rules{margin:6px 0 0;padding-left:22px}ol.rules li{margin:5px 0}
+h3{font-size:19px;margin:18px 0 6px}
+.flow{display:grid;gap:14px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.node.q{background:var(--green);color:#eaf3ee;border-color:var(--green)}
+.node h3{margin:0 0 4px;font-size:18px}.node p{margin:0}
+.br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.br{grid-template-columns:minmax(0,1fr)}}
+.col{display:grid;gap:10px;align-content:start}
+.lab{font:800 14px Archivo,sans-serif;color:var(--acc)}
+.res{float:right;font:800 13px Archivo,sans-serif;padding:2px 9px;border-radius:99px;color:#fff}.res.D{background:#3d6f9e}.res.W{background:#1d7a4c}.res.L{background:#b8361e}
+.node a.go{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--acc)}
+.princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.princ div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.princ b{display:block;font-family:Archivo,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;white-space:nowrap}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;min-width:90px}.bar span{display:block}
+.big{font:800 clamp(28px,6vw,48px)/1 Archivo,sans-serif;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 18px}
+.small{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.pc{transition:transform .15s}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 5px}}
+</style></head><body><!--PIECES-->
+<header><h1>Rook endings, part 1</h1><p>Philidor and Lucena: the plans, the reason behind every move, and how one turns into the other.</p>
+<nav id="nav"></nav></header>
+<main>
+<section class="view" id="v-map">
+ <h2 style="font-size:clamp(26px,3.6vw,36px)">One question decides every rook-and-pawn vs. rook ending</h2>
+ <p class="intro" style="max-width:68ch;margin-top:8px">Can the attacking king get in front of its pawn while the defending king is cut off? Philidor is the defender saying no. Lucena is what happens when he says it too late. Tap any box to play it.</p>
+ <div class="flow">
+  <div class="node q"><h3>Is the defending king in front of the pawn?</h3><p>On the pawn's file, ahead of it.</p></div>
+  <div class="br">
+   <div class="col"><div class="lab">Yes</div>
+    <div class="node"><span class="res D">Draw</span><h3>Philidor</h3><p>Rook on your 3rd rank keeps their king out. When the pawn steps up, check from behind.</p><a class="go" href="#philidor">Play it →</a></div>
+    <div class="node"><span class="res L">Lost</span><h3>…but the rook goes home</h3><p>The passive back-rank defense. With a center or bishop pawn, their king reaches the 6th and the net closes.</p><a class="go" href="#passive">Play it →</a></div>
+   </div>
+   <div class="col"><div class="lab">No, it got pushed aside</div>
+    <div class="node"><span class="res D">Draw</span><h3>Short side, long side</h3><p>King to the short side, rook to the long side, checks from far away.</p><a class="go" href="#shortside">Play it →</a></div>
+    <div class="node"><span class="res W">Win</span><h3>Lucena</h3><p>King cut off by a file, pawn on the 7th, attacker's king in front. Build the bridge.</p><a class="go" href="#lucena">Play it →</a></div>
+   </div>
+  </div>
+ </div>
+ <h3 style="font-size:24px;margin-top:30px">How this helps with a full board of pawns</h3>
+ <p class="intro" style="max-width:68ch">Most rook endings eventually come down to these positions. Knowing them tells you what to aim for ten moves earlier.</p>
+ <div class="princ">
+  <div><b>Every pawn trade helps the defender.</b>Fewer pawns means you are closer to a Philidor draw. When you are ahead, avoid trades. When you are behind, look for them.</div>
+  <div><b>Cutting off the king is often worth a pawn.</b>The Lucena only wins because of the cutoff. Without it, the defender's king gets in front.</div>
+  <div><b>Defending: get the king in front.</b>If it can't, send it to the short side and keep your rook far away on the long side.</div>
+  <div><b>Rooks belong far away and active.</b>A rook that checks from distance draws. A rook that guards the back rank loses.</div>
+ </div>
+</section>
+<section class="view" id="v-lesson"><div class="lay"><div><div class="board" id="lb"></div></div><div class="lt" id="lt"></div></div></section>
+<section class="view" id="v-quiz"><div class="lay"><div><div class="board" id="qb"></div></div><div class="lt" id="qt"></div></div></section>
+<section class="view" id="v-games"><div id="gt"></div></section>
+</main>
+<script>/*CHESS*/</script>
+<script>/*DATA*/</script>
+<script>
+{
+const G=MiniChess.Game;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>s.replace(/[+#]/g,'');
+const TABS=[['map','Map'],['philidor','Philidor'],['passive','Back rank'],['lucena','Lucena'],['shortside','Short side'],['quiz','Win or draw?'],['games','Your games']];
+$('nav').innerHTML=TABS.map(([h,t])=>`<a href="#${h}" id="n-${h}">${t}</a>`).join('');
+
+function draw(el,g,o){o=o||{};let h='';
+ for(let k=0;k<64;k++){const i=o.flip?63-k:k;const f=i&7,r=i>>3;const p=g.b[i];
+  const cls=['sq',(f+r)%2?'d':'l'];if(o.last&&o.last.includes(i))cls.push('last');if(o.sel===i)cls.push('sel');if(o.hint===i)cls.push('hint');
+  if(o.tg&&o.tg.includes(i)){cls.push('tg');if(p)cls.push('cap');}
+  const rl=k%8===0;
+  h+=`<button class="${cls.join(' ')}" data-i="${i}" aria-label="${MiniChess.name(i)}">${p?`<svg class="pc" viewBox="0 0 45 45"><use href="#p-${p===p.toUpperCase()?'w':'b'}${p.toUpperCase()}"/></svg>`:''}${k>=56?`<span class="co f">${'abcdefgh'[f]}</span>`:''}${rl?`<span class="co r">${8-r}</span>`:''}</button>`;}
+ el.innerHTML=h;}
+
+/* ---------- lessons ---------- */
+let L=null,g=null,si=0,sel=-1,last=null,note=null,played=[],hintSq=-1,busy=false;
+let tok=0;
+function start(id,keep){tok++;L=LESSONS.find(x=>x.id===id);g=new G(L.fen);si=0;sel=-1;last=null;played=[];hintSq=-1;note={c:'',t:L.intro};for(let k=0;k<(keep||0);k++)apply(L.steps[k]);if(keep)note={c:'',t:'Taken back. Try again.'};auto();}
+function step(){return L.steps[si];}
+function apply(s){const m=g.move(s.m);if(!m){note={c:'bad',t:'Something went wrong with this line. Tap Restart.'};si=L.steps.length;return;}last=[m.from,m.to];played.push(m.san);si++;}
+function auto(){busy=false;
+ if(si<L.steps.length&&!step().you){busy=true;rend();const t=tok;setTimeout(()=>{if(t!==tok)return;const s=step();apply(s);note={c:'',t:`<b>${esc(L.side==='w'?'Black':'White')} plays ${esc(s.m)}.</b> ${esc(s.why)}`,keep:note&&note.c==='ok'?note:null};auto();},650);return;}
+ rend();}
+function rend(){draw($('lb'),g,{flip:L.side==='b',last,sel,tg:sel>=0?g.moves().filter(m=>m.from===sel).map(m=>m.to):[],hint:hintSq});
+ const s=step();const done=si>=L.steps.length;
+ const youIdx=L.steps.map((x,i)=>x.you?i:-1).filter(i=>i>=0);
+ let n='';if(note&&note.keep)n+=`<div class="note ${note.keep.c}">${note.keep.t}</div>`;
+ if(note)n+=`<div class="note ${note.c}">${note.t}</div>`;
+ if(!done&&s.you&&!busy)n+=`<div class="note you"><b>Your move as ${L.side==='w'?'White':'Black'}.</b> Tap a piece, then a square.</div>`;
+ if(done)n+=`<div class="note ok"><b>Done.</b> ${esc(L.end)}</div>`;
+ $('lt').innerHTML=`<span class="tag">You play ${L.side==='w'?'White':'Black'} · goal: ${L.tag}</span><h2>${esc(L.title)}</h2>
+  <div class="dots">${youIdx.map(i=>`<i class="${i<si?'done':i===si?'cur':''}"></i>`).join('')}</div>${n}
+  <div class="ctl">${done?'':'<button id="bh">Hint</button><button id="bs">Show me</button>'}<button id="bb">Take back</button><button id="br" class="${done?'pri':''}">Restart</button></div>
+  <p class="moves">${played.length?esc(played.join('  ')):'&nbsp;'}</p>
+  <h3>The plan</h3><ol class="rules">${L.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`;
+ const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
+ on('br',()=>start(L.id));
+ on('bh',()=>{if(busy)return;const s=step();const m=g.moves().find(x=>clean(x.san)===clean(s.m));hintSq=m?m.from:-1;note={c:'warn',t:`<b>Hint.</b> ${esc(s.hint||'Look at the plan below.')}`};rend();});
+ on('bs',()=>{if(busy)return;const s=step();hintSq=-1;sel=-1;apply(s);note={c:'ok',t:`<b>${esc(s.m)}.</b> ${esc(s.why)}`};auto();});
+ on('bb',()=>{if(busy||!played.length)return;let target=si-1;while(target>0&&!L.steps[target].you)target--;
+  start(L.id,target);});
+}
+$('lb').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||!L||busy)return;const s=step();if(!s||!s.you)return;
+ const i=+b.dataset.i;const p=g.b[i];const mine=p&&((p===p.toUpperCase())===(g.turn==='w'));
+ if(sel<0||mine&&i!==sel){if(mine){sel=i;hintSq=-1;rend();}return;}
+ if(i===sel){sel=-1;rend();return;}
+ const m=g.moves().find(x=>x.from===sel&&x.to===i&&(!x.promo||x.promo==='Q'));sel=-1;
+ if(!m){rend();return;}
+ const san=clean(m.san);hintSq=-1;
+ if(san===clean(s.m)){apply(s);note={c:'ok',t:`<b>${esc(s.m)} ✓</b> ${esc(s.why)}`};auto();return;}
+ if((s.eq||[]).map(clean).includes(san)){apply(s);note={c:'ok',t:`<b>${esc(m.san)} ✓ works just as well.</b> To keep one clean line, the board continues with ${esc(s.m)}. ${esc(s.why)}`};auto();return;}
+ const w=s.wrong&&Object.keys(s.wrong).find(k=>clean(k)===san);
+ if(w!==undefined&&w)note={c:'bad',t:`<b>${esc(m.san)}?</b> ${esc(s.wrong[w])}`};
+ else if((s.alt||[]).map(clean).includes(san))note={c:'warn',t:`<b>${esc(m.san)}</b> ${esc(s.altMsg)}`};
+ else note={c:'bad',t:`<b>${esc(m.san)}: not the plan move here.</b> ${esc(s.hint||'')}`};
+ rend();});
+
+/* ---------- quiz ---------- */
+let qi=0,qa=null,qs=0;
+function quiz(){const q=QUIZ[qi];const qg=new G(q.fen);draw($('qb'),qg,{flip:q.to==='Black'});
+ $('qt').innerHTML=`<span class="tag">Position ${qi+1} of ${QUIZ.length} · score ${qs}</span><h2>${esc(q.to)} to move. Win for White, or draw?</h2>
+ <p class="intro">Name the structure first, then decide. Every answer is checked against the tablebase.</p>
+ <div class="ctl"><button id="qw" class="${qa==='W'?'pri':''}">White wins</button><button id="qd" class="${qa==='D'?'pri':''}">Draw</button></div>
+ ${qa?`<div class="note ${qa===q.a?'ok':'bad'}"><b>${qa===q.a?'Right':'Not quite'}. ${q.a==='W'?'White wins.':'Draw.'}</b> ${esc(q.why)}</div><div class="ctl"><button class="pri" id="qn">${qi<QUIZ.length-1?'Next position':'Start over'}</button></div>`:''}`;
+ const ans=a=>{if(qa)return;qa=a;if(a===q.a)qs++;quiz();};
+ $('qw').onclick=()=>ans('W');$('qd').onclick=()=>ans('D');
+ if($('qn'))$('qn').onclick=()=>{qa=null;if(qi<QUIZ.length-1)qi++;else{qi=0;qs=0;}quiz();};}
+
+/* ---------- your games ---------- */
+const GS=[['Opponent has a passed pawn',11,0,1,10,'Rook vs. passed pawns (module 2)'],['Pawns on both wings, no passers',15,3,3,9,'Structure plans (module 4)'],['Both sides have passers (race)',13,3,3,7,'Rook vs. passed pawns (module 2)'],['You have a passed pawn',11,3,4,4,'Rook behind the passer; a-pawn (module 3)'],['Double rooks',28,4,4,20,'When to trade a pair of rooks (module 5)'],['Other',2,0,1,1,'']];
+function games(){const row=([n,t,w,d,l,nx])=>`<tr><td>${esc(n)}<div class="small">${esc(nx)}</div></td><td class="n">${t}</td><td class="n">${w}–${d}–${l}</td><td><div class="bar"><span style="width:${w/t*100}%;background:#1d7a4c"></span><span style="width:${d/t*100}%;background:#3d6f9e"></span><span style="width:${l/t*100}%;background:#b8361e"></span></div></td></tr>`;
+ $('gt').innerHTML=`<h2 style="font-size:clamp(26px,3.6vw,36px)">Your rook endings: the problem is getting to these positions, not holding them</h2>
+ <p class="intro" style="max-width:70ch;margin-top:8px">From 1,165 games, almost all 3+2 blitz. 80 of them reached a lasting rook ending: the first position with only kings, rooks and pawns that held for at least two moves.</p>
+ <div class="stats"><div class="card"><div class="big">13–16–51</div><div class="small">wins, draws, losses in those 80</div></div>
+ <div class="card"><div class="big">4–4–21</div><div class="small">from equal pawns</div></div>
+ <div class="card"><div class="big">6–7–6</div><div class="small">when you were a pawn up</div></div>
+ <div class="card"><div class="big">16</div><div class="small">losses on time</div></div></div>
+ <div class="card"><table><thead><tr><th>Structure when the rook ending began</th><th class="n">Games</th><th class="n">W–D–L</th><th>Share</th></tr></thead><tbody>${GS.map(row).join('')}</tbody></table></div>
+ <h3 style="font-size:22px;margin-top:24px">What this says</h3>
+ <div class="princ">
+  <div><b>Enemy passed pawns are your biggest leak.</b>11 games, no wins. That is rook against pawns: counting, bringing the king, rook behind the pawn. It should be the next module.</div>
+  <div><b>Equal endings slip away.</b>4–4–21 with equal pawns means the trouble starts before the textbook positions. The structure modules aim at that stretch of the game.</div>
+  <div><b>Extra pawns don't convert.</b>6–7–6 when a pawn up. Lucena thinking (cut the king off first, keep pawns on) is where to start.</div>
+  <div><b>Speed matters too.</b>16 losses on time. Knowing the plan cold is what makes these endings quick to play.</div>
+ </div>
+ <p class="small" style="margin-top:16px">Structure is read from the first lasting rook-ending position. A passed pawn means no enemy pawns ahead of it on its own or neighbouring files.</p>`;}
+
+/* ---------- routing ---------- */
+function route(){const h=(location.hash||'#map').slice(1);const id=TABS.some(t=>t[0]===h)?h:'map';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.id==='n-'+id));
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+ if(id==='map')$('v-map').classList.add('on');
+ else if(id==='quiz'){$('v-quiz').classList.add('on');quiz();}
+ else if(id==='games'){$('v-games').classList.add('on');games();}
+ else{$('v-lesson').classList.add('on');start(id);}
+ scrollTo(0,0);}
+addEventListener('hashchange',route);route();
+}
+</script></body></html>

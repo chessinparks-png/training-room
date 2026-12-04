@@ -21,9 +21,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Two Pictures (chess-study/): build the installable app; only the built folder is published, at /two-pictures/
+      - name: Build Two Pictures
+        run: node chess-study/scripts/build.js
+      # The Training Room is published as before (everything except .git and .github); chess-study/ sources and analysis are left out
+      - name: Assemble site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          tar --exclude=./.git --exclude=./.github --exclude=./.gitignore --exclude=./chess-study -cf - . | tar -xf - -C "$RUNNER_TEMP/site"
+          cp -R chess-study/dist/app "$RUNNER_TEMP/site/two-pictures"
+          test ! -e "$RUNNER_TEMP/site/chess-study"
+          test -s "$RUNNER_TEMP/site/two-pictures/index.html" && test -s "$RUNNER_TEMP/site/two-pictures/sw.js"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/site
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Verify the live site
@@ -31,9 +45,11 @@ jobs:
           URL="${{ steps.deployment.outputs.page_url }}"
           for i in $(seq 1 30); do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$URL") && [ "$code" = 200 ] && break; sleep 10; done
-          for f in "" index.html manifest.webmanifest sw.js precache.json js/app.js data/training.json data/repertoire.json engine/stockfish-19-lite-single.wasm assets/icons/apple-touch-icon.png; do
+          for f in "" index.html manifest.webmanifest sw.js precache.json js/app.js data/training.json data/repertoire.json engine/stockfish-19-lite-single.wasm assets/icons/apple-touch-icon.png two-pictures/ two-pictures/manifest.webmanifest two-pictures/sw.js two-pictures/icons/apple-touch-icon.png; do
             printf "%-45s " "$f"; curl -s -o /dev/null -w "%{http_code} %{content_type} %{size_download}\n" "$URL$f"; done
           test "$(curl -s -o /dev/null -w '%{http_code}' "${URL}engine/stockfish-19-lite-single.wasm")" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' "${URL}two-pictures/")" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' "${URL}chess-study/analysis/omap.json")" = 404
   verify:
     needs: deploy
     runs-on: ubuntu-latest

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening to Endgame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and plain, same as Two Pictures — results, not judgments.
+   IDEA: a trail map: each opening is a trailhead, structures are the paths, endgames are where you arrive.
+   PICTURE: a three-stage flow per opening with bars sized by games, plus the real positions you reached.
+   COLOUR and TYPE: stone white / night slate, sage and moss, one muted clay for losses; Figtree only.
+   LAYOUT: one centered column, max 560px; list view, then a detail view per opening. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3ef,#121513);--ink:light-dark(#1d221f,#e6ebe7);--mute:light-dark(#727b75,#8d9891);--faint:light-dark(#c9cec9,#38423c);--acc:light-dark(#3f6b4c,#8fc7a0);--clay:light-dark(#b0664a,#e09a7c);--lt:light-dark(#ebe8df,#c9c6bb);--dk:light-dark(#9fae98,#7d8c77);--card:light-dark(#fff,#1a1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:clamp(32px,8.6vw,44px);line-height:1.05;margin:16px 0 8px;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.1;margin:6px 0 4px}
+h3{font-size:14px;font-weight:600;color:var(--mute);margin:26px 0 10px;letter-spacing:.01em}
+.sub{color:var(--mute);margin:0 0 22px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{font:500 16px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-decoration:none;background:var(--card);border-radius:14px;padding:12px 16px;margin-bottom:8px;min-height:44px}
+.op b{font-weight:600}.op .n{color:var(--mute);font-size:14px}
+.op .sc{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.drop{color:var(--clay)}.up{color:var(--acc)}
+.track{grid-column:1/-1;height:6px;border-radius:3px;background:var(--faint);overflow:hidden;display:flex}
+.track span{display:block;height:100%}
+.top{display:flex;align-items:center;min-height:44px;color:var(--mute)}
+.top a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.big{font-size:clamp(40px,12vw,58px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.pair{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 4px}.pair p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.stage{background:var(--card);border-radius:14px;padding:14px 16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--faint)}
+.row:first-child{border-top:0}
+.row .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--faint);overflow:hidden;display:flex}
+.row .bar span{display:block;height:100%}
+.row .meta{color:var(--mute);font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.arrow{text-align:center;color:var(--faint);font-size:22px;line-height:1;margin:6px 0}
+.notes p{margin:0 0 10px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border-radius:8px;overflow:hidden}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
+.pc{display:block;width:94%;height:94%}
+.co{position:absolute;font:700 clamp(10px,2.9vw,13px)/1 Figtree,sans-serif}.sq.l .co{color:#7d8c77}.sq.d .co{color:#f4f2ec}.co.f{right:3px;bottom:2px}.co.r{left:3px;top:3px}
+.cap{color:var(--mute);font-size:15px;margin:8px 0 0}.cap a{color:var(--acc);display:inline-flex;min-height:44px;align-items:center}
+.key{color:var(--mute);font-size:15px}.key dt{font-weight:600;color:var(--ink);margin-top:10px}.key dd{margin:2px 0 0}
+.legend{display:flex;gap:14px;color:var(--mute);font-size:13px;margin:6px 0 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+</style></head><body><!--PIECES--><main>
+<section id="list">
+ <h1>Where your openings lead.</h1>
+ <p class="sub" id="intro"></p>
+ <div class="tabs"><button id="tw" class="on">As White</button><button id="tb">As Black</button></div>
+ <div id="ops"></div>
+ <div class="legend"><span><i style="background:var(--acc)"></i>win</span><span><i style="background:var(--faint)"></i>draw</span><span><i style="background:var(--clay)"></i>loss</span></div>
+ <h3>How to read this</h3>
+ <dl class="key">
+  <dt>Overall → endgame</dt><dd>Your score in all games with this opening, then in the games that reached an endgame: no queens and two pieces or fewer each, or one piece or fewer each.</dd>
+  <dt>Middlegame structure</dt><dd>The center after move 15. <b>d4–d5 standoff:</b> both d-pawns still face each other. <b>Locked center:</b> a pawn chain blocks the d- or e-file (d5 vs d6, e5 vs e6). <b>Open center:</b> one or no d/e pawns left. <b>Isolated d-pawn:</b> either side has one. <b>Fluid center:</b> everything else.</dd>
+  <dt>No engine yet</dt><dd>These are results, not move-by-move judgments. With an engine, each game could also show where it turned.</dd>
+ </dl>
+</section>
+<section id="detail" hidden></section>
+</main>
+<script>/*CHESS*/</script>
+<script>const D=/*OMAP*/;</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let side='w';
+$('intro').textContent=`${D.total.toLocaleString()} blitz games. You score ${D.s}% overall and ${D.eS}% once a game reaches an endgame. Each opening below shows the path from first moves to final ending.`;
+const bar=w=>{const t=w[0]+w[1]+w[2];return `<span style="width:${w[0]/t*100}%;background:var(--acc)"></span><span style="width:${w[1]/t*100}%;background:var(--faint)"></span><span style="width:${w[2]/t*100}%;background:var(--clay)"></span>`;};
+function list(){$('tw').classList.toggle('on',side==='w');$('tb').classList.toggle('on',side==='b');
+ $('ops').innerHTML=D.ops.map((o,i)=>[o,i]).filter(([o])=>o.me===side).map(([o,i])=>{const d=o.eS!=null?o.eS-o.s:0;
+  return `<a class="op" href="#op${i}"><span><b>${esc(o.fam)}</b> <span class="n">${o.n} games</span></span><span class="sc">${o.s}% → <span class="${d<=-8?'drop':d>=8?'up':''}">${o.eS??'–'}%</span></span><div class="track">${bar(o.wdl)}</div></a>`;}).join('');}
+$('tw').onclick=()=>{side='w';list();};$('tb').onclick=()=>{side='b';list();};
+function board(fen,flip){const g=new MiniChess.Game(fen);let h='';for(let k=0;k<64;k++){const i=flip?63-k:k,p=g.b[i],f=i&7,r=i>>3;h+=`<div class="sq ${(f+r)%2?'d':'l'}">${p?`<svg class="pc" viewBox="0 0 45 45"><use href="#p-${p===p.toUpperCase()?'w':'b'}${p.toUpperCase()}"/></svg>`:''}${k>=56?`<span class="co f">${'abcdefgh'[f]}</span>`:''}${k%8===0?`<span class="co r">${8-r}</span>`:''}</div>`;}return `<div class="board" role="img" aria-label="Chess position">${h}</div>`;}
+const rows=a=>a.map(x=>`<div class="row"><span>${esc(x.n)}</span><span class="meta">${x.c} · ${x.s}%</span><div class="bar">${bar(x.wdl)}</div></div>`).join('');
+function notes(o){const n=[];
+ if(o.eS!=null&&o.eN>=5){const d=o.eS-o.s;n.push(d<=-8?`Your score drops from ${o.s}% to ${o.eS}% once these games reach an endgame.`:d>=8?`You actually score better in the endgame here: ${o.eS}% against ${o.s}% overall.`:`Your endgame score (${o.eS}%) is about the same as your overall score.`);}
+ const st=o.sts.filter(x=>x.c>=8);if(st.length>=2){const b=[...st].sort((x,y)=>y.s-x.s);n.push(`From move 15 you do best in the ${b[0].n.toLowerCase()} (${b[0].s}%) and worst in the ${b[b.length-1].n.toLowerCase()} (${b[b.length-1].s}%).`);}
+ const eg=o.egs.filter(x=>x.c>=5);if(eg.length){const w=[...eg].sort((x,y)=>x.s-y.s)[0];n.push(`Your toughest ending from this opening: ${w.n.toLowerCase()}, ${w.s}% in ${w.c} games.`);}
+ if(o.time>=3)n.push(`${o.time} of the endgame losses were on time.`);
+ n.push('Silman\'s question for move 15: which imbalance is mine, and which side of the board does it point to?');
+ return n.map(t=>`<p>${esc(t)}</p>`).join('');}
+function detail(i){const o=D.ops[i];if(!o){location.hash='';return;}const flip=o.me==='b';
+ $('detail').innerHTML=`<div class="top"><a href="#">← All openings</a></div>
+ <h2>${esc(o.fam)}</h2><p class="sub" style="margin:0">As ${o.me==='w'?'White':'Black'} · ${o.n} games</p>
+ <div class="pair"><div><div class="big">${o.s}%</div><p>overall</p></div><div><div class="big ${o.eS!=null&&o.eS-o.s<=-8?'drop':''}">${o.eS??'–'}%</div><p>in ${o.eN} endgames</p></div></div>
+ <h3>The path</h3>
+ <div class="stage"><div class="row"><span>${esc(o.fam)}</span><span class="meta">${o.n} · ${o.s}%</span><div class="bar">${bar(o.wdl)}</div></div></div>
+ <div class="arrow">↓ move 15</div><div class="stage">${rows(o.sts)}</div>
+ <div class="arrow">↓ endgame</div><div class="stage">${o.egs.length?rows(o.egs):'<p class="cap">Too few endgames to show.</p>'}</div>
+ <h3>What stands out</h3><div class="notes">${notes(o)}</div>
+ ${o.ex1?`<h3>Your most common structure: ${esc(o.ex1.st.toLowerCase())}</h3>${board(o.ex1.fen,flip)}<p class="cap">Move 15 against ${esc(o.ex1.opp)}, ${esc(o.ex1.date)}. <a href="${esc(o.ex1.link)}">Open the game</a></p>`:''}
+ ${o.ex2?`<h3>A loss from your most common ending</h3>${board(o.ex2.fen,flip)}<p class="cap">${esc(o.ex2.type)}, material ${o.ex2.mat>0?'+':''}${o.ex2.mat} for you, against ${esc(o.ex2.opp)}, ${esc(o.ex2.date)}. <a href="${esc(o.ex2.link)}">Open the game</a></p>`:''}`;}
+function route(){const m=location.hash.match(/^#op(\d+)$/);if(m){$('list').hidden=true;$('detail').hidden=false;detail(+m[1]);side=D.ops[+m[1]]?.me||side;}else{$('detail').hidden=true;$('list').hidden=false;list();}scrollTo(0,0);}
+addEventListener('hashchange',route);route();
+}
+</script></body></html>

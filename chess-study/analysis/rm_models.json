@@ -1,0 +1,107 @@
+{
+ "pawnup": {
+  "key": "172895405090#67",
+  "link": "https://www.chess.com/game/live/172895405090",
+  "fen": "5r2/2k3pp/p1P5/1B1R4/P3n3/8/6PP/6K1 w - - 0 34",
+  "side": "w",
+  "moveNo": "34.",
+  "played": "Rd7+",
+  "line": [
+   "Rd7+",
+   "Kb6",
+   "Rb7+",
+   "Ka5",
+   "Be2",
+   "Rc8",
+   "Bf3",
+   "Nc5"
+  ],
+  "cp": 362,
+  "depth": 23,
+  "check": "stockfish 2000 ms"
+ },
+ "active": {
+  "key": "173466717590#48",
+  "link": "https://www.chess.com/game/live/173466717590",
+  "fen": "5rk1/1p3ppp/2p1b3/p1P5/8/5B2/P4PPP/R5K1 b - - 0 24",
+  "side": "b",
+  "moveNo": "24...",
+  "played": "Rd8",
+  "line": [
+   "Rd8",
+   "Rb1",
+   "g5",
+   "h3",
+   "Rd7",
+   "a3",
+   "Kg7",
+   "Be2"
+  ],
+  "cp": 249,
+  "depth": 21,
+  "check": "stockfish 2000 ms"
+ },
+ "rooks": {
+  "key": "170087162290#69",
+  "link": "https://www.chess.com/game/live/170087162290",
+  "fen": "7k/1p2p2r/p7/6p1/4p1B1/8/P4K2/7R w - - 0 35",
+  "side": "w",
+  "moveNo": "35.",
+  "played": "Rxh7+",
+  "line": [
+   "Rxh7+",
+   "Kxh7",
+   "Bc8",
+   "b6",
+   "Ke3",
+   "Kg7",
+   "Bxa6",
+   "Kf6"
+  ],
+  "cp": 313,
+  "depth": 23,
+  "check": "stockfish 2000 ms"
+ },
+ "bn": {
+  "key": "172627421582#64",
+  "link": "https://www.chess.com/game/live/172627421582",
+  "fen": "8/1p3pk1/1R6/2p1P3/3p1P2/1b3N2/r5P1/1K6 b - - 1 32",
+  "side": "b",
+  "moveNo": "32...",
+  "played": "c4",
+  "line": [
+   "Bd5",
+   "Rd6",
+   "Bc4",
+   "e6",
+   "Re2",
+   "exf7",
+   "Kxf7",
+   "Ne5+"
+  ],
+  "cp": 180,
+  "depth": 19,
+  "check": "stockfish 2000 ms"
+ },
+ "oppb": {
+  "key": "174415794034#98",
+  "link": "https://www.chess.com/game/live/174415794034",
+  "fen": "8/8/1b2kp1p/1P1R4/2B1P3/5p2/7r/4K3 b - - 3 49",
+  "side": "b",
+  "moveNo": "49...",
+  "played": "Rc2",
+  "line": [
+   "f2+",
+   "Ke2",
+   "Ke7",
+   "Rf5",
+   "Rh1",
+   "Kd2",
+   "Re1",
+   "Be2"
+  ],
+  "cp": 224,
+  "depth": 22,
+  "check": "stockfish 2000 ms"
+ }
+}
