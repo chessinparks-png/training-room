@@ -5,7 +5,7 @@ const U='file://'+process.cwd()+'/dist/full-lessons.html#';const sl=ms=>new Prom
 (async()=>{const b=await puppeteer.launch({args:['--no-sandbox']});const p=await b.newPage();
 const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));
 await p.setViewport({width:390,height:844});
-const fen=()=>p.evaluate(()=>[...document.querySelectorAll('#lb .sq')].map(s=>{const c=s.querySelector('.pc');return c?s.dataset.i+c.className+c.textContent:'';}).join(''));
+const fen=()=>p.evaluate(()=>[...document.querySelectorAll('#lb .sq')].map(s=>{const c=s.querySelector('.pc');return c?s.dataset.i+c.querySelector('use').getAttribute('href'):'';}).join(''));
 const txt=()=>p.$eval('#lt',e=>e.innerText);
 const go=async id=>{await p.goto(U+id);await p.evaluate(()=>location.reload());await sl(900);};
 const tap=async(f,t)=>{await p.click(`#lb .sq[data-i="${f}"]`);await p.click(`#lb .sq[data-i="${t}"]`);};

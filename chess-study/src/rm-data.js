@@ -213,6 +213,16 @@ const RM = [
   "side": "b",
   "m": "h4",
   "eq": [],
+  "line": [
+   "h4",
+   "Kg2",
+   "Bd5+",
+   "Kf2",
+   "Be6",
+   "Kg2",
+   "Kg7",
+   "Kf2"
+  ],
   "played": "hxg4",
   "say": "h4. Keep the pawns on. You're the one a pawn up.",
   "why": "Trading pawns brings the draw closer. h4 fixes their kingside pawns and keeps your a-pawn as the trump: h4 Kg2 Bd5+ Kf2 Be6. Stockfish: clearly better.",
@@ -232,6 +242,16 @@ const RM = [
   "side": "b",
   "m": "Rb1",
   "eq": [],
+  "line": [
+   "Rb1",
+   "Ke4",
+   "Rxb3",
+   "Kd5",
+   "Be1",
+   "Ra8",
+   "Rb1",
+   "Rb8"
+  ],
   "played": "Rf1+",
   "say": "Rb1. Go after b3 now. The check only helps their king.",
   "why": "You're a pawn down and b3 is the loose one. Straight there: Rb1 Ke4 Rxb3 Kd5. Stockfish: a little worse.",
@@ -251,6 +271,16 @@ const RM = [
   "side": "w",
   "m": "Rd5",
   "eq": [],
+  "line": [
+   "Rd5",
+   "Na5",
+   "Rxc5",
+   "Nc4",
+   "Kd1",
+   "Na3",
+   "g5",
+   "Kh7"
+  ],
   "played": "Rc7",
   "say": "Rd5. Keep the bishop and go after their pawns.",
   "why": "A pawn up, keep a minor piece on: the pure rook ending is the hardest to win. Rd5 hits c5 and the bishop stays: Rd5 Na5 Rxc5 Nc4. Stockfish: clearly better.",
@@ -272,6 +302,16 @@ const RM = [
   "eq": [
    "g4"
   ],
+  "line": [
+   "Bc2",
+   "Rxa2",
+   "Rxa7",
+   "Ra1+",
+   "Bd1",
+   "Ke6",
+   "h3",
+   "h5"
+  ],
   "played": "Rc6+",
   "say": "Bc2. Keep your bishop. It's the piece that holds their e-pawn.",
   "why": "Their e3 pawn is close to queening. Bc2 blocks their rook on the 2nd rank and covers d1 and e4, and the rook still takes a7: Bc2 Rxa2 Rxa7 Ra1+ Bd1. Stockfish: about level. g4 also holds.",
@@ -291,6 +331,16 @@ const RM = [
   "side": "w",
   "m": "Rd1",
   "eq": [],
+  "line": [
+   "Rd1",
+   "f4",
+   "exf4",
+   "d4",
+   "Rc1",
+   "d3",
+   "Rxc4",
+   "Re2+"
+  ],
   "played": "Nxa5",
   "say": "Rd1. Wake the rook up before you take anything.",
   "why": "Their rook is already on your 2nd rank and yours is still on a1. Rd1 hits d5 and gets behind their pawns: Rd1 f4 exf4 d4 Rc1 d3 Rxc4. Stockfish: winning.",
@@ -310,6 +360,16 @@ const RM = [
   "side": "w",
   "m": "Rg7+",
   "eq": [],
+  "line": [
+   "Rg7+",
+   "Kh8",
+   "Re7",
+   "Kg8",
+   "Kf2",
+   "Bf5",
+   "Ke2",
+   "Kf8"
+  ],
   "played": "Rf4",
   "say": "Rg7+. Keep the rook on the 7th.",
   "why": "With your pawn on h6, their king is stuck on the back rank as long as your rook stays on the 7th: Rg7+ Kh8 Re7 Kg8 Kf2. Stockfish: clearly better.",
@@ -329,6 +389,16 @@ const RM = [
   "side": "w",
   "m": "Ke6",
   "eq": [],
+  "line": [
+   "Ke6",
+   "g4",
+   "Rc8+",
+   "Kb5",
+   "Rc7",
+   "Bf8",
+   "Rxg7",
+   "Bxg7"
+  ],
   "played": "Rc8+",
   "say": "Ke6. Your rook is active. Now bring the king.",
   "why": "Your rook already owns the 8th. On e6 the king hits the e7 bishop and the rook comes to c7: Ke6 g4 Rc8+ Kb5 Rc7 Bf8 Rxg7 Bxg7. Their king is cut off on the queenside and yours is among their pawns. Stockfish: clearly better.",
@@ -348,6 +418,16 @@ const RM = [
   "side": "b",
   "m": "g6",
   "eq": [],
+  "line": [
+   "g6",
+   "Rh1",
+   "Rd7",
+   "Ke4",
+   "Nc5+",
+   "Kd5",
+   "Rd8",
+   "Kc6"
+  ],
   "played": "Kf8",
   "say": "g6. Make room for your king before their rook gets to h8.",
   "why": "Their rook is heading for the h-file. g6 gives your king a square and keeps your own rook free to work: g6 Rh1 Rd7 Ke4 Nc5+ Kd5. Stockfish: a little worse.",
@@ -367,6 +447,16 @@ const RM = [
   "side": "w",
   "m": "Rc1",
   "eq": [],
+  "line": [
+   "Rc1",
+   "a5",
+   "Ke3",
+   "c5",
+   "dxc6",
+   "bxc6",
+   "Rxc6",
+   "Ra7"
+  ],
   "played": "Rh1",
   "say": "Rc1. The rook to the half-open c-file.",
   "why": "Your bishop is the bad piece, so the rook has to do the work. On c1 it hits c7 at once: Rc1 a5 Ke3 c5 dxc6 bxc6 Rxc6. Their pawns come apart and the rook gets in. Stockfish: about level.",
@@ -386,6 +476,16 @@ const RM = [
   "side": "b",
   "m": "Rxc2",
   "eq": [],
+  "line": [
+   "Rxc2",
+   "Nxc2",
+   "Nd7",
+   "h4",
+   "Ne5",
+   "c5",
+   "Nf3+",
+   "Kg3"
+  ],
   "played": "Rf1",
   "say": "Rxc2. Trade the rooks. Theirs is the useful one.",
   "why": "Your rook on c1 only looks active: it attacks nothing. Theirs stands behind the c-pawn and pushes it home. After the trade your knight heads for the c-pawn: Rxc2 Nxc2 Nd7 h4 Ne5 c5. Stockfish: a little worse.",
@@ -408,6 +508,16 @@ const RM = [
    "Kg3",
    "Kf3"
   ],
+  "line": [
+   "Kh3",
+   "Re7",
+   "Rxe7+",
+   "Kxe7",
+   "Re6+",
+   "Kf7",
+   "Kh4",
+   "Nf2"
+  ],
   "played": "Re2",
   "say": "Kh3. Bring the king, and take the rook trade when they offer it.",
   "why": "You're the exchange up: every rook trade helps you. Kh3 hits the knight and gets the king in, and if they offer the trade, take it: Kh3 Re7 Rxe7+ Kxe7 Re6+. Stockfish: winning. Kg3 and Kf3 work too.",
@@ -427,6 +537,16 @@ const RM = [
   "side": "w",
   "m": "Rxe3",
   "eq": [],
+  "line": [
+   "Rxe3",
+   "Nxe3",
+   "Ne4",
+   "Kd7",
+   "Nc5+",
+   "Kc7",
+   "Kc3",
+   "Nf5"
+  ],
   "played": "Rf4",
   "say": "Rxe3. Trade the rooks while theirs is the active one.",
   "why": "Their rook on e3 is in your camp; yours has nothing to attack. Without rooks your knight gets to c5 and their extra pawn counts for less: Rxe3 Nxe3 Ne4 Kd7 Nc5+. Stockfish: a little worse.",
@@ -446,6 +566,16 @@ const RM = [
   "side": "b",
   "m": "Ra2+",
   "eq": [],
+  "line": [
+   "Ra2+",
+   "Kc3",
+   "Kc7",
+   "Re3",
+   "Ra3+",
+   "Kd4",
+   "Rxe3",
+   "Kxe3"
+  ],
   "played": "Rxd3+",
   "say": "Ra2+. Keep the rook. It's the only thing stopping the a-pawn.",
   "why": "Your bishop can't stop the a-pawn alone: its road to a8 is blocked by your own c6 pawn. So the rook stays on: Ra2+ Kc3 Kc7 Re3 Ra3+ Kd4. Stockfish: clearly worse, but alive.",
@@ -465,6 +595,14 @@ const RM = [
   "fen": "8/8/8/8/5p2/2KRrPk1/3N4/8 w - - 5 62",
   "side": "w",
   "m": "Kc4",
+  "line": [
+   "Kc4",
+   "Kf2",
+   "Rd4",
+   "Ra3",
+   "Kd5",
+   "Kg3"
+  ],
   "eq": [
    "Nf1+",
    "Kc2",
@@ -500,6 +638,16 @@ const RM = [
   "fen": "2R5/2Rrk1p1/p2npp2/1p5p/3p1P2/P7/4K1PP/8 w - - 2 35",
   "side": "w",
   "m": "Rxd7+",
+  "line": [
+   "Rxd7+",
+   "Kxd7",
+   "Rg8",
+   "Ne8",
+   "Rh8",
+   "e5",
+   "Rxh5",
+   "Ke6"
+  ],
   "eq": [],
   "played": "Kd3",
   "alt": [],
@@ -531,6 +679,16 @@ const RM = [
   "fen": "8/k1p5/p6p/1p4b1/8/1B1r1R1P/P4KP1/8 b - - 7 39",
   "side": "b",
   "m": "Rd2+",
+  "line": [
+   "Rd2+",
+   "Ke1",
+   "Rxg2",
+   "Rc3",
+   "Bf4",
+   "Rf3",
+   "Be5",
+   "Rf5"
+  ],
   "eq": [],
   "played": "Rxf3+",
   "alt": [],
@@ -562,6 +720,16 @@ const RM = [
   "fen": "6k1/1pp3p1/p2p3p/2PP4/2n1N3/P5PP/1r2R3/5K2 b - - 6 36",
   "side": "b",
   "m": "Rb3",
+  "line": [
+   "Rb3",
+   "a4",
+   "Rd3",
+   "Rc2",
+   "Rd4",
+   "cxd6",
+   "cxd6",
+   "Ke2"
+  ],
   "eq": [
    "Rb1+"
   ],
@@ -595,6 +763,16 @@ const RM = [
   "fen": "7r/7R/1kp5/2n1pB2/4Pp1P/1p3P2/1PP5/2K5 b - - 5 41",
   "side": "b",
   "m": "Rg8",
+  "line": [
+   "Rg8",
+   "Bg4",
+   "Nxe4",
+   "Re7",
+   "Nf6",
+   "Rxe5",
+   "Nxg4",
+   "fxg4"
+  ],
   "eq": [],
   "played": "Rxh7",
   "alt": [],
@@ -626,6 +804,16 @@ const RM = [
   "fen": "8/8/4p2p/4k1p1/1p1pP1P1/1p1b1P1P/1P3KN1/3rR3 b - - 1 52",
   "side": "b",
   "m": "Rd2+",
+  "line": [
+   "Rd2+",
+   "Kg3",
+   "Rxb2",
+   "f4+",
+   "gxf4+",
+   "Nxf4",
+   "Bc4",
+   "Ng6+"
+  ],
   "eq": [],
   "played": "Rxe1",
   "alt": [],
@@ -657,6 +845,16 @@ const RM = [
   "fen": "8/6p1/2pk3p/2Nb4/PP1K3P/r1R3P1/8/8 b - - 0 52",
   "side": "b",
   "m": "Ra1",
+  "line": [
+   "Ra1",
+   "a5",
+   "Rd1+",
+   "Nd3",
+   "Ra1",
+   "Nb2",
+   "Rb1",
+   "Nc4+"
+  ],
   "eq": [],
   "played": "Rxc3",
   "alt": [],
@@ -688,6 +886,16 @@ const RM = [
   "fen": "8/5nk1/2p5/2P1r3/8/6P1/4R2P/4K3 b - - 0 48",
   "side": "b",
   "m": "Rxc5",
+  "line": [
+   "Rxc5",
+   "Rf2",
+   "Ne5",
+   "Kf1",
+   "Rc1+",
+   "Ke2",
+   "Rc2+",
+   "Kf1"
+  ],
   "eq": [],
   "played": "Rxe2+",
   "alt": [],
@@ -719,6 +927,16 @@ const RM = [
   "fen": "8/2p3k1/1p4p1/2nPp2p/2P4P/P3P3/2B3PK/1R3r2 b - - 3 40",
   "side": "b",
   "m": "Rf2",
+  "line": [
+   "Rf2",
+   "Bd1",
+   "Rd2",
+   "a4",
+   "e4",
+   "Kg1",
+   "Nd3",
+   "Kf1"
+  ],
   "eq": [],
   "played": "Rxb1",
   "alt": [],
@@ -750,6 +968,14 @@ const RM = [
   "fen": "7k/7p/1p4p1/2b5/5P2/p6P/P2rR1P1/4R2K b - - 6 34",
   "side": "b",
   "m": "Rd4",
+  "line": [
+   "Rd4",
+   "Re4",
+   "Rd2",
+   "R1e2",
+   "Rd1+",
+   "Kh2"
+  ],
   "eq": [
    "Rd3",
    "Rd7"
@@ -787,6 +1013,16 @@ const RM = [
    "Kf8",
    "Kf7"
   ],
+  "line": [
+   "Kf6",
+   "Bb1",
+   "Ke7",
+   "Rg1",
+   "Rb2",
+   "Kg3",
+   "Nb3",
+   "Rd1"
+  ],
   "played": "Nxe4",
   "say": "Kf6. Keep the good knight. The e4 pawn will still be there.",
   "why": "Your knight on c5 is great and their bishop is bad: its pawns are on light squares. Keep the knight and bring the king: Kf6 Bb1 Ke7 Rg1 Rb2. Stockfish: clearly better. Kf7 and Kf8 too.",
@@ -806,6 +1042,16 @@ const RM = [
   "side": "b",
   "m": "Rb8",
   "eq": [],
+  "line": [
+   "Rb8",
+   "Rb2",
+   "Ke7",
+   "a3",
+   "a5",
+   "bxa5",
+   "Ra8",
+   "Nb3"
+  ],
   "played": "Re8",
   "say": "Rb8. Keep the rooks on. With a bad bishop, the ending without them is worse.",
   "why": "Your bishop is hemmed in by c6 and d5 and their knight sits on d4. The rook can still make play: Rb8 Rb2 Ke7 a3 a5, opening a file. Stockfish: a little worse.",
@@ -825,6 +1071,16 @@ const RM = [
   "side": "b",
   "m": "Bf5",
   "eq": [],
+  "line": [
+   "Bf5",
+   "Ne6",
+   "c5+",
+   "Ka5",
+   "Re2",
+   "Nd8",
+   "Rxb2",
+   "Nf7+"
+  ],
   "played": "c5+",
   "say": "Bf5. Shut the f-file with the bishop first.",
   "why": "Their only play is the rook on the f-file. Bf5 blocks it and covers c2 and b1, then c5+ chases the king: Bf5 Ne6 c5+ Ka5 Re2. Stockfish: clearly better.",
@@ -844,6 +1100,16 @@ const RM = [
   "side": "b",
   "m": "Rg8",
   "eq": [],
+  "line": [
+   "Rg8",
+   "Rg6",
+   "Rh8",
+   "Rg4",
+   "Kb6",
+   "Bg6",
+   "a3",
+   "bxa3"
+  ],
   "played": "b3",
   "say": "Rg8. Take the open g-file, then go for h4.",
   "why": "Their bishop is bad (most of its pawns are on light squares) and h4 is on a dark one, where it can never guard it. Rg8 Rg6 Rh8 Rg4 Kb6: your rook gets behind h4 and theirs has to defend. Stockfish: about level.",
@@ -864,6 +1130,16 @@ const RM = [
   "m": "Bg5+",
   "eq": [
    "Bd6+"
+  ],
+  "line": [
+   "Bg5+",
+   "Rd7",
+   "Ra8",
+   "Bb7",
+   "Rh8",
+   "Kg7",
+   "Rb8",
+   "Rf7"
   ],
   "played": "h5",
   "say": "Bg5+. Keep the rooks on. Opposite bishops alone are a draw.",
@@ -886,6 +1162,16 @@ const RM = [
   "eq": [
    "Rd4"
   ],
+  "line": [
+   "Bd6+",
+   "Kh3",
+   "a4",
+   "Rf5",
+   "Kb6",
+   "Rd5",
+   "Rc2",
+   "h5"
+  ],
   "played": "b4",
   "say": "Bd6+. Check first, then push. Your bishop takes their king's squares.",
   "why": "Opposite bishops, rooks on, and two queenside pawns for you. Bd6+ gains a move and the a-pawn runs: Bd6+ Kh3 a4 Rf5 Kb6. Stockfish: winning. Rd4 also works.",
@@ -905,6 +1191,16 @@ const RM = [
   "side": "b",
   "m": "Kf8",
   "eq": [],
+  "line": [
+   "Kf8",
+   "Rg3",
+   "Rh2",
+   "Rf3",
+   "Ke7",
+   "Bh3",
+   "Rh1",
+   "Kg4"
+  ],
   "played": "Kh7",
   "say": "Kf8. Get your king off their bishop's color.",
   "why": "Their bishop is on light squares. Your king on a dark square can't be checked by it: Kf8 Rg3 Rh2 Rf3 Ke7. Stockfish: a little better.",
@@ -926,6 +1222,16 @@ const RM = [
   "eq": [
    "Rd2",
    "Rb2"
+  ],
+  "line": [
+   "a3",
+   "Kg2",
+   "Rd2",
+   "e5",
+   "Re2",
+   "Rh1",
+   "Rxe5",
+   "Rh7+"
   ],
   "played": "Kf6",
   "say": "a3. Your passed pawn is your counterplay. Push it now.",

@@ -27,6 +27,16 @@ const TACTICS = [
   "side": "w",
   "m": "Rd7+",
   "eq": [],
+  "line": [
+   "Rd7+",
+   "Ke6",
+   "Rxd4",
+   "Ke7",
+   "c4",
+   "bxc4+",
+   "Rxc4",
+   "Re6"
+  ],
   "played": "Re5+",
   "say": "Rd7+. It wins a pawn.",
   "why": "39.Rd7+ Ke6 40.Rxd4 Ke7 41.c4 bxc4+. Stockfish: clearly better after Rd7+, about level after your Re5+.",
@@ -45,6 +55,16 @@ const TACTICS = [
   "side": "w",
   "m": "Qxc5+",
   "eq": [],
+  "line": [
+   "Qxc5+",
+   "Ke8",
+   "Qc8+",
+   "Ke7",
+   "Qxb7+",
+   "Kd6",
+   "Qb8+",
+   "Kc6"
+  ],
   "played": "gxf4",
   "say": "Qxc5+. It wins the queen.",
   "why": "38.Qxc5+ Ke8 39.Qc8+ Ke7 40.Qxb7+ Kd6. Stockfish: winning after Qxc5+, winning after your gxf4.",
@@ -66,6 +86,16 @@ const TACTICS = [
    "Qa7",
    "Qf3"
   ],
+  "line": [
+   "Qh4+",
+   "Kf7",
+   "Qh7+",
+   "Kf8",
+   "Qxg6",
+   "Qxf4",
+   "Qd3",
+   "Ke7"
+  ],
   "played": "g3",
   "say": "Qh4+. The forcing move.",
   "why": "39.Qh4+ Kf7 40.Qh7+ Kf8 41.Qxg6 Qxf4. Stockfish: winning after Qh4+, clearly better after your g3.",
@@ -84,6 +114,16 @@ const TACTICS = [
   "side": "w",
   "m": "Rxa3+",
   "eq": [],
+  "line": [
+   "Rxa3+",
+   "Kb4",
+   "Rxa6",
+   "Kc5",
+   "f5",
+   "b1=Q",
+   "f6",
+   "Qg1+"
+  ],
   "played": "Rb3",
   "say": "Rxa3+. It wins a piece.",
   "why": "51.Rxa3+ Kb4 52.Rxa6 Kc5 53.f5 b1=Q. Stockfish: clearly worse after Rxa3+, losing after your Rb3.",
@@ -103,6 +143,16 @@ const TACTICS = [
   "m": "cxd4",
   "eq": [
    "Bg6+"
+  ],
+  "line": [
+   "cxd4",
+   "Ke7",
+   "Bc2",
+   "Be2",
+   "Bg6",
+   "Bf3",
+   "h5",
+   "Bxh5"
   ],
   "played": "h5",
   "say": "cxd4. It wins a pawn.",
@@ -124,6 +174,16 @@ const TACTICS = [
   "eq": [
    "cxd4"
   ],
+  "line": [
+   "Bg6+",
+   "Kg8",
+   "cxd4",
+   "Be2",
+   "Kf6",
+   "Bc4",
+   "h6",
+   "Bb3"
+  ],
   "played": "h6",
   "say": "Bg6+. It wins a pawn.",
   "why": "42.Bg6+ Kg8 43.cxd4 Be2 44.Kf6 Bc4. Stockfish: winning after Bg6+, about level after your h6.",
@@ -142,6 +202,16 @@ const TACTICS = [
   "side": "w",
   "m": "Rg1+",
   "eq": [],
+  "line": [
+   "Rg1+",
+   "Kh3",
+   "Rh7+",
+   "Rh4",
+   "Rh1+",
+   "Kg3",
+   "R7xh4",
+   "Be2"
+  ],
   "played": "Kd6",
   "say": "Rg1+. The forcing move.",
   "why": "Rg1+ Kh3 Rh7+ Rh4 Rh1+ Kg3 R7xh4: the checks win their rook. 47.Rg1+ Kh3 48.Rh7+ Rh4 49.Rh1+ Kg3. Stockfish: winning after Rg1+, a little worse after your Kd6.",
@@ -160,6 +230,16 @@ const TACTICS = [
   "side": "w",
   "m": "Rg1+",
   "eq": [],
+  "line": [
+   "Rg1+",
+   "Kf4",
+   "Rxg6",
+   "Ke3",
+   "Rg3+",
+   "Ke4",
+   "Rg1",
+   "d4"
+  ],
   "played": "Kc5",
   "say": "Rg1+. It wins a pawn.",
   "why": "48.Rg1+ Kf4 49.Rxg6 Ke3 50.Rg3+ Ke4. Stockfish: about level after Rg1+, clearly worse after your Kc5.",
@@ -178,6 +258,16 @@ const TACTICS = [
   "side": "b",
   "m": "gxh5",
   "eq": [],
+  "line": [
+   "gxh5",
+   "f5",
+   "Qd4",
+   "Kf3",
+   "Kg7",
+   "Qh2",
+   "Qc3+",
+   "Kf4"
+  ],
   "played": "Kg7",
   "say": "gxh5. It wins a pawn.",
   "why": "42...gxh5 43.f5 Qd4 44.Kf3 Kg7 45.Qh2. Stockfish: clearly better after gxh5, a little better after your Kg7.",
@@ -196,6 +286,16 @@ const TACTICS = [
   "side": "b",
   "m": "Rxh4+",
   "eq": [],
+  "line": [
+   "Rxh4+",
+   "Kg1",
+   "Ra4",
+   "cxb6",
+   "cxb6",
+   "Rc6",
+   "Rd4",
+   "Rxb6"
+  ],
   "played": "Rd4",
   "say": "Rxh4+. It wins a pawn.",
   "why": "44...Rxh4+ 45.Kg1 Ra4 46.cxb6 cxb6 47.Rc6. Stockfish: a little better after Rxh4+, losing after your Rd4.",
@@ -214,6 +314,16 @@ const TACTICS = [
   "side": "b",
   "m": "Ra1+",
   "eq": [],
+  "line": [
+   "Ra1+",
+   "Rf1",
+   "Rxf1+",
+   "Kxf1",
+   "Kxd6",
+   "fxg7",
+   "Nf6",
+   "Ke2"
+  ],
   "played": "Nxf6",
   "say": "Ra1+. It wins two pawns.",
   "why": "39...Ra1+ 40.Rf1 Rxf1+ 41.Kxf1 Kxd6 42.fxg7. Stockfish: clearly better after Ra1+, about level after your Nxf6.",
@@ -233,6 +343,16 @@ const TACTICS = [
   "m": "Kg3",
   "eq": [
    "Kg5"
+  ],
+  "line": [
+   "Kg3",
+   "Ra2",
+   "Kf4",
+   "Rg2",
+   "Kf3",
+   "Rc2",
+   "Kf4",
+   "Kf7"
   ],
   "played": "Ke3",
   "say": "Kg3. Their mate threat comes first.",
@@ -260,6 +380,16 @@ const TACTICS = [
    "Rg8",
    "Ka1"
   ],
+  "line": [
+   "Rb8",
+   "Rxh7",
+   "Rxb6+",
+   "Kc3",
+   "Rc6+",
+   "Kd4",
+   "Rd6+",
+   "Ke5"
+  ],
   "played": "Kc1",
   "say": "Rb8. Their mate threat comes first.",
   "why": "After Kc1 they have mate in 2: 52.Kc1 b2+ 53.Kb1 Kb3 54.Rg8 Rh1+. Rb8 keeps you out of it: 52.Rb8 Rxh7 53.Rxb6+ Kc3 54.Rc6+ Kd4. Tablebase: Rb8 is a draw, your Kc1 a loss.",
@@ -278,6 +408,16 @@ const TACTICS = [
   "side": "w",
   "m": "Kxc2",
   "eq": [],
+  "line": [
+   "Kxc2",
+   "Rxa1",
+   "a7",
+   "Ra6",
+   "d5",
+   "Kf7",
+   "Kc3",
+   "e3"
+  ],
   "played": "a7",
   "say": "Kxc2. Their mate threat comes first.",
   "why": "After a7 they have mate in 1: 37.a7 c1=Q+ 38.Ke2 Rb2#. Kxc2 keeps you out of it: 37.Kxc2 Rxa1 38.a7 Ra6 39.d5 Kf7. Stockfish: about level after Kxc2, losing after your a7.",
@@ -296,6 +436,11 @@ const TACTICS = [
   "side": "w",
   "m": "e5+",
   "eq": [],
+  "line": [
+   "e5+",
+   "Kxd5",
+   "c4#"
+  ],
   "played": "c3",
   "say": "e5+. Mate in 1.",
   "why": "36.e5+ Kxd5 37.c4#. Stockfish: winning after e5+, clearly better after your c3.",
@@ -314,6 +459,11 @@ const TACTICS = [
   "side": "w",
   "m": "e5+",
   "eq": [],
+  "line": [
+   "e5+",
+   "Kxd5",
+   "c4#"
+  ],
   "played": "b4",
   "say": "e5+. Mate in 1.",
   "why": "37.e5+ Kxd5 38.c4#. Stockfish: winning after e5+, clearly better after your b4.",
@@ -332,6 +482,11 @@ const TACTICS = [
   "side": "w",
   "m": "e5+",
   "eq": [],
+  "line": [
+   "e5+",
+   "Kxd5",
+   "c4#"
+  ],
   "played": "c4",
   "say": "e5+. Mate in 1.",
   "why": "39.e5+ Kxd5 40.c4#. Stockfish: winning after e5+, winning after your c4.",
@@ -350,6 +505,13 @@ const TACTICS = [
   "side": "w",
   "m": "c5+",
   "eq": [],
+  "line": [
+   "c5+",
+   "Ke6",
+   "Be8",
+   "Nb7",
+   "f5#"
+  ],
   "played": "f5",
   "say": "c5+. Mate in 2.",
   "why": "41.c5+ Ke6 42.Be8 Nb7 43.f5#. Stockfish: winning after c5+, winning after your f5.",
@@ -368,6 +530,16 @@ const TACTICS = [
   "side": "w",
   "m": "Qxe2",
   "eq": [],
+  "line": [
+   "Qxe2",
+   "e5",
+   "c8=Q",
+   "g5",
+   "Qxe5",
+   "Kg6",
+   "Qxg5+",
+   "Kh7"
+  ],
   "played": "Kh3",
   "say": "Qxe2. Mate in 3.",
   "why": "59.Qxe2 e5 60.c8=Q g5 61.Qxe5 Kg6. Stockfish: winning after Qxe2, about level after your Kh3.",
@@ -404,6 +576,15 @@ const TACTICS = [
    "Kc3",
    "Kd3"
   ],
+  "line": [
+   "Bc5",
+   "Ka1",
+   "b4",
+   "Ka2",
+   "b3+",
+   "Ka1",
+   "Bd4#"
+  ],
   "played": "b4",
   "say": "Bc5. Mate in 2.",
   "why": "58...Bc5 59.Ka1 b4 60.Ka2 b3+ 61.Ka1. Tablebase: Bc5 is a win, your b4 a draw.",
@@ -422,6 +603,16 @@ const TACTICS = [
   "side": "b",
   "m": "Kf8",
   "eq": [],
+  "line": [
+   "Kf8",
+   "Kf6",
+   "Nd5+",
+   "Kf5",
+   "Re2",
+   "Rd7",
+   "Ne3+",
+   "Kf6"
+  ],
   "played": "Nxg4",
   "say": "Kf8. Their mate threat comes first.",
   "why": "After Nxg4 they have mate in 1: 51...Nxg4 52.Ra8#. Kf8 keeps you out of it: 51...Kf8 52.Kf6 Nd5+ 53.Kf5 Re2 54.Rd7. Stockfish: clearly worse after Kf8, losing after your Nxg4.",
@@ -440,6 +631,16 @@ const TACTICS = [
   "side": "w",
   "m": "a3",
   "eq": [],
+  "line": [
+   "a3",
+   "Ra4",
+   "Ne2",
+   "Ke5",
+   "Nc1",
+   "Kf5",
+   "Rb3",
+   "Ke4"
+  ],
   "played": "Nf5+",
   "say": "a3. Nothing hangs.",
   "why": "After Nf5+ you lose a pawn: 39.Nf5+ Ke5 40.Ne3 Rxa2+ 41.Kd3 Kd6. a3 avoids it: 39.a3 Ra4 40.Ne2 Ke5 41.Nc1 Kf5. Stockfish: winning after a3, clearly better after your Nf5+.",
@@ -458,6 +659,16 @@ const TACTICS = [
   "side": "w",
   "m": "Nb3",
   "eq": [],
+  "line": [
+   "Nb3",
+   "Re2+",
+   "Kf1",
+   "Re4",
+   "Rxe4",
+   "Kxe4",
+   "Nc5+",
+   "Kf3"
+  ],
   "played": "f3",
   "say": "Nb3. Nothing hangs.",
   "why": "After f3 you lose two pawns: 46.f3 a5 47.Nc4 Kc5 48.Nxa5 Rxa5. Nb3 avoids it: 46.Nb3 Re2+ 47.Kf1 Re4 48.Rxe4 Kxe4. Stockfish: a little better after Nb3, about level after your f3.",
@@ -476,6 +687,16 @@ const TACTICS = [
   "side": "w",
   "m": "Rc1",
   "eq": [],
+  "line": [
+   "Rc1",
+   "a4",
+   "Rc2",
+   "Rxc2",
+   "Bxc2",
+   "a3",
+   "Bb3",
+   "Kf6"
+  ],
   "played": "Rb1",
   "say": "Rc1. Nothing hangs.",
   "why": "After Rb1 you lose a pawn: 34.Rb1 Ba7 35.Rb7 Rxf2+ 36.Kh3 Bc5. Rc1 avoids it: 34.Rc1 a4 35.Rc2 Rxc2 36.Bxc2 a3. Stockfish: a little worse after Rc1, clearly worse after your Rb1.",
@@ -495,6 +716,16 @@ const TACTICS = [
   "m": "Rb7",
   "eq": [
    "Rd1"
+  ],
+  "line": [
+   "Rb7",
+   "Rd2",
+   "Rb5",
+   "Bc3",
+   "Bc6",
+   "a4",
+   "Rc5",
+   "Bd4"
   ],
   "played": "Rb5",
   "say": "Rb7. Nothing hangs.",
@@ -517,6 +748,16 @@ const TACTICS = [
    "h5",
    "Re6"
   ],
+  "line": [
+   "Rf5+",
+   "Ke7",
+   "Ke5",
+   "Re3+",
+   "Kd4",
+   "Re1",
+   "h5",
+   "Kd6"
+  ],
   "played": "d6",
   "say": "Rf5+. Nothing hangs.",
   "why": "After d6 you lose a pawn: 46.d6 Rxh4+ 47.Ke3 Rh6 48.Re7+ Kf8. Rf5+ avoids it: 46.Rf5+ Ke7 47.Ke5 Re3+ 48.Kd4 Re1. Stockfish: about level after Rf5+, clearly worse after your d6.",
@@ -535,6 +776,16 @@ const TACTICS = [
   "side": "w",
   "m": "Rc5",
   "eq": [],
+  "line": [
+   "Rc5",
+   "Na3",
+   "Nb8",
+   "Kf8",
+   "Rc8+",
+   "Ke7",
+   "Rc7+",
+   "Kf8"
+  ],
   "played": "Nd8",
   "say": "Rc5. Nothing hangs.",
   "why": "After Nd8 you lose a rook: 37.Nd8 Nxc3 38.Nc6 d4 39.h6 gxh6+. Rc5 avoids it: 37.Rc5 Na3 38.Nb8 Kf8 39.Rc8+ Ke7. Stockfish: a little better after Rc5, losing after your Nd8.",
@@ -555,6 +806,16 @@ const TACTICS = [
   "eq": [
    "Re8"
   ],
+  "line": [
+   "f4",
+   "g5",
+   "Rd8",
+   "gxf4",
+   "Rxd5",
+   "Kg6",
+   "Rc5",
+   "Kf5"
+  ],
   "played": "Rd8",
   "say": "f4. Nothing hangs.",
   "why": "After Rd8 you lose a pawn: 43.Rd8 Bxe5 44.Rxd5 Bxc3 45.Rc5 f5. f4 avoids it: 43.f4 g5 44.Rd8 gxf4 45.Rxd5 Kg6. Stockfish: winning after f4, clearly better after your Rd8.",
@@ -573,6 +834,16 @@ const TACTICS = [
   "side": "w",
   "m": "R1c6",
   "eq": [],
+  "line": [
+   "R1c6",
+   "Ke7",
+   "Rxd8",
+   "Nxd8",
+   "Rxa6",
+   "e5",
+   "Rb6",
+   "Kxd7"
+  ],
   "played": "f4",
   "say": "R1c6. Safe first.",
   "why": "After f4: 31.f4 Ke7 32.Rxd8 Nxd8 33.Rc7 e5. R1c6 avoids it: 31.R1c6 Ke7 32.Rxd8 Nxd8 33.Rxa6 e5. Stockfish: clearly better after R1c6, about level after your f4.",
@@ -594,6 +865,16 @@ const TACTICS = [
    "Bg6+",
    "Be6+"
   ],
+  "line": [
+   "Kf4",
+   "d2",
+   "Bc2",
+   "Be2",
+   "a4",
+   "bxa4",
+   "Ke5",
+   "d1=R"
+  ],
   "played": "Bg4",
   "say": "Kf4. Nothing hangs.",
   "why": "After Bg4 you lose a pawn: 43.Bg4 d2 44.a4 bxa4 45.Bf3 Bb3. Kf4 avoids it: 43.Kf4 d2 44.Bc2 Be2 45.a4 bxa4. Stockfish: about level after Kf4, losing after your Bg4.",
@@ -612,6 +893,16 @@ const TACTICS = [
   "side": "w",
   "m": "b4",
   "eq": [],
+  "line": [
+   "b4",
+   "d4",
+   "b5",
+   "Rh8",
+   "bxa6",
+   "Rh2+",
+   "Kf3",
+   "Rxc2"
+  ],
   "played": "Rh1",
   "say": "b4. Nothing hangs.",
   "why": "After Rh1 you lose a pawn: 33.Rh1 cxb3 34.cxb3 Bd3 35.Ke3 Be4. b4 avoids it: 33.b4 d4 34.b5 Rh8 35.bxa6 Rh2+. Stockfish: winning after b4, clearly better after your Rh1.",
@@ -633,6 +924,16 @@ const TACTICS = [
    "Rab7",
    "Raf7+"
   ],
+  "line": [
+   "Rhf7+",
+   "Kg4",
+   "Rab7",
+   "Ra8",
+   "Rb4",
+   "Bf5",
+   "Rc7",
+   "Bd3"
+  ],
   "played": "Ke3",
   "say": "Rhf7+. Nothing hangs.",
   "why": "After Ke3 you lose a pawn: 37.Ke3 Rxb3 38.Kd4 Kg4 39.Rh1 Ra3. Rhf7+ avoids it: 37.Rhf7+ Kg4 38.Rab7 Ra8 39.Rb4 Bf5. Stockfish: winning after Rhf7+, a little better after your Ke3.",
@@ -651,6 +952,16 @@ const TACTICS = [
   "side": "w",
   "m": "Kd6",
   "eq": [],
+  "line": [
+   "Kd6",
+   "Rb6+",
+   "Ke5",
+   "Rb1",
+   "Kxe6",
+   "d4",
+   "Ke5",
+   "d3"
+  ],
   "played": "Rh1",
   "say": "Kd6. Nothing hangs.",
   "why": "After Rh1 you lose a rook: 46.Rh1 Rb7+ 47.Kd6 Rxf7 48.Kxe6 Rf1. Kd6 avoids it: 46.Kd6 Rb6+ 47.Ke5 Rb1 48.Kxe6 d4. Stockfish: about level after Kd6, losing after your Rh1.",
@@ -671,6 +982,16 @@ const TACTICS = [
   "eq": [
    "Rb8+"
   ],
+  "line": [
+   "Ke2",
+   "Bh6",
+   "Nb1",
+   "Bc1",
+   "b3",
+   "g5",
+   "Rxa7",
+   "gxh4"
+  ],
   "played": "Rxa7",
   "say": "Ke2. Nothing hangs.",
   "why": "After Rxa7 you lose a piece: 23.Rxa7 Bd4+ 24.Ke2 Bxa7 25.b4 Rd8. Ke2 avoids it: 23.Ke2 Bh6 24.Nb1 Bc1 25.b3 g5. Stockfish: winning after Ke2, losing after your Rxa7.",
@@ -689,6 +1010,16 @@ const TACTICS = [
   "side": "w",
   "m": "Kd1",
   "eq": [],
+  "line": [
+   "Kd1",
+   "f3",
+   "gxf3",
+   "Bxd2",
+   "Kxd2",
+   "Rf8",
+   "f4",
+   "f6"
+  ],
   "played": "Rde2",
   "say": "Kd1. Nothing hangs.",
   "why": "After Rde2 you lose a rook: 25.Rde2 f3+ 26.Kb2 fxe2 27.g3 Kxe5. Kd1 avoids it: 25.Kd1 f3 26.gxf3 Bxd2 27.Kxd2 Rf8. Stockfish: clearly better after Kd1, losing after your Rde2.",
@@ -709,6 +1040,16 @@ const TACTICS = [
   "eq": [
    "Kh5",
    "Kh6"
+  ],
+  "line": [
+   "Kf4",
+   "Kd5",
+   "Ne3+",
+   "Kd6",
+   "Bg4",
+   "Kc7",
+   "Kf5",
+   "Bh4"
   ],
   "played": "Nf6",
   "say": "Kf4. Nothing hangs.",
@@ -731,6 +1072,16 @@ const TACTICS = [
    "Kc7",
    "c5"
   ],
+  "line": [
+   "Kd7",
+   "Nf3",
+   "Kc7",
+   "Ne5",
+   "Nd8",
+   "Kc3",
+   "Ne6",
+   "Kc4"
+  ],
   "played": "Nc5",
   "say": "Kd7. Nothing hangs.",
   "why": "After Nc5 you lose a piece: 47...Nc5 48.Nf5+ Ke6 49.Kxc5 h5 50.Nd4+. Kd7 avoids it: 47...Kd7 48.Nf3 Kc7 49.Ne5 Nd8 50.Kc3. Stockfish: about level after Kd7, losing after your Nc5.",
@@ -749,6 +1100,16 @@ const TACTICS = [
   "side": "b",
   "m": "Rh7",
   "eq": [],
+  "line": [
+   "Rh7",
+   "a7",
+   "Bxa7",
+   "Kg2",
+   "Rxh4",
+   "Rxa7",
+   "Rh6",
+   "Re7"
+  ],
   "played": "Rf7+",
   "say": "Rh7. Safe first.",
   "why": "After Rf7+: 38...Rf7+ 39.Kg2 Bd4 40.Ra4 Kg7 41.Kg3. Rh7 avoids it: 38...Rh7 39.a7 Bxa7 40.Kg2 Rxh4 41.Rxa7. Stockfish: a little worse after Rh7, losing after your Rf7+.",
@@ -769,6 +1130,16 @@ const TACTICS = [
   "eq": [
    "Kg8"
   ],
+  "line": [
+   "Ke7",
+   "Nd4",
+   "Ra8",
+   "g5",
+   "fxg5",
+   "Nc6+",
+   "Kf8",
+   "hxg5"
+  ],
   "played": "Kf7",
   "say": "Ke7. Nothing hangs.",
   "why": "After Kf7 you lose a rook: 44...Kf7 45.Nd8+ Ke8 46.Nxb7 Rb5 47.Nd8. Ke7 avoids it: 44...Ke7 45.Nd4 Ra8 46.g5 fxg5 47.Nc6+. Stockfish: winning after Ke7, about level after your Kf7.",
@@ -787,6 +1158,16 @@ const TACTICS = [
   "side": "b",
   "m": "Ke8",
   "eq": [],
+  "line": [
+   "Ke8",
+   "Nxb7",
+   "Rb5",
+   "Nd8",
+   "Rb6",
+   "Kf4",
+   "a3",
+   "Ra1"
+  ],
   "played": "Ke7",
   "say": "Ke8. Nothing hangs.",
   "why": "After Ke7 you lose a rook: 45...Ke7 46.Nc6+ Kf7 47.Nxa5 Ra7 48.Nc6. Ke8 avoids it: 45...Ke8 46.Nxb7 Rb5 47.Nd8 Rb6 48.Kf4. Stockfish: about level after Ke8, clearly worse after your Ke7.",
@@ -808,6 +1189,16 @@ const TACTICS = [
    "Ke3",
    "a5"
   ],
+  "line": [
+   "Bd4",
+   "Rd7",
+   "Bc5",
+   "Rc7",
+   "Be3",
+   "Re7+",
+   "Kd4",
+   "Rxa7"
+  ],
   "played": "Kf3",
   "say": "Bd4. Nothing hangs.",
   "why": "After Kf3 you lose a piece: 32...Kf3 33.Rxd3+ Kg4 34.Be6+ Kh5 35.Rxc3. Bd4 avoids it: 32...Bd4 33.Rd7 Bc5 34.Rc7 Be3 35.Re7+. Stockfish: a little better after Bd4, losing after your Kf3.",
@@ -826,6 +1217,16 @@ const TACTICS = [
   "side": "b",
   "m": "Re5",
   "eq": [],
+  "line": [
+   "Re5",
+   "Ng3",
+   "Ng4+",
+   "Kf3",
+   "Nf6",
+   "c5",
+   "Kf8",
+   "Nge2"
+  ],
   "played": "Ng4+",
   "say": "Re5. Nothing hangs.",
   "why": "Ng4+ walks into a fork: Kg3 Ne5 Nf6+, and Nxe8 takes the rook. After Ng4+ you lose a rook: 35...Ng4+ 36.Kg3 Ne5 37.Nf6+ Kf8 38.Nxe8. Re5 avoids it: 35...Re5 36.Ng3 Ng4+ 37.Kf3 Nf6 38.c5. Stockfish: winning after Re5, about level after your Ng4+.",
@@ -845,6 +1246,16 @@ const TACTICS = [
   "m": "Rxd6+",
   "eq": [
    "Ke6"
+  ],
+  "line": [
+   "Rxd6+",
+   "Nxd6",
+   "Kxd6",
+   "Kf5",
+   "Kc5",
+   "Ke5",
+   "Kb4",
+   "Kd4"
   ],
   "played": "Rd3",
   "say": "Rxd6+. Nothing hangs.",
@@ -866,6 +1277,16 @@ const TACTICS = [
   "eq": [
    "Ng5"
   ],
+  "line": [
+   "Ne5",
+   "Rxe2",
+   "Nf3+",
+   "Kf2",
+   "Rxe2+",
+   "Kxe2",
+   "Nxh2",
+   "Ke3"
+  ],
   "played": "Re5",
   "say": "Ne5. Nothing hangs.",
   "why": "After Re5 you lose a pawn: 47...Re5 48.Rxe2 Rxc5 49.h4 Ne5 50.Kd2. Ne5 avoids it: 47...Ne5 48.Rxe2 Nf3+ 49.Kf2 Rxe2+ 50.Kxe2. Stockfish: winning after Ne5, clearly better after your Re5.",
@@ -884,6 +1305,16 @@ const TACTICS = [
   "side": "b",
   "m": "Rc4",
   "eq": [],
+  "line": [
+   "Rc4",
+   "Kg3",
+   "Rb4",
+   "Rc7",
+   "c4",
+   "Kf2",
+   "Kf8",
+   "Ke2"
+  ],
   "played": "a3",
   "say": "Rc4. Safe first.",
   "why": "a3 allows Re7+ Kd8 Rd7+ Kxd7, and it's stalemate. After a3: 44...a3 45.Re7+ Kd8 46.Rd7+ Kxd7. Rc4 avoids it: 44...Rc4 45.Kg3 Rb4 46.Rc7 c4 47.Kf2. Stockfish: winning after Rc4, about level after your a3.",
@@ -904,6 +1335,16 @@ const TACTICS = [
   "eq": [
    "Rc2+"
   ],
+  "line": [
+   "Re6",
+   "e5",
+   "Rc2+",
+   "Ke3",
+   "Rxe5+",
+   "Kd3",
+   "Rf2",
+   "d7"
+  ],
   "played": "Re5",
   "say": "Re6. Nothing hangs.",
   "why": "Re5 allows d7, then Rg8+ Kxg8 d8=Q+: the rook pulls your king away and the pawn queens. After Re5 they get a new queen: 30...Re5 31.d7 Rec5 32.Rg8+ Kxg8 33.d8=Q+. Re6 avoids it: 30...Re6 31.e5 Rc2+ 32.Ke3 Rxe5+ 33.Kd3. Stockfish: a little better after Re6, losing after your Re5.",
@@ -922,6 +1363,16 @@ const TACTICS = [
   "side": "b",
   "m": "Kf6",
   "eq": [],
+  "line": [
+   "Kf6",
+   "h4",
+   "Ke6",
+   "d7",
+   "Rec5",
+   "Be2",
+   "Rc2",
+   "Bd3"
+  ],
   "played": "Rc2",
   "say": "Kf6. Nothing hangs.",
   "why": "Rc2 allows d7, then Rg8+ Kxg8 d8=Q+: the rook pulls your king away and the pawn queens. After Rc2 they get a new queen: 31...Rc2 32.d7 Rec5 33.Rg8+ Kxg8 34.d8=Q+. Kf6 avoids it: 31...Kf6 32.h4 Ke6 33.d7 Rec5 34.Be2. Stockfish: clearly better after Kf6, losing after your Rc2.",
@@ -941,6 +1392,16 @@ const TACTICS = [
   "m": "Be4",
   "eq": [
    "Be6"
+  ],
+  "line": [
+   "Be4",
+   "Kf4",
+   "Bxd3",
+   "cxd3",
+   "Rb2",
+   "Rd5",
+   "Rxb3",
+   "Rxc5"
   ],
   "played": "Rg2+",
   "say": "Be4. Safe first.",
@@ -962,6 +1423,16 @@ const TACTICS = [
   "eq": [
    "Bf5"
   ],
+  "line": [
+   "c4",
+   "bxc4",
+   "Rg5",
+   "a6",
+   "Ra5",
+   "Rxh6",
+   "Bf5",
+   "Bxf5"
+  ],
   "played": "h5",
   "say": "c4. Safe first.",
   "why": "After h5: 39...h5 40.Rh8+ Kc7 41.a6 Bxh3 42.a7. c4 avoids it: 39...c4 40.bxc4 Rg5 41.a6 Ra5 42.Rxh6. Stockfish: clearly worse after c4, losing after your h5.",
@@ -980,6 +1451,16 @@ const TACTICS = [
   "side": "b",
   "m": "Ke7",
   "eq": [],
+  "line": [
+   "Ke7",
+   "Kg6",
+   "Kf8",
+   "a3",
+   "Kg8",
+   "b4",
+   "Kf8",
+   "bxc5"
+  ],
   "played": "a6",
   "say": "Ke7. Nothing hangs.",
   "why": "After a6 you lose a pawn: 40...a6 41.Kg6 h5 42.Kxg7 Ke5 43.Kg6. Ke7 avoids it: 40...Ke7 41.Kg6 Kf8 42.a3 Kg8 43.b4. Stockfish: about level after Ke7, losing after your a6.",
@@ -999,6 +1480,16 @@ const TACTICS = [
   "m": "c4",
   "eq": [
    "fxe4"
+  ],
+  "line": [
+   "c4",
+   "Nc3",
+   "Kf7",
+   "g3",
+   "Ne6",
+   "Ba5",
+   "Ng5",
+   "Kg2"
   ],
   "played": "d5",
   "say": "c4. Nothing hangs.",
@@ -1020,6 +1511,13 @@ const TACTICS = [
   "eq": [
    "Rd2+"
   ],
+  "line": [
+   "Rc2",
+   "a4",
+   "Rd2+",
+   "Kc6",
+   "Rc2+"
+  ],
   "played": "Rxa3",
   "say": "Rc2. Nothing hangs.",
   "why": "After Rxa3 they get a new queen: 62...Rxa3 63.c8=Q Kd2 64.Kd6 Rd3+ 65.Ke5. Rc2 avoids it: 62...Rc2 63.a4 Rd2+ 64.Kc6 Rc2+. Tablebase: Rc2 is a draw, your Rxa3 a loss.",
@@ -1040,6 +1538,16 @@ const TACTICS = [
   "eq": [
    "Ne5"
   ],
+  "line": [
+   "Nf2",
+   "Kc4",
+   "e7",
+   "c2",
+   "Kd2",
+   "c1=Q+",
+   "Kxc1",
+   "Kc5"
+  ],
   "played": "e7",
   "say": "Nf2. Count it to the end.",
   "why": "48.Nf2 Kc4 49.e7 c2 50.Kd2 c1=Q+. Tablebase: Nf2 is a win, your e7 a draw.",
@@ -1058,6 +1566,16 @@ const TACTICS = [
   "side": "w",
   "m": "Rc7",
   "eq": [],
+  "line": [
+   "Rc7",
+   "Rd1",
+   "d8=Q+",
+   "Rxd8+",
+   "Kxd8",
+   "g5",
+   "Re7",
+   "g4"
+  ],
   "played": "Kb8",
   "say": "Rc7. Count it to the end.",
   "why": "54.Rc7 Rd1 55.d8=Q+ Rxd8+ 56.Kxd8 g5. Tablebase: Rc7 is a win, your Kb8 a draw.",
@@ -1076,6 +1594,16 @@ const TACTICS = [
   "side": "w",
   "m": "f5",
   "eq": [],
+  "line": [
+   "f5",
+   "b2",
+   "f6",
+   "b1=Q",
+   "f7",
+   "Qb7",
+   "Rg6",
+   "Nc4"
+  ],
   "played": "Rc3",
   "say": "f5. Count it to the end.",
   "why": "50.f5 b2 51.f6 b1=Q 52.f7 Qb7. Stockfish: about level after f5, losing after your Rc3.",
@@ -1094,6 +1622,16 @@ const TACTICS = [
   "side": "b",
   "m": "Rec5",
   "eq": [],
+  "line": [
+   "Rec5",
+   "Rg8+",
+   "Kxg8",
+   "d8=Q+",
+   "Kh7",
+   "Qf8",
+   "Rc7",
+   "e5"
+  ],
   "played": "Kf6",
   "say": "Rec5. Count it to the end.",
   "why": "32...Rec5 33.Rg8+ Kxg8 34.d8=Q+ Kh7 35.Qf8. Stockfish: clearly worse after Rec5, losing after your Kf6.",

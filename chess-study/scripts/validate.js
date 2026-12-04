@@ -104,3 +104,15 @@ for(const [name,cand,tfile] of [['finish','../analysis/finish_candidates.json','
  for(const G0 of CONV_GROUPS)for(const [h] of G0.links)if(!/^(po-(close|hold|after)|cv-(hold|slip|push)|rm-trade)$/.test(h))bad('group link',h);
  {let dup=0;for(const p of [...C.slips,...C.pushes]){const s=(p.lines||[]).map(l=>l.san);if(new Set(s).size<s.length)dup++;}if(dup)bad(dup,'candidates repeat a top-3 move');}
  console.log('convert drills',CONV.length,'play-outs',CONV_PLAYS.length,'bad',cb);if(cb)process.exitCode=1;}
+// Picture lines: the material named before the colon must match the board (scripts/material.js), and the checker itself
+// must still catch wrong claims. Solution lines: every drill's line is legal from its position and starts with its move.
+{const {check}=require('./material.js'),{CONV_PLAYS}=require('../src/conv-data.js');let mb=0;
+ for(const q of CONV_PLAYS){const r=check(q.picture,q.fen,q.side);for(const e of r.errs){console.log('picture',q.id,e,'|',q.picture);mb++;}}
+ const f=CONV_PLAYS.find(q=>/^A knight for a pawn:/.test(q.picture));
+ for(const t of ['A knight for two pawns: x','A bishop for a pawn: x','A pawn down: x','The exchange up: x','A knight for a pawn, a bishop more: x'])if(!check(t,f.fen,f.side).errs.length){console.log('material check missed:',t);mb++;}
+ const sets={fin:require('../src/finish-data.js').FINISH,tac:require('../src/tactics-data.js').TACTICS,qp:require('../src/qp-data.js').QP,rm:require('../src/rm-data.js').RM,cv:require('../src/conv-data.js').CONV};
+ const c=s=>s.replace(/[+#]/g,'');let lb=0,ln=0;
+ for(const [k,D] of Object.entries(sets))for(const d of D){if(!d.line||!d.line.length){console.log(k,d.id,'no solution line');lb++;continue;}ln++;
+  if(c(d.line[0])!==c(d.m)){console.log(k,d.id,'line starts',d.line[0],'not',d.m);lb++;}
+  const g=new Game(d.fen);for(const x of d.line){const m=g.moves().find(y=>c(y.san)===c(x));if(!m){console.log(k,d.id,'line not legal at',x);lb++;break;}g.move(m);}}
+ console.log('picture material bad',mb,'solution lines',ln,'bad',lb);if(mb||lb)process.exitCode=1;}

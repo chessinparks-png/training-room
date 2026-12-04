@@ -40,13 +40,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .arrow{text-align:center;color:var(--faint);font-size:22px;line-height:1;margin:6px 0}
 .notes p{margin:0 0 10px}
 .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border-radius:8px;overflow:hidden}
-.sq{display:flex;align-items:center;justify-content:center;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",serif;font-size:clamp(22px,8.6vw,46px);line-height:1;overflow:hidden}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
-.pc.w{color:#fff;text-shadow:0 0 1px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}.pc.b{color:#161a17}
+.pc{display:block;width:94%;height:94%}
+.co{position:absolute;font:700 clamp(10px,2.9vw,13px)/1 Figtree,sans-serif}.sq.l .co{color:#7d8c77}.sq.d .co{color:#f4f2ec}.co.f{right:3px;bottom:2px}.co.r{left:3px;top:3px}
 .cap{color:var(--mute);font-size:15px;margin:8px 0 0}.cap a{color:var(--acc);display:inline-flex;min-height:44px;align-items:center}
 .key{color:var(--mute);font-size:15px}.key dt{font-weight:600;color:var(--ink);margin-top:10px}.key dd{margin:2px 0 0}
 .legend{display:flex;gap:14px;color:var(--mute);font-size:13px;margin:6px 0 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-</style></head><body><main>
+</style></head><body><!--PIECES--><main>
 <section id="list">
  <h1>Where your openings lead.</h1>
  <p class="sub" id="intro"></p>
@@ -68,7 +69,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GL={K:'♚',R:'♜',P:'♟',Q:'♛',N:'♞',B:'♝'};
 let side='w';
 $('intro').textContent=`${D.total.toLocaleString()} blitz games. You score ${D.s}% overall and ${D.eS}% once a game reaches an endgame. Each opening below shows the path from first moves to final ending.`;
 const bar=w=>{const t=w[0]+w[1]+w[2];return `<span style="width:${w[0]/t*100}%;background:var(--acc)"></span><span style="width:${w[1]/t*100}%;background:var(--faint)"></span><span style="width:${w[2]/t*100}%;background:var(--clay)"></span>`;};
@@ -76,7 +76,7 @@ function list(){$('tw').classList.toggle('on',side==='w');$('tb').classList.togg
  $('ops').innerHTML=D.ops.map((o,i)=>[o,i]).filter(([o])=>o.me===side).map(([o,i])=>{const d=o.eS!=null?o.eS-o.s:0;
   return `<a class="op" href="#op${i}"><span><b>${esc(o.fam)}</b> <span class="n">${o.n} games</span></span><span class="sc">${o.s}% → <span class="${d<=-8?'drop':d>=8?'up':''}">${o.eS??'–'}%</span></span><div class="track">${bar(o.wdl)}</div></a>`;}).join('');}
 $('tw').onclick=()=>{side='w';list();};$('tb').onclick=()=>{side='b';list();};
-function board(fen,flip){const g=new MiniChess.Game(fen);let h='';for(let k=0;k<64;k++){const i=flip?63-k:k,p=g.b[i];h+=`<div class="sq ${((i&7)+(i>>3))%2?'d':'l'}">${p?`<span class="pc ${p===p.toUpperCase()?'w':'b'}">${GL[p.toUpperCase()]}︎</span>`:''}</div>`;}return `<div class="board" role="img" aria-label="Chess position">${h}</div>`;}
+function board(fen,flip){const g=new MiniChess.Game(fen);let h='';for(let k=0;k<64;k++){const i=flip?63-k:k,p=g.b[i],f=i&7,r=i>>3;h+=`<div class="sq ${(f+r)%2?'d':'l'}">${p?`<svg class="pc" viewBox="0 0 45 45"><use href="#p-${p===p.toUpperCase()?'w':'b'}${p.toUpperCase()}"/></svg>`:''}${k>=56?`<span class="co f">${'abcdefgh'[f]}</span>`:''}${k%8===0?`<span class="co r">${8-r}</span>`:''}</div>`;}return `<div class="board" role="img" aria-label="Chess position">${h}</div>`;}
 const rows=a=>a.map(x=>`<div class="row"><span>${esc(x.n)}</span><span class="meta">${x.c} · ${x.s}%</span><div class="bar">${bar(x.wdl)}</div></div>`).join('');
 function notes(o){const n=[];
  if(o.eS!=null&&o.eN>=5){const d=o.eS-o.s;n.push(d<=-8?`Your score drops from ${o.s}% to ${o.eS}% once these games reach an endgame.`:d>=8?`You actually score better in the endgame here: ${o.eS}% against ${o.s}% overall.`:`Your endgame score (${o.eS}%) is about the same as your overall score.`);}

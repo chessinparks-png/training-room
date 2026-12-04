@@ -1,4 +1,4 @@
-// Convert it: the Library card and its four groups, every drill (the "Did something just change?" / "Push or hold?"
+// Convert it: its Learn pages and Practice links, every drill (the "Did something just change?" / "Push or hold?"
 // question before the move, a wrong answer counts as a miss), the optional blunder check (drills and play-outs, tracked
 // in the results), play-outs against a stub engine and stub tablebase (win, slip, tablebase draw, out of time), Today's
 // play-out line, and one real move from the Stockfish 10 worker in the page. Run from the project root after node scripts/build.js.
@@ -17,22 +17,30 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   const txt = id => p.$eval('#' + id, e => e.textContent); const R = async () => JSON.parse(await p.evaluate(() => localStorage.getItem('tp-results')) || '{}');
   const tap = async (bd, f, t) => { await p.click(`#${bd} .sq[data-i="${f}"]`); await p.click(`#${bd} .sq[data-i="${t}"]`); await sl(30); };
 
-  // Library card: four groups, counts filled in, links to play-outs, drills and the rook trade set
-  await go('home'); await p.evaluate(() => localStorage.clear()); await go('home'); await p.click('#lib summary'); await sl(50);
-  const groups = await p.$$eval('#cgo .grp', g => g.map(x => x.textContent)); if (groups.length !== 4) errs.push('groups ' + groups.length);
-  if (!/^Hold it/.test(groups[0] || '')) errs.push('Hold it is not first: ' + groups[0]);
+  // Learn: four Convert it pages, each with how to think, the numbers from your games, and its positions
+  await go('home'); await p.evaluate(() => localStorage.clear()); await go('learn');
+  const pages = await p.$$eval('#lcv a', a => a.map(x => x.getAttribute('href'))); if (pages.join() !== '#cplan-hold,#cplan-slip,#cplan-close,#cplan-after') errs.push('learn pages ' + pages);
   for (const [g, n] of [['hold', 7], ['close', 8], ['after', 6]]) if (CONV_PLAYS.filter(x => x.group === g).length !== n) errs.push('play-outs ' + g);
-  const links = await p.$$eval('#cgo a', a => a.map(x => x.getAttribute('href') + ' ' + x.textContent));
-  for (const want of ['#po-hold Play-outs (7)', '#cv-hold Drills (7)', '#cv-slip Did something change? (9)', '#cv-push Push or hold? (4)', '#po-close Play-outs (8)', '#po-after Play-outs (6)'])
+  for (const [k, go1, plays] of [['hold', '#cv-hold Drills (7)', 7], ['slip', '#cv-slip Did something just change? (9)', 0], ['close', '#po-close Play-outs (8)', 8], ['after', '#po-after Play-outs (6)', 6]]) {
+    await go('cplan-' + k); const h2 = await p.$$eval('#pbody h2', e => e.map(x => x.textContent)); if (h2[0] !== 'How to think' || h2[1] !== 'From your games') errs.push('cplan ' + k + ' ' + h2);
+    if ((await p.$$('#pb .sq .pc')).length < 4) errs.push('cplan board ' + k);
+    const b1 = await p.$eval('#pgo', a => a.getAttribute('href') + ' ' + a.textContent); if (b1 !== go1) errs.push('cplan button ' + k + ': ' + b1);
+    if ((await p.$$(`#pbody a[href^="#po-${k}-"]`)).length !== plays) errs.push('cplan play-out links ' + k);
+    if (/undefined|NaN/.test(await txt('v-plan'))) errs.push('cplan text ' + k);
+    if (k === 'hold') await p.screenshot({ path: 'tests/shots/convert-learn.png', fullPage: true }); }
+  // Practice: play-outs, slip drills, defending drills and the rook trade set
+  await go('practice'); const links = await p.$$eval('#v-practice a', a => a.map(x => x.getAttribute('href') + ' ' + x.textContent));
+  for (const want of ['#po-hold Play-outs (7)', '#x-worse All (7)', '#cv-hold Convert it: Hold it (7)', '#cv-slip Did something just change? (9)', '#cv-push Push or hold? (4)', '#po-close Play-outs (8)', '#po-after Play-outs (6)'])
     if (!links.includes(want)) errs.push('missing link ' + want + ' in ' + links.join(' | '));
   if (!links.some(l => /^#rm-trade Trade or keep\? \(\d+\)$/.test(l))) errs.push('rook trade link');
-  await p.$eval('#cvcard', e => e.scrollIntoView()); await p.screenshot({ path: 'tests/shots/convert-card.png' });
 
   // every drill, in order: answer the question (the first one wrong once), the board waits for the answer, then the main move
   await go('cv-all'); let n = 0; const firstAsk = CONV.find(x => x.ask);
   for (const [i, d] of CONV.entries()) {
     if (!(await txt('fname')).includes(`${i + 1}/${CONV.length}`)) errs.push('counter ' + i + ' ' + await txt('fname'));
     const m = mv(d.fen, d.m);
+    { const q = await p.evaluate(() => fImb()); if (!!q !== (d.idea === 'hold')) errs.push(d.key + ' imbalance question ' + !!q);
+      if (q) { if (q.name !== 'Defending') errs.push(d.key + ' imbalance ' + q.name); await p.click(`#fpre button[data-m="${q.right}"]`); await sl(30); } }
     if (d.ask) {
       if ((await txt('fsay')) !== d.ask.q) errs.push(d.key + ' question: ' + await txt('fsay'));
       await tap('fb', m.from, m.to); if ((await txt('fmantra')).includes(CONV_IDEAS[d.idea].name + '.') || !(await p.$$('#fpre button[data-a]')).length) errs.push(d.key + ' board moved before the answer');
@@ -51,14 +59,14 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     if (Object.values(r).some(x => x.bn)) errs.push('blunder check counted while off'); }
 
   // blunder check on: drills wait for the tap, and results say it was used
-  await go('home'); await p.click('#bctog'); await sl(30); if ((await p.$eval('#bctog', e => e.getAttribute('aria-pressed'))) !== 'true') errs.push('toggle');
+  await go('me'); await p.click('#bctog'); await sl(30); if ((await p.$eval('#bctog', e => e.getAttribute('aria-pressed'))) !== 'true') errs.push('toggle');
   await go('cv-hold'); { const d = CONV.find(x => x.idea === 'hold'), m = mv(d.fen, d.m);
     if (!(await p.$('#fbcgo'))) errs.push('no blunder check prompt'); if (!/checks, captures, threats/.test(await txt('fpre'))) errs.push('prompt text: ' + await txt('fpre'));
     await tap('fb', m.from, m.to); if ((await txt('fmantra')).includes('Hold it.')) errs.push('moved before the check');
     await p.screenshot({ path: 'tests/shots/convert-bc.png' });
     await p.click('#fbcgo'); await sl(30); await tap('fb', m.from, m.to);
     const r = (await R())['cv:' + d.key]; if (!r || r.bn !== 1 || r.bok !== 1) errs.push('blunder check not tracked ' + JSON.stringify(r)); }
-  await go('home'); if (!/^With the check: 1 of 1 right\. Without: 19 of 20 right\./.test(await txt('bcstat'))) errs.push('bcstat: ' + await txt('bcstat'));
+  await go('me'); if (!/^With the check: 1 of 1 right\. Without: 19 of 20 right\./.test(await txt('bcstat'))) errs.push('bcstat: ' + await txt('bcstat'));
 
   // play-outs with the stub engine: my move, then theirs; win, slip, tablebase draw, out of time, blunder check
   const myMove = () => p.evaluate(() => { const m = cvPlay().g.moves()[0]; return [m.from, m.to]; });
@@ -80,7 +88,7 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   if (!/Held/.test(await txt('qsay'))) errs.push('tablebase hold: ' + await txt('qsay'));
   await p.evaluate(() => { window.STUB_TB = null; }); await p.click('#qn'); await sl(50); if (!(await txt('qname')).includes('2/7')) errs.push('next play-out: ' + await txt('qname'));
   await p.evaluate(() => { cvPlay().left = 400; }); await sl(900); if ((await txt('qsay')) !== 'Out of time.') errs.push('clock end: ' + await txt('qsay'));
-  await go('home'); await p.click('#bctog'); await sl(20); await go('po-after-0'); await p.evaluate(() => { window.STUB_CP = -200; });
+  await go('me'); await p.click('#bctog'); await sl(20); await go('po-after-0'); await p.evaluate(() => { window.STUB_CP = -200; });
   if (!(await p.$('#qbcgo'))) errs.push('no blunder check in play-outs');
   { const [f, t] = await myMove(); await tap('qb', f, t); if (!/Look first/.test(await txt('qsay'))) errs.push('play-out moved before the check'); await p.click('#qbcgo'); await sl(20); await tap('qb', f, t); await sl(200); }
   if ((await p.evaluate(() => cvPlay().my)) !== 1) errs.push('play-out move after check');

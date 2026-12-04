@@ -14,10 +14,12 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `src/chess.js` | Own rules engine (FEN, legal moves, SAN in/out). Passes standard perft tests (start pos d4=197281, Kiwipete d3=97862, pos3 d5=674624, pos4 d3=9467). |
 | `src/data.js` | The four lessons (Philidor, Back rank, Lucena, Short side) with every alternative and wrong move, plus the quiz. Long-form explanations. |
 | `src/zen-data.js` | The calm version's one-line "say" text, mantras, and the "Which picture?" positions. Merges the checked move data from `data.js`. |
-| `src/zen.html` → `dist/two-pictures.html` | **Main app ("Two Pictures")**: home asks one question ("What's the imbalance?") and offers **Today** (`#today`, `#today-new`): 5 drills from the ideas I miss most, at least one middlegame, endgame and tactics drill. Everything else (lessons, Finish it, Endgame tactics, Queen's Pawn plans, Rook + minor endings, Which picture?, your games) sits in a collapsible **Library**. In Today and "All" modes the idea and mantra stay hidden until after my move. |
+| `src/zen.html` → `dist/two-pictures.html` and `dist/app/` | **Main app ("Two Pictures")**, four tabs at the bottom (shown only on the tab pages, not inside a drill): **Today** (`#home`): "What's the imbalance?", the 5 drills from the ideas I miss most (at least one middlegame, endgame and tactics drill; `#today`, `#today-at-<i>`, `#today-new`) and one play-out; that is the whole home screen. **Learn** (`#learn`, `#learn-pictures`/`-qp`/`-rm`): the two pictures (lessons, Which picture?), Queen's Pawn structure plans (`#plan-<k>`), Rook + minor plans (`#rplan-<k>`), Convert it pages (`#cplan-hold`/`slip`/`close`/`after`: how to think, numbers from my games, its positions). **Practice** (`#practice`): everything to solve, grouped by idea across modules: Endgames by **imbalance** (`IMB` in the page: piece activity, passed pawns, material, trades, minor pieces, defending; `#x-<imbalance>`, mixed `#x-end`), Tactics (endgame tactics, spot the slip), Play-outs, Structures. **Me** (`#me`): stats from my games, progress (right rates per module, naming the imbalance, weakest ideas), blunder check results, the **opening map** (`#map`, `#map-<i>`; structures link to their plan, endings to Learn) and settings (blunder check, fingertips quick advance). In blind sets (Today, `-all`, `#x-end`) the idea and mantra stay hidden until after my move. |
 | `src/full-lessons.html` → `dist/full-lessons.html` | Older, wordier version with the map, rules lists, quiz and stats table. Kept for reference. |
-| `src/omap.html` → `dist/opening-map.html` | **Opening → Endgame map**: per opening, the structures at move 15 and the endgames reached, with scores and example positions. |
-| `scripts/` | Game analysis: `sortgames.js` + `classify.js` (rook endings), `eg.js` (all endgames vs overall), `omap.js` + `omapdata.js` (opening map data), `validate.js` (every lesson move legal), `build.js` (inline everything into `dist/`). |
+| `src/omap.html` → `dist/opening-map.html` | **Opening → Endgame map** as a separate page (the same map is folded into the app under Me): per opening, the structures at move 15 and the endgames reached, with scores and example positions. |
+| `vendor/cburnett/` | The cburnett piece set (Colin M.L. Burnett, via lichess-org/lila, GPLv2+; `COPYING-GPLv2.txt`, `README.md`). `build.js` inlines the 12 SVGs as `<symbol id="p-wK">` … in every page; every board draws `<svg class="pc"><use href="#p-wK"/></svg>`. ICC's set was not used: its license could not be confirmed. |
+| `pwa/` | The installable app: `manifest.webmanifest`, `sw.js` (network-first, precaches the page, scope = its own folder, version filled in by `build.js`) and icons (the cburnett knight on sage). `build.js` writes `dist/app/` = page + these + licenses. |
+| `scripts/` | Game analysis: `sortgames.js` + `classify.js` (rook endings), `eg.js` (all endgames vs overall), `omap.js` + `omapdata.js` (opening map data), `validate.js` (every lesson move legal, every drill text and verdict, picture material, solution lines), `material.js` (reads the material claim before the colon of a play-out picture and checks it against the board), `drillline.js` (the solution line stored with each drill), `build.js` (inline everything into `dist/`). |
 | `src/finish-data.js` | **Generated** "Finish it" drills (46) from my own endings. Do not edit: the text lives in `scripts/finish-text.js`. |
 | `scripts/finish-text.js` | **Hand-written** drill text, idea tags and hand review (`tactic:` moves a position to Endgame tactics, `drop:` leaves it out), keyed by game id + ply. The main move is the one the shown line opens with and must be in the checked accepted set. |
 | `src/tactics-data.js` | **Generated** optional "Endgame tactics" set (56) by `scripts/tacticsbuild.js` from the positions the filter set aside. Text built from the stored lines only. Clock always on. |
@@ -37,11 +39,14 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `scripts/tablebase.js` | Lichess tablebase for every ≤7-piece position → `analysis/tablebase_games.json` (+ `tablebase_cache.json`). `--report` rebuilds without network. |
 | `scripts/evalsummary.js` | `analysis/eval_summary.json`: scores by entry eval, turning-move phase, tablebase errors, per opening group. |
 | `scripts/finishit.js` + `finishbuild.js` | Finish it drills: collect candidates, technical-only filter, re-check (Stockfish 1 s top 3, or tablebase ≤7), then tag by idea and write `src/finish-data.js`. `scripts/sf.js` is the shared engine/tablebase helper. |
-| `tests/` | Puppeteer tests that play every lesson, every wrong/alternative move, buttons, both modes. Need `npm i puppeteer`. Paths assume you run from the project root. |
+| `tests/` | Puppeteer tests that play every lesson, every drill, every wrong/alternative move, buttons, both modes, the tabs, the solution-line stepper, the board coordinates and the offline app (`testpwa.js` serves `dist/app` on localhost). Need `npm i puppeteer`. Paths assume you run from the project root. The page exposes read-only test hooks as plain functions: `cvPlay()` (the play-out) and `fImb()` (the imbalance question on the board now). |
 | `analysis/` | JSON outputs of the scripts. |
 | `data/games-*.pgn` | My 1,165 Chess.com games (almost all 3+2 blitz), white and black. |
 
-Build: `node scripts/build.js` (creates `dist/` if missing; runs from any folder). Check: `npm test` (validate, then all Puppeteer tests incl. `tests/testfinish.js`).
+Build: `node scripts/build.js` (creates `dist/` and `dist/app/` if missing; runs from any folder). Check: `npm test` (validate, then all Puppeteer tests).
+Hosting: the repo's `.github/workflows/pages.yml` (repo root) runs `build.js` on every push to `main` and publishes `dist/app/` at `/two-pictures/`
+next to the Training Room; `chess-study/` itself is never published (its sources and analysis stay out of the site). Add to the home screen from
+Safari: open `/two-pictures/`, Share → Add to Home Screen. It works offline after one visit (the tablebase needs a connection; Stockfish does not).
 In the cloud container: `apt-get install stockfish` (native, at /usr/games/stockfish), `PUPPETEER_SKIP_DOWNLOAD=1 npm i`,
 and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
 Rebuild the drills: `npm run rebuild` (finishbuild, tacticsbuild, qpbuild, rmbuild, convbuild, build; no engine).
@@ -53,7 +58,8 @@ Published copies exist as claude.ai artifacts ("Two Pictures: Rook Endings", "Op
 
 Results stay on the device (localStorage, read and written through the `store` try/catch wrapper; the page works without it):
 `tp-results` = {"<set>:<game id#ply>": {n, ok, last}}, where right means solved first try with no hint or show; a miss, hint, show,
-or skipping after a miss is wrong, and skipping untouched records nothing. `tp-today` = today's picks {date, keys, done}, `tp-lib` = Library open.
+or skipping after a miss is wrong, and skipping untouched records nothing. `tp-today` = today's picks {date, keys, done}, `tp-imb` = naming the imbalance {n, ok, by: {name: {n, ok}}} (a wrong tap is
+not a drill miss), `tp-bc` = blunder check on, `tp-ftauto` = fingertips quick advance ('0' = off; on by default).
 Today ranks ideas by (misses+1)/(tries+2), takes the weakest idea in each phase (middlegame = Queen's Pawn; endgame = Finish it and Rook + minor; tactics), then the next weakest ideas overall, one drill
 per idea (unseen first, then the lowest right rate, then the longest ago), in a phase-mixed order; the set stays fixed for the day.
 `tests/testtoday.js` covers it.
@@ -68,6 +74,17 @@ per idea (unseen first, then the lowest right rate, then the longest ago), in a 
   (Re1+ instead of the slightly longer ...Kg6, noted in the text on purpose).
 - Explanations: one casual line shown, longer reason behind "why?". Wrong moves: piece shakes back, "Not that one."
   No scores or red X's. Keep the voice plain and kind.
+- **A solved drill waits.** After the right move the board stays, the explanation opens, and a big Next moves on; ◀ ▶ step
+  through the drill's stored line (`line`, from the checked best line that starts with the main move, at most 8 half-moves).
+  Only fingertips mode advances by itself, and only while "Fingertips: quick advance" is on in Me → Settings.
+- **The imbalance comes first.** In blind sets (Today, `-all`, `#x-end`) endgame and Queen's Pawn drills open with "What's the imbalance?"
+  ("What's the structure?" for Queen's Pawn): four choices, the right one from `IMB` (or the structure), then the move.
+  Tactics and Spot the slip have no imbalance step; idea sets and "trade or keep?" don't ask (the answer is in the title).
+- **Picture lines name material correctly.** The part before the colon ("A knight for a pawn", "Two rooks against rook and bishop",
+  "A pawn down, knight against bishop") must match the board: `scripts/material.js` checks it in `validate.js`, and anything not claimed must be
+  level (a knight against a bishop counts as level unless named). New wording it cannot read fails, so teach it there first.
+- Boards: cburnett SVG pieces everywhere (including mini boards and plan, map and lesson boards), coordinates inside the edge squares
+  (a–h along the bottom, 8–1 down the left, flipped when I'm Black), none on mini boards.
 - **Finish it drills are technical only.** A position is dropped if my move loses ≥1 pawn of material by the end of the
   opponent's best reply + 3 half-moves or allows mate in ≤5, if the best move is a check/capture that wins material, if the best
   line is a mate in ≤5, or if material moves by more than a pawn in its first 6 half-moves. Kept positions are re-checked
@@ -110,7 +127,7 @@ per idea (unseen first, then the lowest right rate, then the longest ago), in a 
    hold), Close it ~20% (8 play-outs), After the trade ~15% (6 play-outs + the rook trade drills). Play-outs: Stockfish 10 in the page (Web
    Worker, 500 ms a move), Lichess tablebase online for ≤7 pieces, 1 min + 2 s a move on my clock. Win goal: mate, tablebase win or +5; slips
    below +0.4 or after 60 moves. Hold goal: a draw, or above −1.2 after 20 moves; lost at −3. Results under `po:<key>`; Today adds one play-out
-   (`pickPlay`: group weight × misses). **Blunder check** (toggle on the Convert it card, `tp-bc`): before each move a "Their checks, captures,
+   (`pickPlay`: group weight × misses). **Blunder check** (toggle in Me → Settings, `tp-bc`): before each move a "Their checks, captures,
    threats?" tap; results store `bn`/`bok` so the card compares right rates with and without it. `tests/testconvert.js` uses `ENGINE_STUB` /
    `TB_STUB` and `cvPlay()` (read-only) and makes one real engine move.
    Next: King's Indian as Black (locked center) the same way.
@@ -127,6 +144,7 @@ per idea (unseen first, then the lowest right rate, then the longest ago), in a 
    drills taken from my games, play-it-out against Stockfish/tablebase with a time option (fingertips mode).
 4. **More rook modules** already planned: f- and h-pawn exceptions, rook vs. pawn on the 7th, rook + a-pawn
    vs. rook (Vancura), king-and-pawn basics (opposition, outflanking).
-5. Hook the opening map to the lessons: tap a structure or ending in the map → open its lesson.
+5. Done: the opening map is in the app (Me → Opening map); structures open their Queen's Pawn plan, rook endings the two pictures,
+   rook + minor its plans, minor-piece endings the "After the trade" page. Other openings' own plans (King's Indian next) still to write.
 6. National Park Service photos (credited "NPS", no ©, which marks them public domain) as calm backgrounds
    on the home screens — I'll supply the images.

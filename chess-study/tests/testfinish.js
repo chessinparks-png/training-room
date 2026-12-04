@@ -12,14 +12,19 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   const b = await puppeteer.launch({ args: ['--no-sandbox'] }); const p = await b.newPage(); const errs = [];
   p.on('pageerror', e => errs.push('PAGEERR ' + e.message)); await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
   const go = async h => { await p.goto('about:blank'); await p.goto(U + h); await sl(300); };
-  const pcs = () => p.evaluate(() => [...document.querySelectorAll('#fb .sq')].map(s => { const k = s.querySelector('.pc'); return k ? s.dataset.i + k.textContent : ''; }).join(''));
+  const pcs = () => p.evaluate(() => [...document.querySelectorAll('#fb .sq')].map(s => { const k = s.querySelector('.pc use'); return k ? s.dataset.i + k.getAttribute('href') : ''; }).filter(Boolean).sort().join());
+  const want = g => g.b.map((x, i) => x ? i + '#p-' + (x === x.toUpperCase() ? 'w' : 'b') + x.toUpperCase() : '').filter(Boolean).sort().join();
+  // mixed sets ask "What's the imbalance?" first: answer it right
+  const imb = async () => { const q = await p.evaluate(() => fImb()); if (q && await p.$('#fpre button[data-m]')) { await p.click(`#fpre button[data-m="${q.right}"]`); await sl(20); } return q; };
   const say = () => p.$eval('#fsay', e => e.textContent);
   const tap = async (f, t) => { await p.click(`#fb .sq[data-i="${f}"]`); await p.click(`#fb .sq[data-i="${t}"]`); await sl(20); };
 
-  await go('home'); await p.screenshot({ path: 'tests/shots/f-home.png', fullPage: true });
+  await go('practice'); await p.screenshot({ path: 'tests/shots/f-practice.png', fullPage: true });
   for (const [pre, FINISH, FINISH_IDEAS, goId] of SETS) {
-  const pills = await p.$$eval(`#${goId} .pill`, e => e.length);
-  if (pills !== Object.keys(FINISH_IDEAS).length + 1 + (pre === 'rm' ? 1 : 0)) errs.push(pre + ' home pills ' + pills);
+  // Practice links every idea that has drills (grouped by imbalance), plus the All set where there is one
+  await go('practice');
+  for (const k of Object.keys(FINISH_IDEAS)) if (FINISH.some(d => d.idea === k) && !(await p.$(`#v-practice a[href="#${pre}-${k}"]`))) errs.push(pre + ' practice misses ' + k);
+  if (pre !== 'fin' && pre !== 'rm' && !(await p.$(`#v-practice a[href="#${pre}-all"]`))) errs.push(pre + ' practice misses All');
 
   // every drill, in the All set
   await go(pre + '-all');
@@ -28,6 +33,8 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     const name = await p.$eval('#fname', e => e.textContent); if (!name.includes(`${i + 1}/${FINISH.length}`)) errs.push(`${d.id} counter ${name}`);
     const first = await p.$eval('#fb .sq', e => +e.dataset.i); if (first !== (d.side === 'b' ? 63 : 0)) errs.push(`${d.id} not shown from my side`);
     const href = await p.$eval('#flink', e => e.href); if (href !== d.link) errs.push(`${d.id} link ${href}`);
+    const q = await imb(); if (pre !== 'tac' && !q) errs.push(`${d.id} no imbalance question in the All set`);
+    if (q && !(await say()).startsWith('Yes: ' + q.name + '.')) errs.push(`${d.id} imbalance answer said: ${await say()}`);
     const before = await pcs();
     const wrongs = [d.played]; const other = new Game(d.fen).moves().find(m => ![d.m, ...d.eq, d.played].map(c).includes(c(m.san)) && !m.promo); if (other) wrongs.push(other.san);
     for (const [k, w] of wrongs.entries()) { const m = mv(d.fen, w); await tap(m.from, m.to);
@@ -38,7 +45,18 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     if (i === 0) await p.screenshot({ path: `tests/shots/${pre}-wrong.png` });
     const pick = d.eq.length && i % 2 ? d.eq[0] : d.m; const m = mv(d.fen, pick); await tap(m.from, m.to);
     const t = await say(); if (!t.startsWith(d.say)) errs.push(`${d.id} accept said: ${t}`); if (pick !== d.m && !t.includes('works too')) errs.push(`${d.id} eq note missing`);
-    await p.click('#fw'); await sl(10); const w = await p.$eval('#fdeep', e => e.textContent); if (w !== d.why) errs.push(`${d.id} why text`);
+    // solved: the explanation is open, the board stays, Next waits
+    const w = await p.$eval('#fdeep', e => e.classList.contains('on') && e.textContent); if (w !== d.why) errs.push(`${d.id} why not shown after the move`);
+    if (await p.$eval('#fn', e => e.textContent + e.className) !== 'Nextgo1') errs.push(`${d.id} no Next button`);
+    if (i === 0) { await sl(800); if (!(await p.$eval('#fname', e => e.textContent)).includes(`1/${FINISH.length}`)) errs.push(pre + ' moved on without Next'); }
+    // the solution line: forward to the end, back to the start, the board follows
+    if (!d.line || !(await p.$eval('#fline', e => e.classList.contains('on')))) errs.push(`${d.id} no solution line`);
+    else if (i < 3) { const g = new Game(d.fen); for (const x of d.line) g.move(g.moves().find(y => c(y.san) === c(x)));
+      for (let k = 0; k < d.line.length + 1; k++) await p.click('#flf');
+      if (await pcs() !== want(g)) errs.push(`${d.id} line end board`); if (!(await p.$eval('#flf', e => e.disabled))) errs.push(`${d.id} forward not off at the end`);
+      if ((await p.$$eval('#flt b', e => e.length)) !== d.line.length) errs.push(`${d.id} line marks`);
+      for (let k = 0; k < d.line.length + 1; k++) await p.click('#flb');
+      if (await pcs() !== want(new Game(d.fen))) errs.push(`${d.id} line start board`); if (!(await p.$eval('#flb', e => e.disabled))) errs.push(`${d.id} back not off at the start`); }
     if (i === 0) await p.screenshot({ path: `tests/shots/${pre}-right.png` });
     
     await p.click('#fn'); await sl(20); }
@@ -58,12 +76,18 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     const m = mv(d.fen, d.m); await tap(m.from, m.to); await sl(500); }
   const end = await say(); if (!/^Done in \d+s, 1 miss\./.test(end)) errs.push('fingertips end: ' + end);
   await p.screenshot({ path: `tests/shots/${pre}-fast.png` });
+  // fingertips with quick advance off (Me → Settings): stays on the solved position until Next
+  if (pre === 'fin') { await p.evaluate(() => localStorage.setItem('tp-ftauto', '0')); await go(pre + '-' + k); await p.click('#ff'); await sl(50);
+    const m = mv(set[0].fen, set[0].m); await tap(m.from, m.to); await sl(600);
+    if (!(await p.$eval('#fname', e => e.textContent)).endsWith(`1/${set.length}`) || !(await p.$eval('#fn', e => e.offsetParent))) errs.push('fingertips advanced with quick advance off');
+    await p.click('#fn'); await sl(20); if (!(await p.$eval('#fname', e => e.textContent)).endsWith(`2/${set.length}`)) errs.push('Next after fingertips');
+    await p.evaluate(() => localStorage.removeItem('tp-ftauto')); }
   if (pre === 'tac') { await go('tac-all'); const d = FINISH[0]; const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.screenshot({ path: 'tests/shots/tac-right.png' }); }
   }
 
   // Plan pages (Queen's Pawn structures, rook + minor imbalances): title, both sides' three steps, the drill button leads to that plan's drills and back
   for (const [pre, QP, QP_PLANS, goId, ph] of [[...SETS[2], 'plan'], [...SETS[3], 'rplan']])
-  for (const [k, P] of Object.entries(QP_PLANS)) { await go('home'); if (!(await p.$eval('#lib', e => e.open))) await p.click('#lib summary'); await p.click(`#${goId} a[href="#${ph}-${k}"]`); await sl(200);
+  for (const [k, P] of Object.entries(QP_PLANS)) { await go('learn'); await p.click(`#${pre === 'qp' ? 'lqp' : 'lrm'} a[href="#${ph}-${k}"]`); await sl(200);
     if (await p.$eval('#pname', e => e.textContent) !== P.name) errs.push('plan title ' + k);
     const li = await p.$$eval('#pbody ol li', e => e.map(x => x.textContent)); if (li.length !== 6 || !li[0].includes(P.white[0]) || !li[5].includes(P.black[2])) errs.push('plan steps ' + k);
     if ((await p.$$('#pb .sq .pc')).length < 10) errs.push('plan board ' + k);
@@ -73,7 +97,6 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     if (P.model) { const M = P.model; if (await p.$eval('#pmsay', e => e.textContent) !== M.say) errs.push('model text ' + k);
       const g = new Game(M.fen); for (const x of M.line) g.move(g.moves().find(y => c(y.san) === c(x)));
       for (let i = 0; i < M.line.length; i++) await p.click('#pmn');
-      const board = await p.evaluate(() => [...document.querySelectorAll('#pb .sq')].map(s => s.dataset.i + (s.querySelector('.pc') ? s.querySelector('.pc').textContent : '')).sort().join());
       const n0 = await p.$$eval('#pb .sq .pc', e => e.length), want = g.b.filter(Boolean).length; if (n0 !== want) errs.push(`model end board ${k}: ${n0} pieces, want ${want}`);
       if (!(await p.$eval('#pmn', e => e.disabled))) errs.push('model next not off at the end ' + k);
       if ((await p.$$eval('#pmv b', e => e.length)) !== M.line.length) errs.push('model line marks ' + k);
@@ -87,12 +110,12 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     await p.click('#fback'); await sl(200); if (!(await p.$eval('#v-plan', e => e.classList.contains('on')))) errs.push('back to plan ' + k); }
 
   // "when to trade": every trade-decision drill across the imbalances, idea hidden until the move, back goes home
-  { const RM = SETS[3][1], RP = SETS[3][2], T = RM.filter(d => d.trade); await go('home'); if (!(await p.$eval('#lib', e => e.open))) await p.click('#lib summary');
-    await p.click('#rgo a[href="#rm-trade"]'); await sl(250);
+  { const RM = SETS[3][1], RP = SETS[3][2], T = RM.filter(d => d.trade); await go('practice');
+    await p.click('#xend a[href="#rm-trade"]'); await sl(250);
     if (await p.$eval('#fname', e => e.textContent) !== `When to trade · 1/${T.length}`) errs.push('trade set ' + await p.$eval('#fname', e => e.textContent));
     if (new Set(T.map(d => d.idea)).size !== Object.keys(RP).length) errs.push('trade drills miss an imbalance');
     if (await p.$eval('#fmantra', e => e.textContent) !== '') errs.push('trade set shows the idea before the move');
-    if (await p.$eval('#fback', e => e.getAttribute('href')) !== '#home') errs.push('trade back link');
+    if (await p.$eval('#fback', e => e.getAttribute('href')) !== '#practice') errs.push('trade back link');
     const d = T[0], m = mv(d.fen, d.m); await tap(m.from, m.to);
     if (await p.$eval('#fmantra', e => e.textContent) !== RP[d.idea].name + '. ' + RP[d.idea].mantra) errs.push('trade set idea after the move');
     await p.screenshot({ path: 'tests/shots/rm-trade.png' }); }

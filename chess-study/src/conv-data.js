@@ -22,6 +22,16 @@ const CONV = [
   "fen": "1r6/4kp2/2P1p1p1/2K1P3/7p/8/2R5/8 w - - 0 41",
   "side": "w",
   "m": "c7",
+  "line": [
+   "c7",
+   "Rc8",
+   "Kc6",
+   "f6",
+   "Kb7",
+   "Re8",
+   "Ra2",
+   "h3"
+  ],
   "eq": [],
   "played": "Rc4",
   "say": "c7. Your passed pawn is the activity. Push it.",
@@ -43,6 +53,16 @@ const CONV = [
   "fen": "8/1p4pp/p7/1k6/1P2R2P/8/5rPK/8 w - - 2 37",
   "side": "w",
   "m": "Re7",
+  "line": [
+   "Re7",
+   "b6",
+   "Rxg7",
+   "Kxb4",
+   "Rxh7",
+   "a5",
+   "Rb7",
+   "b5"
+  ],
   "eq": [],
   "played": "Kg3",
   "say": "Re7. Rook to the 7th, and trade pawns.",
@@ -64,6 +84,16 @@ const CONV = [
   "fen": "8/8/5kp1/8/6PP/6K1/2r1pP2/R7 b - - 1 38",
   "side": "b",
   "m": "Rc3+",
+  "line": [
+   "Rc3+",
+   "f3",
+   "Re3",
+   "Kf2",
+   "Re8",
+   "Rc1",
+   "Kf7",
+   "g5"
+  ],
   "eq": [
    "Rc8",
    "Rc7"
@@ -88,6 +118,16 @@ const CONV = [
   "fen": "8/8/5kp1/8/6PP/3r4/4pPK1/4R3 b - - 5 40",
   "side": "b",
   "m": "Ke5",
+  "line": [
+   "Ke5",
+   "Rxe2+",
+   "Kf4",
+   "g5",
+   "Kg4",
+   "Re4+",
+   "Kh5",
+   "Rf4"
+  ],
   "eq": [],
   "played": "Rd2",
   "say": "Ke5. Let the e-pawn go and run the king to their pawns.",
@@ -109,6 +149,16 @@ const CONV = [
   "fen": "2B5/2p5/P7/8/3pk3/r7/4R3/5K2 b - - 3 56",
   "side": "b",
   "m": "Kd3",
+  "line": [
+   "Kd3",
+   "Re7",
+   "c5",
+   "a7",
+   "Kc3",
+   "Bg4",
+   "d3",
+   "Kf2"
+  ],
   "eq": [],
   "played": "Kf3",
   "say": "Kd3. King in front of your passed pawns.",
@@ -130,6 +180,16 @@ const CONV = [
   "fen": "1R6/8/1k6/2p1p2P/3nPpB1/1P1K1P2/1r6/8 b - - 2 50",
   "side": "b",
   "m": "Kc7",
+  "line": [
+   "Kc7",
+   "Rf8",
+   "Kc6",
+   "Rf6+",
+   "Kb5",
+   "Bd7+",
+   "Kb4",
+   "Rb6+"
+  ],
   "eq": [],
   "played": "Ka7",
   "say": "Kc7. Out of check toward the action, not the corner.",
@@ -151,6 +211,16 @@ const CONV = [
   "fen": "2k5/1p3pp1/p1pp3p/6P1/7P/r3BP2/2PK4/6R1 b - - 0 28",
   "side": "b",
   "m": "hxg5",
+  "line": [
+   "hxg5",
+   "Rxg5",
+   "g6",
+   "f4",
+   "Kd7",
+   "f5",
+   "Ra5",
+   "Kd3"
+  ],
   "eq": [],
   "played": "h5",
   "say": "hxg5. Keep your pawns together.",
@@ -172,6 +242,16 @@ const CONV = [
   "fen": "8/R7/5kpP/PB3b2/8/8/3K4/7r w - - 3 48",
   "side": "w",
   "m": "Rh7",
+  "line": [
+   "Rh7",
+   "Rh2+",
+   "Kc3",
+   "g5",
+   "Rh8",
+   "g4",
+   "a6",
+   "Rc2+"
+  ],
   "eq": [],
   "played": "h7",
   "say": "Rh7. Guard the h-pawn with the rook.",
@@ -204,6 +284,16 @@ const CONV = [
   "fen": "7r/6R1/5k2/P5p1/8/2K5/8/8 w - - 4 55",
   "side": "w",
   "m": "Rd7",
+  "line": [
+   "Rd7",
+   "Kf5",
+   "Rf7+",
+   "Ke5",
+   "Rf1",
+   "Kd5",
+   "a6",
+   "Kc5"
+  ],
   "eq": [
    "Ra7",
    "Rb7",
@@ -240,6 +330,16 @@ const CONV = [
   "fen": "8/4k3/R7/8/1P2P1K1/5n1r/8/8 b - - 4 62",
   "side": "b",
   "m": "Ng1",
+  "line": [
+   "Ng1",
+   "b5",
+   "Rb3",
+   "Kf5",
+   "Rxb5+",
+   "e5",
+   "Nh3",
+   "Ra7+"
+  ],
   "eq": [
    "Rh8"
   ],
@@ -274,6 +374,16 @@ const CONV = [
   "fen": "8/p5r1/8/4B3/R5p1/Kp3r2/1P3k1P/8 b - - 13 61",
   "side": "b",
   "m": "Rg5",
+  "line": [
+   "Rg5",
+   "Bd6",
+   "Rg6",
+   "Bb8",
+   "a6",
+   "Bc7",
+   "Kg2",
+   "Rd4"
+  ],
   "eq": [
    "Re7"
   ],
@@ -308,6 +418,16 @@ const CONV = [
   "fen": "8/1p3pk1/1p4p1/1R5p/8/P1P1r2P/1P1R1KP1/r7 b - - 3 35",
   "side": "b",
   "m": "Re6",
+  "line": [
+   "Re6",
+   "Rbd5",
+   "Rae1",
+   "g3",
+   "Rh1",
+   "h4",
+   "Rf6+",
+   "Kg2"
+  ],
   "eq": [],
   "played": "Ree1",
   "say": "Re6. Save the rook and guard b6 in one move.",
@@ -340,6 +460,16 @@ const CONV = [
   "fen": "4r3/5K2/8/6p1/4BkP1/5P2/8/8 b - - 64 105",
   "side": "b",
   "m": "Rh8",
+  "line": [
+   "Rh8",
+   "Kg6",
+   "Rh4",
+   "Bf5",
+   "Kxf3",
+   "Kxg5",
+   "Rxg4+",
+   "Kf6"
+  ],
   "eq": [
    "Re5",
    "Rb8",
@@ -377,6 +507,14 @@ const CONV = [
   "fen": "r1r3k1/5ppp/1p2p3/3pP3/8/P1P2P2/1P2K3/R6R w - - 1 30",
   "side": "w",
   "m": "Rh4",
+  "line": [
+   "Rh4",
+   "b5",
+   "Rg4",
+   "h5",
+   "Rb4",
+   "Rab8"
+  ],
   "eq": [],
   "played": null,
   "say": "Rh4. The rook comes to the 4th rank, in front of your pawns.",
@@ -409,6 +547,14 @@ const CONV = [
   "fen": "r7/3k4/p3pp2/1p1p4/8/P1R2B2/1PP2P2/1K6 w - - 3 34",
   "side": "w",
   "m": "Kc1",
+  "line": [
+   "Kc1",
+   "Rh8",
+   "Kd2",
+   "f5",
+   "Rd3",
+   "Rh2"
+  ],
   "eq": [
    "Bg2",
    "Rd3"
@@ -444,6 +590,14 @@ const CONV = [
   "fen": "1K1k4/8/1R6/1p1r4/8/8/8/8 w - - 2 60",
   "side": "w",
   "m": "Kb7",
+  "line": [
+   "Kb7",
+   "Kd7",
+   "Ka6",
+   "Rd1",
+   "Kxb5",
+   "Ke7"
+  ],
   "eq": [
    "Ka7",
    "Rb7"
@@ -479,6 +633,16 @@ const CONV = [
   "fen": "5r2/p3R3/kpp4p/3r1ppP/3P2P1/2P5/PP6/2K2R2 w - - 0 31",
   "side": "w",
   "m": "Re6",
+  "line": [
+   "Re6",
+   "c5",
+   "dxc5",
+   "Rxc5",
+   "Rxh6",
+   "Re5",
+   "Rg6",
+   "f4"
+  ],
   "eq": [],
   "played": "gxf5",
   "say": "Re6. The rook goes forward to their pawns.",
@@ -508,6 +672,16 @@ const CONV = [
   "fen": "8/6p1/4k1P1/P1p5/3Pn3/2B5/2P4r/3K2R1 w - - 1 43",
   "side": "w",
   "m": "d5+",
+  "line": [
+   "d5+",
+   "Kxd5",
+   "Bxg7",
+   "Kc6",
+   "Be5",
+   "Rh5",
+   "g7",
+   "Rxe5"
+  ],
   "eq": [],
   "played": "Re1",
   "say": "d5+. Give the pawn, take g7.",
@@ -537,6 +711,16 @@ const CONV = [
   "fen": "8/5RP1/2k5/pp6/8/8/PP4r1/2K5 w - - 0 41",
   "side": "w",
   "m": "Kd1",
+  "line": [
+   "Kd1",
+   "a4",
+   "Ke1",
+   "Kd5",
+   "Kf1",
+   "Rg6",
+   "Ke2",
+   "a3"
+  ],
   "eq": [],
   "played": "a3",
   "say": "Kd1. The king walks toward their rook.",
@@ -566,6 +750,16 @@ const CONV = [
   "fen": "8/R7/4K1k1/3pP3/2p3p1/2P4p/8/8 w - - 0 48",
   "side": "w",
   "m": "Ra1",
+  "line": [
+   "Ra1",
+   "g3",
+   "Kd6",
+   "h2",
+   "e6",
+   "g2",
+   "e7",
+   "Kh7"
+  ],
   "eq": [
    "Kd6"
   ],
@@ -1140,5 +1334,61 @@ const CONV_PLAYS = [
  }
 ];
 const CONV_GROUPS = [{"name":"Hold it","sub":"Worse: the draw is the goal.","links":[["po-hold","Play-outs ({n})"],["cv-hold","Drills ({n})"]]},{"name":"Spot the slip","sub":"Slightly better or level.","links":[["cv-slip","Did something change? ({n})"],["cv-push","Push or hold? ({n})"]]},{"name":"Close it","sub":"+1.5 and up: win it.","links":[["po-close","Play-outs ({n})"]]},{"name":"After the trade","sub":"Minor-piece endings once the rooks are off.","links":[["po-after","Play-outs ({n})"],["rm-trade","Trade or keep? ({n})"]]}];
+const CONV_LEARN = {
+ "hold": {
+  "name": "Hold it",
+  "mantra": "Active rook, king to the right side, trade pawns not pieces.",
+  "look": "From a worse ending (−0.4 to −3) you scored 12–5–58 in 75 games. Here the draw is the goal.",
+  "steps": [
+   "Rook active: behind a passed pawn, or hitting pawns from the side. A passive rook loses slowly.",
+   "King to the right side: in front of their passed pawn, or toward the pawns you can trade.",
+   "Trade pawns, not pieces: every pawn trade brings the draw closer."
+  ],
+  "rules": [
+   "55 of your errors from worse endings were tactical and 45 technical.",
+   "12 of those losses were on time."
+  ]
+ },
+ "slip": {
+  "name": "Spot the slip",
+  "mantra": "Before you move: what did their last move change?",
+  "look": "Tactical slips decided 53 of your slipped endings, more than any other kind (technical 28, late rushing 15, overpressing 4).",
+  "steps": [
+   "Before you move: what did their last move change? Checks, captures, threats.",
+   "If something changed, answer it first.",
+   "If nothing changed, improve your worst piece. Push only when it gains something now."
+  ],
+  "rules": [
+   "111 tactical errors in all, against 18 from overpressing.",
+   "The blunder check (Me → Settings) adds one tap before every move to build the habit."
+  ]
+ },
+ "close": {
+  "name": "Close it",
+  "mantra": "See the won position first. Then take away their counterplay.",
+  "look": "From +1.5 or better you scored 61–11–18 in 90 games: 29 were not won, 10 of them on time.",
+  "steps": [
+   "Picture first: what does the won position look like?",
+   "No counterplay: stop their passed pawns and their checks before you push yours.",
+   "Then go: trade pieces, keep your pawns, and keep an eye on the clock."
+  ],
+  "rules": [
+   "28 of the errors from much better endings were tactical and 13 came late in long games."
+  ]
+ },
+ "after": {
+  "name": "After the trade",
+  "mantra": "Before the rooks come off, picture the ending without them.",
+  "look": "Rook trades into a minor-piece ending: 44 games, 16–11–17. Of the 22 that slipped, 15 went wrong after the trade and 6 before it.",
+  "steps": [
+   "Before the trade: picture the minor-piece ending that is left.",
+   "After it: the king goes to the center at once.",
+   "Then the pawns: make a passed pawn, or fix theirs on your bishop's colour."
+  ],
+  "rules": [
+   "On average the game lost 28.7 win% after the trade and 9.2 before it."
+  ]
+ }
+};
 const CONV_STATS = {"report":{"bands":{"much":{"games":90,"record":"61–11–18","slipped":29,"slippedOnTime":10},"slight":{"games":27,"record":"13–5–9","slipped":9,"slippedOnTime":2},"equal":{"games":52,"record":"15–15–22","slipped":22,"slippedOnTime":7},"worse":{"games":75,"record":"12–5–58","slipped":58,"slippedOnTime":12}},"kinds":{"late rushing":{"n":36,"winPct":864},"tactical":{"n":111,"winPct":2778},"overpressing":{"n":18,"winPct":372},"technical":{"n":79,"winPct":1617}},"trades":{"games":44,"record":"16–11–17","slipped":22,"slipBefore":6,"slipAfter":15,"avgBefore":9.2,"avgAfter":28.7,"byBandAtTrade":{"equal":"2–5–3","lost":"0–0–6","much":"12–4–1","worse":"1–1–6","slight":"1–1–1"}}},"candidates":{"plays":{"close":{"n":17,"kept":16},"hold":{"n":26,"kept":21},"after":{"n":42,"kept":30}},"slips":{"yes":50,"yesKept":28,"no":212,"noKept":111},"pushes":{"n":22,"push":9,"hold":13}},"drills":20,"byIdea":{"hold":7,"slip":9,"push":4},"plays":{"close":8,"hold":7,"after":6}};
-if (typeof module !== "undefined") module.exports = { CONV, CONV_IDEAS, CONV_PLAYS, CONV_GROUPS, CONV_STATS };
+if (typeof module !== "undefined") module.exports = { CONV, CONV_IDEAS, CONV_PLAYS, CONV_GROUPS, CONV_LEARN, CONV_STATS };

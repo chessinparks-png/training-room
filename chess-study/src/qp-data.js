@@ -116,6 +116,16 @@ const QP = [
   "side": "w",
   "m": "h4",
   "eq": [],
+  "line": [
+   "h4",
+   "b3",
+   "axb3",
+   "Qb5",
+   "Nc1",
+   "a5",
+   "g5",
+   "Ne8"
+  ],
   "played": "Rc1",
   "say": "h4. Their king is stuck on e7. Go for it.",
   "why": "Their king never castled and your g-pawn is already on g4. h4 gets g5 ready to open lines on it, and the rook stays on d1 to guard d3: h4 b3 axb3 Qb5 Nc1 a5 g5 Ne8. Stockfish: clearly better.",
@@ -137,6 +147,16 @@ const QP = [
    "f4",
    "Rfg1"
   ],
+  "line": [
+   "Rh2",
+   "h6",
+   "f3",
+   "exf3",
+   "Rxf3",
+   "Be4",
+   "Rxf6",
+   "Qxf6"
+  ],
   "played": "h5",
   "say": "Rh2. Guard f2 first, then hit back with f3.",
   "why": "Their rooks are stacked on the f-file behind the f5 bishop. Once it moves with tempo (...Bh3 hits your g2 rook), the file opens onto f2. Rh2 guards f2 along the rank and steps off the bishop's line, then f3 hits their e4 pawn: Rh2 h6 f3 exf3 Rxf3 Be4 Rxf6 Qxf6. Stockfish: about level. f4 and Rfg1 also hold.",
@@ -155,6 +175,16 @@ const QP = [
   "side": "w",
   "m": "g6",
   "eq": [],
+  "line": [
+   "g6",
+   "Bf7",
+   "Bxf5",
+   "Rde7",
+   "Rgh1",
+   "Bxg6",
+   "Nxg6",
+   "Rxe3"
+  ],
   "played": "Rgh1",
   "say": "g6. Put your pawn on g6 before they put theirs there.",
   "why": "A white pawn on g6 boxes their king in. In the checked line their bishop goes back to f7, f5 drops, and your rooks keep the h-file: g6 Bf7 Bxf5 Rde7 Rgh1. Stockfish: winning.",
@@ -175,6 +205,16 @@ const QP = [
   "eq": [
    "h3",
    "Qc3"
+  ],
+  "line": [
+   "h4",
+   "e5",
+   "a4",
+   "Qe6",
+   "g3",
+   "Kh8",
+   "Kg2",
+   "exd4"
   ],
   "played": "Qb4",
   "say": "h4. Give your king air and keep the queens on.",
@@ -197,6 +237,16 @@ const QP = [
    "a4",
    "Kf2"
   ],
+  "line": [
+   "c4",
+   "dxc4",
+   "Qxc4+",
+   "Kh7",
+   "Qb3",
+   "b5",
+   "c4",
+   "Nd7"
+  ],
   "played": "Rb1",
   "say": "c4. Trade off a doubled pawn and open the diagonal to their king.",
   "why": "Your c-pawns are doubled. c4 swaps one for their d-pawn and your queen lands with check: c4 dxc4 Qxc4+ Kh7 Qb3 b5. Stockfish: a little better. a4 and Kf2 are fine too, with c4 coming right after.",
@@ -215,6 +265,16 @@ const QP = [
   "side": "w",
   "m": "e5",
   "eq": [],
+  "line": [
+   "e5",
+   "Nd7",
+   "Re1",
+   "Qe6",
+   "Rf3",
+   "Nb6",
+   "Ne2",
+   "Qc4"
+  ],
   "played": "Rg3",
   "say": "e5. Push their knight off f6 and take space.",
   "why": "The knight on f6 guards their king and eyes e4. e5 sends it back to d7 and your rooks get the e- and f-files: e5 Nd7 Re1 Qe6 Rf3 Nb6. Stockfish: about level.",
@@ -233,6 +293,16 @@ const QP = [
   "side": "w",
   "m": "Ne4",
   "eq": [],
+  "line": [
+   "Ne4",
+   "O-O-O",
+   "Qxf7",
+   "Kb8",
+   "Qc4",
+   "b6",
+   "b4",
+   "cxb4"
+  ],
   "played": "Nf5",
   "say": "Ne4. Knight to the center, eyeing d6 and f6.",
   "why": "Their king is still on e8, and their bishop is a key defender. Ne4 keeps the pieces on and eyes d6 and f6; if they castle long, f7 drops: Ne4 O-O-O Qxf7 Kb8 Qc4 b6. Stockfish: clearly better.",
@@ -252,6 +322,16 @@ const QP = [
   "m": "b6",
   "eq": [
    "Nd6"
+  ],
+  "line": [
+   "b6",
+   "Nbc6",
+   "Bd6",
+   "Rfe8",
+   "Bc7",
+   "Nf5",
+   "Rfb1",
+   "Rac8"
   ],
   "played": "Rfb1",
   "say": "b6. Push the passer before they swap it off.",
@@ -273,6 +353,16 @@ const QP = [
   "eq": [
    "Qg3"
   ],
+  "line": [
+   "Bf5",
+   "Rad8",
+   "Qg3",
+   "Ne8",
+   "f4",
+   "Qe7",
+   "e4",
+   "g6"
+  ],
   "played": "Rh5",
   "say": "Bf5. Keep the queens on. Their king is the one in the open.",
   "why": "Their king walked to f7 and your rooks are on the g- and h-files. Bf5 keeps the pressure, then f4 and e4 bring the pawns in: Bf5 Rad8 Qg3 Ne8 f4 Qe7 e4. Stockfish: clearly better. Qg3 also works.",
@@ -291,6 +381,16 @@ const QP = [
   "side": "w",
   "m": "c5",
   "eq": [],
+  "line": [
+   "c5",
+   "dxc5",
+   "Nxe5",
+   "Rf6",
+   "Rhf1",
+   "Bb5",
+   "Rf4",
+   "h5"
+  ],
   "played": "b4",
   "say": "c5. Break next to their chain, and e5 comes loose.",
   "why": "Your d5 pawn fixes the middle, so the play is on the queenside. c5 opens it, and after the trade your knight takes e5: c5 dxc5 Nxe5 Rf6 Rhf1 Bb5. Stockfish: a little worse, the best there is here.",
@@ -312,6 +412,16 @@ const QP = [
    "Qd2",
    "Qd1"
   ],
+  "line": [
+   "Qe1",
+   "Qh8",
+   "Bg2",
+   "Qh4",
+   "b3",
+   "Bd5",
+   "Bf1",
+   "Kb7"
+  ],
   "played": "f3",
   "say": "Qe1. Stay solid. Don't open the long diagonal.",
   "why": "Their bishop on b7 looks down the long diagonal, and only their own e4 pawn blocks it. Qe1 keeps everything covered, and Bg2 comes next: Qe1 Qh8 Bg2 Qh4 b3 Bd5. Stockfish: about level. Qd1 works too.",
@@ -330,6 +440,16 @@ const QP = [
   "side": "w",
   "m": "Ke3",
   "eq": [],
+  "line": [
+   "Ke3",
+   "f5",
+   "exf6",
+   "Rxf6",
+   "Rhd1",
+   "Raf8",
+   "Rd2",
+   "Rf4"
+  ],
   "played": "Kc2",
   "say": "Ke3. Queens are off, so the king goes in front of their e-pawn.",
   "why": "On e3 the king blocks the e4 pawn and guards f2. If they play f5, take en passant: Ke3 f5 exf6 Rxf6 Rhd1 Raf8. Stockfish: a little worse, the best there is here.",
@@ -348,6 +468,16 @@ const QP = [
   "side": "w",
   "m": "Nc3",
   "eq": [],
+  "line": [
+   "Nc3",
+   "Rc8",
+   "Be3",
+   "b4",
+   "Nb5",
+   "Qb7",
+   "a4",
+   "b3"
+  ],
   "played": "Rde1",
   "say": "Nc3. Get the knight out before their pawns arrive.",
   "why": "Their b-pawn is coming at your king. Nc3 develops and eyes b5, so when ...b4 comes the knight jumps there: Nc3 Rc8 Be3 b4 Nb5 Qb7. Stockfish: a little worse. Your king needs that knight.",
@@ -366,6 +496,16 @@ const QP = [
   "side": "w",
   "m": "Rd1",
   "eq": [],
+  "line": [
+   "Rd1",
+   "Qb4",
+   "Kc2",
+   "Qc5",
+   "Red3",
+   "Re2+",
+   "R1d2",
+   "Re6"
+  ],
   "played": "Rhe1",
   "say": "Rd1. Hit the queen and take the d-file.",
   "why": "Their queen sits on d4 among your pieces. Rd1 kicks it with tempo and your rooks own the d-file: Rd1 Qb4 Kc2 Qc5 Red3. Stockfish: clearly better.",
@@ -384,6 +524,16 @@ const QP = [
   "side": "w",
   "m": "Nd5",
   "eq": [],
+  "line": [
+   "Nd5",
+   "Rfd8",
+   "c4",
+   "Re8",
+   "Qd2",
+   "Rcd8",
+   "Qc3",
+   "h6"
+  ],
   "played": "Rd3",
   "say": "Nd5. Knight to the hole in the middle.",
   "why": "No black pawn can ever kick a knight off d5. From there it covers e7, c7 and f6 and blocks the d-file. c4 backs it up: Nd5 Rfd8 c4 Re8 Qd2. Stockfish: winning.",
@@ -402,6 +552,16 @@ const QP = [
   "side": "w",
   "m": "Bg2",
   "eq": [],
+  "line": [
+   "Bg2",
+   "Nf8",
+   "Qe5",
+   "Ng6",
+   "Qxc5",
+   "Rd7",
+   "Bc6",
+   "O-O"
+  ],
   "played": "Bxc5",
   "say": "Bg2. Bring the last piece in before you take anything.",
   "why": "Your bishop on d6 already ties them up. Bg2 brings your last piece to the long diagonal, and c5 still falls soon: Bg2 Nf8 Qe5 Ng6 Qxc5. Stockfish: clearly better.",
@@ -420,6 +580,16 @@ const QP = [
   "side": "w",
   "m": "Nfd5",
   "eq": [],
+  "line": [
+   "Nfd5",
+   "Bg7",
+   "Nb6",
+   "O-O",
+   "Ncd5",
+   "Na5",
+   "Qb4",
+   "Nac6"
+  ],
   "played": "Ncd5",
   "say": "Nfd5. The f4 knight goes to d5; the other one stays ready.",
   "why": "Both knights want d5. Nfd5 sends the one doing less, then Nb6 hits the a8 rook and the c3 knight follows to d5: Nfd5 Bg7 Nb6 O-O Ncd5. Stockfish: a little better.",
@@ -440,6 +610,16 @@ const QP = [
   "eq": [
    "Rxe8+"
   ],
+  "line": [
+   "Nb3",
+   "Rc6",
+   "Ba3",
+   "Nb6",
+   "Na5",
+   "Rc7",
+   "f5",
+   "Rxe1"
+  ],
   "played": "f5",
   "say": "Nb3. Step the knight off the g7 bishop's line.",
   "why": "Their bishop on g7 and their queen (coming to b6) both aim at d4. Nb3 steps off that line and heads for a5: Nb3 Rc6 Ba3 Nb6 Na5 Rc7 f5. Stockfish: a little better. Trading rooks first with Rxe8+ also holds: against an isolated pawn, trades help you.",
@@ -458,6 +638,16 @@ const QP = [
   "side": "w",
   "m": "Nf3",
   "eq": [],
+  "line": [
+   "Nf3",
+   "Qe7",
+   "Nc2",
+   "Bf5",
+   "Rhe1",
+   "Qb7",
+   "Nd2",
+   "Rbe8"
+  ],
   "played": "Bxe4",
   "say": "Nf3. Bring the knight back and hit the queen.",
   "why": "...f4 hits your e3 knight, and their queen on g5 is waiting on the kingside. Nf3 comes back with tempo and covers d4 and e5: Nf3 Qe7 Nc2 Bf5 Rhe1. Stockfish: a little worse, the best there is here.",

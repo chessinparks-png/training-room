@@ -56,6 +56,16 @@ const FINISH = [
   "side": "w",
   "m": "Rg7+",
   "eq": [],
+  "line": [
+   "Rg7+",
+   "Kf3",
+   "Rh7",
+   "Rb1+",
+   "Kc6",
+   "Kg2",
+   "Rg7+",
+   "Kf2"
+  ],
   "played": "Kc7",
   "say": "Rg7+. Check first. Push his king off the h-pawn.",
   "why": "Their f- and h-pawns are the danger, and your rook needs time. Rg7+ Kf3 Rh7, and the rook is back behind h3 with their king pushed away. Tablebase: draw.",
@@ -75,6 +85,16 @@ const FINISH = [
   "side": "w",
   "m": "Rc1",
   "eq": [],
+  "line": [
+   "Rc1",
+   "Rb1",
+   "Kd2",
+   "e3+",
+   "fxe3",
+   "fxe3+",
+   "Kxc2",
+   "Rb6"
+  ],
   "played": "Kd2",
   "say": "Rc1. Put the rook in front of that pawn. The king can come after.",
   "why": "The c2 pawn is one step from queening. Rc1 stops it for good, and your king walks over to collect it: Rc1 Rb1 Kd2 e3+ fxe3 fxe3+ Kxc2. Stockfish: winning.",
@@ -94,6 +114,16 @@ const FINISH = [
   "side": "w",
   "m": "Rf5",
   "eq": [],
+  "line": [
+   "Rf5",
+   "Rxg7",
+   "Rxb5",
+   "a4",
+   "Ke4",
+   "Rd7",
+   "Rb8",
+   "Rd1"
+  ],
   "played": "Kf5",
   "say": "Rf5. Give them g7, take b5.",
   "why": "Two connected passers on the queenside beat one rook. Rf5 hits b5: after Rxg7 Rxb5 it's rook against rook and one pawn. Tablebase: draw.",
@@ -120,6 +150,16 @@ const FINISH = [
    "Kc6",
    "Kc7"
   ],
+  "line": [
+   "Rh8+",
+   "Kf7",
+   "Rh2",
+   "Rd1+",
+   "Kc6",
+   "Rd3",
+   "Rh7+",
+   "Ke6"
+  ],
   "played": "Ke6",
   "say": "Rh8+. Almost anything holds. Just not Ke6.",
   "why": "The a3 pawn is the danger, and your rook has to stay in time for it. Rh8+ Kf7 Rh2, and the rook is ready for the a-file. Tablebase: draw. c6, Rh2, Ra7, Re7+, Kc6 and Kc7 hold too.",
@@ -142,6 +182,16 @@ const FINISH = [
    "Ke3",
    "Rb7"
   ],
+  "line": [
+   "Ra4",
+   "h3",
+   "Ke3",
+   "Bg2",
+   "Rh4+",
+   "Kg8",
+   "a4",
+   "Ra1"
+  ],
   "played": "Bf8",
   "say": "Ra4. Rook along the fourth rank, toward the h-pawn.",
   "why": "Their h-pawn is the danger. From a4 the rook covers the fourth rank and swings to h4: Ra4 h3 Ke3 Bg2 Rh4+. The pawn is held and it's about level. Ke3 first works too.",
@@ -161,6 +211,16 @@ const FINISH = [
   "side": "w",
   "m": "Re8",
   "eq": [],
+  "line": [
+   "Re8",
+   "Kb6",
+   "Rxe6+",
+   "Ka5",
+   "Ke4",
+   "Ne3",
+   "Kxd4",
+   "Nc2+"
+  ],
   "played": "Rc1",
   "say": "Re8. Go after e6.",
   "why": "Re8 hits e6, and it can't be held: Re8 Kb6 Rxe6+ Ka5 Ke4. Stockfish: clearly better.",
@@ -182,6 +242,16 @@ const FINISH = [
   "eq": [
    "Re2",
    "Rf2"
+  ],
+  "line": [
+   "Rxg2",
+   "Rb6",
+   "Be6",
+   "Rxb7",
+   "d3",
+   "Rb2",
+   "Rg4",
+   "Kc1"
   ],
   "played": "Kxg7",
   "say": "Rxg2. Rook first. g7 can wait.",
@@ -208,6 +278,16 @@ const FINISH = [
    "Qg7+",
    "Kc3"
   ],
+  "line": [
+   "Qg8+",
+   "Kf3",
+   "Qd5+",
+   "Kg3",
+   "Qe5+",
+   "Kf3",
+   "Kc3",
+   "h6"
+  ],
   "played": "Qxh7",
   "say": "Qg8+. Check first. h7 can wait.",
   "why": "Their h4 pawn is the one that matters. Checks keep the king busy and away from it: Qg8+ Kf3 Qd5+ Kg3 Qe5+. Tablebase: win. Qc7+, Qg7+, Qb3+, Kc4 and Kc3 also win.",
@@ -229,6 +309,14 @@ const FINISH = [
   "eq": [
    "Qd8+"
   ],
+  "line": [
+   "Qe8+",
+   "Kg7",
+   "Qe7+",
+   "Kg6",
+   "Qe6+",
+   "Kg7"
+  ],
   "played": "Qg5+",
   "say": "Qe8+. Keep him on the back ranks.",
   "why": "You're defending with checks, so pick the ones that keep coming: Qe8+ Kg7 Qe7+ Kg6 Qe6+, and he can't get out. Tablebase: draw. Qd8+ holds too.",
@@ -248,6 +336,13 @@ const FINISH = [
   "side": "w",
   "m": "Qd8+",
   "eq": [],
+  "line": [
+   "Qd8+",
+   "Kf7",
+   "Qd7+",
+   "Kf8",
+   "Qd8+"
+  ],
   "played": "Qg6+",
   "say": "Qd8+. Check from the side, then again.",
   "why": "Same game, two moves later. Qd8+ Kf7 Qd7+ Kf8 Qd8+ repeats. Tablebase: draw.",
@@ -270,6 +365,16 @@ const FINISH = [
    "Rc3+",
    "Rb5"
   ],
+  "line": [
+   "Rbb6",
+   "h2",
+   "Rbc6+",
+   "Kd3",
+   "Rcd6+",
+   "Kc2",
+   "Rc6+",
+   "Kd1"
+  ],
   "played": "Re4+",
   "say": "Rbb6. Both rooks on the sixth. Keep checking.",
   "why": "Your king is boxed in and their h-pawn is close, so you need checks, not defence. Rbb6 h2 Rbc6+ Kd3 Rcd6+ Kc2 Rc6+: the two rooks keep him busy. Stockfish: about level. Rc3+ and Rb5 work too.",
@@ -289,6 +394,14 @@ const FINISH = [
   "side": "w",
   "m": "R3b5+",
   "eq": [],
+  "line": [
+   "R3b5+",
+   "Kd4",
+   "Rd6+",
+   "Ke3",
+   "Re6+",
+   "Kd4"
+  ],
   "played": "R6b5+",
   "say": "R3b5+. Check with the back rook.",
   "why": "You need checks from both rooks. R3b5+ keeps the b6 rook free to check from the side: Kd4 Rd6+ Ke3 Re6+. Stockfish: about level.",
@@ -318,6 +431,16 @@ const FINISH = [
    "Qd7",
    "Qd8"
   ],
+  "line": [
+   "Qc7",
+   "Kb3",
+   "Qg3+",
+   "Kc4",
+   "Qe5",
+   "Qc5",
+   "Qe4+",
+   "Qd4"
+  ],
   "played": "Qd1",
   "say": "Qc7. Anywhere their queen can't force a swap.",
   "why": "In a queen ending the danger is a check that offers a queen trade. Ten moves hold the draw here, including Qc7, Qc6 and Qe5 (tablebase): Qc7 Kb3 Qg3+ Kc4 Qe5.",
@@ -340,6 +463,16 @@ const FINISH = [
    "Rf7",
    "Rg7",
    "Rh7"
+  ],
+  "line": [
+   "Rb6",
+   "Kd7",
+   "Kb7",
+   "Rc7+",
+   "Ka6",
+   "Rc6",
+   "Kxb5",
+   "Rxb6+"
   ],
   "played": "Ka7",
   "say": "Rb6. Don't let them swap rooks.",
@@ -375,6 +508,16 @@ const FINISH = [
    "Kg6",
    "Kh6"
   ],
+  "line": [
+   "Qe6",
+   "Qb3",
+   "Qd6",
+   "Qb4",
+   "Qc7",
+   "Kb5",
+   "Qb8+",
+   "Kc4"
+  ],
   "played": "Qe8+",
   "say": "Qe6. Just not a check they can block with a check.",
   "why": "Almost anything holds here: Qe6, Qf4+, Kf4 and twelve other moves (tablebase: draw). The one thing to avoid is a check they can block with a check of their own.",
@@ -394,6 +537,16 @@ const FINISH = [
   "side": "w",
   "m": "Rd5+",
   "eq": [],
+  "line": [
+   "Rd5+",
+   "Ke7",
+   "Re5+",
+   "Kf6",
+   "Re3",
+   "Rxg2",
+   "Kc5",
+   "g5"
+  ],
   "played": "Rc5",
   "say": "Rd5+. Keep the rooks on.",
   "why": "The pawn ending after Rc5 is lost: Rc5 Rxc5 bxc5+ Kc6, and their king eats into your queenside (Ke5 a5 Ke6 b4). With rooks on it's only a little worse, even after Rd5+ Ke7 Re5+ Kf6 Re3 Rxg2.",
@@ -413,6 +566,16 @@ const FINISH = [
   "side": "w",
   "m": "Ke3",
   "eq": [],
+  "line": [
+   "Ke3",
+   "Rh6",
+   "Re7+",
+   "Kf8",
+   "Rd7",
+   "Re6+",
+   "Kf4",
+   "g6"
+  ],
   "played": "Kf5",
   "say": "Ke3. Not f5. The rooks would come off.",
   "why": "On f5 your king walks into Rh5+, and after Kf4 Rxe5 Kxe5 it's a pawn ending you can't hold: their king catches d6 (Ke8, Kd7). Ke3 keeps the rooks on: Rh6 Re7+ Kf8 Rd7. Clearly worse, but still a game.",
@@ -432,6 +595,16 @@ const FINISH = [
   "side": "w",
   "m": "Kc4",
   "eq": [],
+  "line": [
+   "Kc4",
+   "Kg3",
+   "Rd4",
+   "Ra3",
+   "Rd3",
+   "Ra7",
+   "Ne4+",
+   "Kg2"
+  ],
   "played": "Kc3",
   "say": "Kc4. The only winning square.",
   "why": "The tablebase has exactly one winning move here, and it's Kc4. Keep the rooks on and keep the win: Kc4 Kg3 Rd4 Ra3 Rd3.",
@@ -451,6 +624,16 @@ const FINISH = [
   "side": "w",
   "m": "Ke2",
   "eq": [],
+  "line": [
+   "Ke2",
+   "Ra2",
+   "Rd5",
+   "Kf4",
+   "Rc5",
+   "Ra1",
+   "Rc4+",
+   "Ke5"
+  ],
   "played": "Rd3",
   "say": "Ke2. Keep the rooks. Go after f5.",
   "why": "Ke2 keeps the rooks on, and your rook goes after f5 next: Ke2 Ra2 Rd5 Kf4 Rc5. Stockfish: clearly better.",
@@ -473,6 +656,16 @@ const FINISH = [
    "Kd3",
    "Rg1"
   ],
+  "line": [
+   "Rf1",
+   "Rc7",
+   "Kd3",
+   "g5",
+   "Nf5",
+   "Kg6",
+   "a4",
+   "Nc8"
+  ],
   "played": "Rc1",
   "say": "Rf1. Don't offer the trade.",
   "why": "With rooks on you're a little better: Rf1 Rc7 Kd3 g5 Nf5. Kd3 and Rg1 are just as good.",
@@ -492,6 +685,16 @@ const FINISH = [
   "side": "b",
   "m": "Rd2",
   "eq": [],
+  "line": [
+   "Rd2",
+   "Rxb7+",
+   "Ka5",
+   "Rb8",
+   "Bc5",
+   "Ra8",
+   "Rd4+",
+   "Kb3"
+  ],
   "played": "Rc2+",
   "say": "Rd2. Guard the bishop.",
   "why": "Rd2 keeps the bishop on d4 and the bishops on the board: Rd2 Rxb7+ Ka5 Rb8 Bc5. Stockfish: about level.",
@@ -511,6 +714,16 @@ const FINISH = [
   "side": "b",
   "m": "Bh3",
   "eq": [],
+  "line": [
+   "Bh3",
+   "Bg6",
+   "Be6+",
+   "Ke4",
+   "Kxd6",
+   "Kf4",
+   "Bd7",
+   "h5"
+  ],
   "played": "Bxe4+",
   "say": "Bh3. Keep the bishops. d6 falls anyway.",
   "why": "Your bishop goes to h3 to come back to e6 with check: Bh3 Bg6 Be6+ Ke4 Kxd6. You win the d-pawn with the bishops still on. Stockfish: clearly better.",
@@ -536,6 +749,16 @@ const FINISH = [
    "Kb5",
    "Kc5"
   ],
+  "line": [
+   "Kd5",
+   "Kc3",
+   "Rc8+",
+   "Kd3",
+   "Rb8",
+   "Rh5+",
+   "Ke6",
+   "Kc3"
+  ],
   "played": "Rb8",
   "say": "Kd5. The rook stays. The king moves.",
   "why": "Your rook on h8 guards h7, and that's its job. The king handles the rest: Kd5 Kc3 Rc8+ Kd3 Rb8. Tablebase: draw. Kd3, Kd4, Kb4, Kb5 and Kc5 hold too.",
@@ -558,6 +781,16 @@ const FINISH = [
    "Rh4",
    "Rh8+"
   ],
+  "line": [
+   "Ka1",
+   "c5",
+   "Rh4",
+   "Rc2",
+   "Rg4",
+   "c4",
+   "h4",
+   "Rdd2"
+  ],
   "played": "Re8+",
   "say": "Ka1. Tuck the king in first.",
   "why": "Their rooks are on your second and third ranks, so the king comes first. Ka1 c5 Rh4 Rc2 Rg4. Stockfish: about level. Rh4 and Rh8+ work too.",
@@ -577,6 +810,16 @@ const FINISH = [
   "side": "w",
   "m": "Ke2",
   "eq": [],
+  "line": [
+   "Ke2",
+   "Kc5",
+   "Kd3",
+   "b5",
+   "g4",
+   "a5",
+   "gxf5",
+   "gxf5"
+  ],
   "played": "Re7",
   "say": "Ke2. King in front of the d-pawn.",
   "why": "Their d4 pawn is passed, and the king is the cheapest way to stop it. Ke2 Kc5 Kd3 b5: still clearly worse, but holding.",
@@ -596,6 +839,16 @@ const FINISH = [
   "side": "w",
   "m": "Ke2",
   "eq": [],
+  "line": [
+   "Ke2",
+   "a5",
+   "Kd3",
+   "Kc5",
+   "g4",
+   "a4",
+   "gxf5",
+   "gxf5"
+  ],
   "played": "Rxh7",
   "say": "Ke2. The king still has to go.",
   "why": "Same game, one move later. Ke2 a5 Kd3 Kc5 puts your king on the d-pawn. Stockfish: clearly worse.",
@@ -617,6 +870,16 @@ const FINISH = [
   "eq": [
    "Ke4"
   ],
+  "line": [
+   "Ke5",
+   "b4",
+   "Kd4",
+   "b3",
+   "Kc3",
+   "Nb5+",
+   "Kb2",
+   "Kb4"
+  ],
   "played": "Kg6",
   "say": "Ke5. King back toward the b-pawn.",
   "why": "Their b-pawn is the real danger. Ke5 b4 Kd4 b3 Kc3, and your king catches it. Stockfish: clearly better. Ke4 works too.",
@@ -636,6 +899,16 @@ const FINISH = [
   "side": "w",
   "m": "Kc5",
   "eq": [],
+  "line": [
+   "Kc5",
+   "Ra4",
+   "a7",
+   "d4",
+   "Rd7",
+   "e5",
+   "Rhe7",
+   "Kf4"
+  ],
   "played": "Kc7",
   "say": "Kc5. Step toward their rook.",
   "why": "You're in check. Kc5 hits the rook, it has to move (Ra4), and a7 comes next. Stockfish: clearly better.",
@@ -655,6 +928,16 @@ const FINISH = [
   "side": "b",
   "m": "Kf7",
   "eq": [],
+  "line": [
+   "Kf7",
+   "c6",
+   "Ke7",
+   "Ke3",
+   "Rb2",
+   "Nf4",
+   "Rb3",
+   "Kd4"
+  ],
   "played": "Rd3",
   "say": "Kf7. King back to the c- and d-pawns.",
   "why": "Their pawns on c5 and d5 are the danger. Kf7 c6 Ke7, and your king stands in front of them: still clearly worse, but holding.",
@@ -674,6 +957,16 @@ const FINISH = [
   "side": "b",
   "m": "Kf7",
   "eq": [],
+  "line": [
+   "Kf7",
+   "Kg5",
+   "Re3",
+   "Kxh5",
+   "c6",
+   "d6",
+   "Re5+",
+   "Kg4"
+  ],
   "played": "Rd2",
   "say": "Kf7. Still the king.",
   "why": "One move later, same story. Kf7 Kg5 Re3 Kxh5 c6 d6: your king gets to the pawns. Stockfish: a little worse.",
@@ -696,6 +989,16 @@ const FINISH = [
    "Kc5",
    "Bf6"
   ],
+  "line": [
+   "Bc3",
+   "Bxf7",
+   "Kc5",
+   "Kf5",
+   "Be1",
+   "Kg6",
+   "Kd4",
+   "Bg8"
+  ],
   "played": "Ke7",
   "say": "Bc3. Keep the king in front of the c-pawn.",
   "why": "Your king on d6 stops c5. Bc3 keeps it there. Stockfish: a little worse. Bf6, and Kc5 forward, work too.",
@@ -717,6 +1020,16 @@ const FINISH = [
   "eq": [
    "Ree8"
   ],
+  "line": [
+   "Kf8",
+   "Be2",
+   "Rxe4",
+   "Bd3",
+   "Rf4+",
+   "Ke3",
+   "g5",
+   "Rh6"
+  ],
   "played": "Rxc4",
   "say": "Kf8. King toward their d-pawn first.",
   "why": "Their d-pawn is passed, and Rd8+ was coming. Kf8 brings the king to it, and you still win a pawn later: Be2 Rxe4 Bd3 Rf4+. Stockfish: clearly better. Ree8 works too.",
@@ -736,6 +1049,16 @@ const FINISH = [
   "side": "b",
   "m": "Kh6",
   "eq": [],
+  "line": [
+   "Kh6",
+   "Kf6",
+   "Kh7",
+   "Kf7",
+   "Kh6",
+   "h4",
+   "g5",
+   "Kf6"
+  ],
   "played": "h4",
   "say": "Kh6. Only the king move holds.",
   "why": "In a pawn ending a pawn move can't be taken back. Kh6 keeps everything as it is: Kf6 Kh7 Kf7 Kh6. Tablebase: draw, and it's the only move that holds.",
@@ -755,6 +1078,16 @@ const FINISH = [
   "side": "w",
   "m": "Nd6",
   "eq": [],
+  "line": [
+   "Nd6",
+   "Kd8",
+   "Ne4",
+   "Ke7",
+   "Kd3",
+   "Rh1",
+   "Kc4",
+   "Rc1+"
+  ],
   "played": "c6",
   "say": "Nd6. Bring the knight before the pawn.",
   "why": "Push the pawn when the pieces are ready. Nd6 Kd8 Ne4 Ke7 Kd3: knight and king come first, and you stay winning.",
@@ -775,6 +1108,9 @@ const FINISH = [
   "m": "Kd5",
   "eq": [
    "Rc2"
+  ],
+  "line": [
+   "Kd5"
   ],
   "played": "f5",
   "say": "Kd5. King up first. The pawns can wait.",
@@ -797,6 +1133,16 @@ const FINISH = [
   "eq": [
    "Rc4"
   ],
+  "line": [
+   "Rc5",
+   "Kf6",
+   "Rc4",
+   "Kg7",
+   "Re4",
+   "Bc1",
+   "Kc6",
+   "Bb2"
+  ],
   "played": "f6+",
   "say": "Rc5. Rook first. f6+ only helps them.",
   "why": "Rc5 Kf6 Rc4 Kg7 Re4: the rook comes round first, and you stay winning. Rc4 works too.",
@@ -816,6 +1162,16 @@ const FINISH = [
   "side": "w",
   "m": "Rc8",
   "eq": [],
+  "line": [
+   "Rc8",
+   "Nd6",
+   "Rh8",
+   "Nc4",
+   "Kxd4",
+   "Nxa3",
+   "Kc3",
+   "a5"
+  ],
   "played": "h3",
   "say": "Rc8. Rook to the back rank, heading for h5.",
   "why": "Your rook does the work: Rc8 Nd6 Rh8 Nc4 Kxd4, and you pick up d4. Stockfish: about level.",
@@ -835,6 +1191,16 @@ const FINISH = [
   "side": "b",
   "m": "Rc3",
   "eq": [],
+  "line": [
+   "Rc3",
+   "Rg1+",
+   "Kf4",
+   "Nd3+",
+   "Kxe4",
+   "Kd2",
+   "Kxd4",
+   "Rh1"
+  ],
   "played": "h4",
   "say": "Rc3. Keep the rook busy. h4 can wait.",
   "why": "Your king is deep in their camp, so it needs active pieces around it. Rc3 hits c2, and after Rg1+ Kf4 Nd3+ Kxe4 your king eats into the centre. Stockfish: about level.",
@@ -854,6 +1220,16 @@ const FINISH = [
   "side": "b",
   "m": "Bd5",
   "eq": [],
+  "line": [
+   "Bd5",
+   "Rd6",
+   "Bc4",
+   "e6",
+   "Re2",
+   "exf7",
+   "Kxf7",
+   "Ne5+"
+  ],
   "played": "c4",
   "say": "Bd5. Pieces first. c4 can wait.",
   "why": "Bd5 keeps the pawns where they are and the pieces together: Bd5 Rd6 Bc4 e6 Re2. Stockfish: clearly better.",
@@ -876,6 +1252,16 @@ const FINISH = [
    "Kg6",
    "Kf7"
   ],
+  "line": [
+   "Kf6",
+   "Rf2+",
+   "Ke6",
+   "Rf8",
+   "Ng4+",
+   "Kf4",
+   "Nf6",
+   "Rc8"
+  ],
   "played": "c5",
   "say": "Kf6. King up before the pawn goes.",
   "why": "Your c-pawn is passed, but it needs the king. Kf6 Rf2+ Ke6, and the king is in the middle. Stockfish: clearly better. Kg6 and Kf7 work too.",
@@ -895,6 +1281,16 @@ const FINISH = [
   "side": "w",
   "m": "Ra4+",
   "eq": [],
+  "line": [
+   "Ra4+",
+   "Kg5",
+   "b7",
+   "Rb1+",
+   "Rb4",
+   "Rd1",
+   "b8=Q",
+   "Kg6"
+  ],
   "played": "Rh7",
   "say": "Ra4+. Check, then run with the b-pawn.",
   "why": "Ra4+ pushes their king back with check, so b7 comes with time. Later your rook drops to b4 and blocks the checks: Ra4+ Kg5 b7 Rb1+ Rb4. Tablebase: win.",
@@ -914,6 +1310,16 @@ const FINISH = [
   "side": "b",
   "m": "h4",
   "eq": [],
+  "line": [
+   "h4",
+   "Ke3",
+   "Rg2",
+   "Nge4",
+   "Kf5",
+   "Ne2",
+   "h3",
+   "d6"
+  ],
   "played": "Rd4+",
   "say": "h4. Kick the knight and run.",
   "why": "Your h-pawn is passed, and h4 comes with tempo on the g3 knight: h4 Ke3 Rg2 Nge4 Kf5. Stockfish: about level.",
@@ -933,6 +1339,16 @@ const FINISH = [
   "side": "w",
   "m": "a4",
   "eq": [],
+  "line": [
+   "a4",
+   "bxa4",
+   "Kxd5",
+   "Kg6",
+   "c4",
+   "Kxh6",
+   "c5",
+   "Kg5"
+  ],
   "played": "Kxd5",
   "say": "a4. Break first. Take d5 after.",
   "why": "a4 cracks their queenside before ...a4 can fix it: a4 bxa4 Kxd5 Kg6 c4 Kxh6 c5, and your c-pawn is running. Stockfish: about level.",
@@ -952,6 +1368,16 @@ const FINISH = [
   "side": "w",
   "m": "Nc4+",
   "eq": [],
+  "line": [
+   "Nc4+",
+   "Ke6",
+   "Nd2",
+   "a5",
+   "Ke2",
+   "a4",
+   "Rh8",
+   "Kd6"
+  ],
   "played": "Rh5+",
   "say": "Nc4+. The knight comes round to d2.",
   "why": "Nc4+ Ke6 Nd2 a5 Ke2 a4 Rh8: knight and king come together, and you stay clearly better.",
@@ -973,6 +1399,16 @@ const FINISH = [
   "eq": [
    "Na6"
   ],
+  "line": [
+   "Nd7",
+   "Ke7",
+   "g4",
+   "h6",
+   "Kd3",
+   "Rb1",
+   "Nxf6",
+   "Kxf6"
+  ],
   "played": "Nd3",
   "say": "Nd7. Forward, hitting f6 and e5.",
   "why": "Nd7 attacks f6 and e5 and stays near your c-pawn: Nd7 Ke7 g4 h6 Kd3. Stockfish: winning. Na6 works too.",
@@ -992,6 +1428,16 @@ const FINISH = [
   "side": "b",
   "m": "Nd5",
   "eq": [],
+  "line": [
+   "Nd5",
+   "Ne5+",
+   "Kh6",
+   "Nd7",
+   "Ne3+",
+   "Kf3",
+   "Rxc2",
+   "Rxc2"
+  ],
   "played": "Nd1",
   "say": "Nd5. Knight back to the middle.",
   "why": "Nd5 brings the knight home: Ne5+ Kh6 Nd7 Ne3+ Kf3 Rxc2. Stockfish: about level.",

@@ -1,5 +1,5 @@
 // Home screen and Today: one question, a Today set of 5 drills mixing phases, picked from the ideas I miss most,
-// a collapsible Library, results kept in localStorage, and idea + mantra hidden until after the move in Today and All modes.
+// the four tabs, "What's the imbalance?" before the move, results kept in localStorage, and idea + mantra hidden until after the move in Today and All modes.
 // Run from the project root after node scripts/build.js.
 const puppeteer = require('puppeteer'); const { Game } = require('../src/chess.js');
 const SETS = { fin: require('../src/finish-data.js').FINISH, tac: require('../src/tactics-data.js').TACTICS, qp: require('../src/qp-data.js').QP, rm: require('../src/rm-data.js').RM, cv: require('../src/conv-data.js').CONV };
@@ -16,22 +16,27 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   const ls = k => p.evaluate(k => localStorage.getItem(k), k); const today = async () => JSON.parse(await ls('tp-today'));
   const txt = id => p.$eval('#' + id, e => e.textContent);
   // Convert it drills ask a question before the move: answer it right first
-  const ans = async d => { if (d.ask) { await p.click(`#fpre button[data-a="${d.ask.right}"]`); await sl(30); } };
+  // and blind sets (Today, All, mixed) ask "What's the imbalance?" first
+  const imb = async (wrong) => { const q = await p.evaluate(() => fImb()); if (q && await p.$('#fpre button[data-m]')) { await p.click(`#fpre button[data-m="${wrong ? (q.right + 1) % q.opts.length : q.right}"]`); await sl(30); } return q; };
+  const ans = async d => { await imb(); if (d.ask) { await p.click(`#fpre button[data-a="${d.ask.right}"]`); await sl(30); } };
   const wrongMove = d => d.played ? mv(d.fen, d.played) : new Game(d.fen).moves().find(x => ![d.m, ...d.eq].map(c).includes(c(x.san)));
 
-  // home: one question, Today card, Library closed by default and remembered when opened
+  // Today tab: one question, the 5 drills listed and the play-out; the tab bar with Today current
   await go('home'); await p.evaluate(() => localStorage.clear()); await go('home');
   if (!(await txt('tsub'))) errs.push('today text empty');
   if ((await p.$eval('#v-home h1', e => e.textContent)) !== "What's the imbalance?") errs.push('home question');
-  if (await p.$eval('#lib', e => e.open)) errs.push('library open by default');
+  const tabs = await p.$$eval('.tabbar a', a => a.map(x => x.textContent.trim() + (x.getAttribute('aria-current') ? '*' : '')));
+  if (tabs.join() !== 'Today*,Learn,Practice,Me') errs.push('tabs ' + tabs);
+  if ((await p.$$('#tlist li')).length !== 5) errs.push('today list');
+  for (const [h, id] of [['learn', 'v-learn'], ['practice', 'v-practice'], ['me', 'v-me']]) { await p.click(`.tabbar a[href="#${h}"]`); await sl(100);
+    if (!(await p.$eval('#' + id, e => e.classList.contains('on')))) errs.push('tab ' + h); if (!(await p.$eval(`.tabbar a[href="#${h}"]`, e => e.getAttribute('aria-current')))) errs.push('tab current ' + h); }
+  await go('home');
   await p.screenshot({ path: 'tests/shots/home.png', fullPage: true });
   let T = await today(); const D = T.keys.map(byKey);
   if (D.length !== 5 || D.some(x => !x)) errs.push('today set ' + T.keys.join(','));
   for (const s of ['middlegame', 'endgame', 'tactics']) if (!D.some(d => PHASE[d.set] === s)) errs.push('today misses phase ' + s);
   if (new Set(D.map(d => d.set + d.idea)).size !== 5) errs.push('today repeats an idea');
   if (!/No results yet/.test(await txt('tsub'))) errs.push('first-run note: ' + await txt('tsub'));
-  await p.click('#lib summary'); await sl(50); await go('home'); if (!(await p.$eval('#lib', e => e.open))) errs.push('library state not kept');
-  await p.screenshot({ path: 'tests/shots/home-lib.png', fullPage: true });
 
   // Today: idea + mantra hidden before the move, shown after; first drill missed once, the rest right
   await p.click('#tstart'); await sl(250);
@@ -39,6 +44,8 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
     if (!(await txt('fname')).startsWith(`Today · ${i + 1}/5`)) errs.push('today counter ' + await txt('fname'));
     if (await txt('fmantra') !== '') errs.push(`today ${i} mantra shown before the move: ${await txt('fmantra')}`);
     if (await p.$eval('#fback', e => e.getAttribute('href')) !== '#home') errs.push('today back link');
+    if (i === 0) { const q = await imb(true); if (q && !(await txt('fsay')).startsWith(`It's ${q.name}.`)) errs.push('wrong imbalance text: ' + await txt('fsay')); }
+    if (await p.$eval('.tabbar', e => e.offsetParent)) errs.push('tab bar shown in a drill');
     await ans(d);
     if (i === 0) { const w = wrongMove(d); await tap(w.from, w.to); await sl(420); if (await txt('fmantra') !== '') errs.push('mantra shown after a miss'); }
     const m = mv(d.fen, d.m); await tap(m.from, m.to);
@@ -51,6 +58,9 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   if (!R[k0] || R[k0].n !== 1 || R[k0].ok !== 0) errs.push('miss not recorded ' + JSON.stringify(R[k0]));
   if (T.keys.slice(1).some(k => !R[k] || R[k].ok !== 1)) errs.push('rights not recorded');
   if (!(await today()).done) errs.push('today not marked done');
+  { const I = JSON.parse(await ls('tp-imb') || '{}'); const n = D.filter(d => d.set !== 'tac' && !(d.set === 'cv' && d.idea !== 'hold')).length;
+    if (I.n !== n || I.ok !== n - 1) errs.push(`imbalance taps ${JSON.stringify(I)}, want ${n} with one wrong`); }
+  await go('home'); if ((await p.$$('#tlist li.done')).length !== 5) errs.push('today list not ticked');
 
   // home after: done, Again + Another set; another set avoids today's positions
   await go('home'); if (!/^Done for today/.test(await txt('tsub')) || await txt('tstart') !== 'Again' || !(await p.$eval('#tnew', e => e.offsetParent))) errs.push('done state: ' + await txt('tsub'));
@@ -60,7 +70,7 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
   if (!(await txt('fname')).startsWith('Today · 1/5')) errs.push('another set did not start');
 
   // hint, show and skipping after a miss count as wrong; skipping untouched records nothing
-  { const d = byKey(T2.keys[0]); await p.click('#fh'); await sl(20); await ans(d); const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.click('#fn'); await sl(20);
+  { const d = byKey(T2.keys[0]); await ans(d); await p.click('#fh'); await sl(20); const m = mv(d.fen, d.m); await tap(m.from, m.to); await p.click('#fn'); await sl(20);
     const d2 = byKey(T2.keys[1]); await p.click('#fn'); await sl(20);
     const d3 = byKey(T2.keys[2]); await ans(d3); const w = wrongMove(d3); await tap(w.from, w.to); await sl(420); await p.click('#fn'); await sl(20);
     const R2 = JSON.parse(await ls('tp-results'));
@@ -82,7 +92,7 @@ const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).mo
 
   // All mode hides the mantra until the move; an idea set shows it from the start
   await go('fin-all'); if (await txt('fmantra') !== '') errs.push('all mode mantra shown');
-  { const d = SETS.fin[0]; const m = mv(d.fen, d.m); await tap(m.from, m.to); if (await txt('fmantra') !== IDEAS.fin[d.idea].name + '. ' + IDEAS.fin[d.idea].mantra) errs.push('all mode mantra after: ' + await txt('fmantra')); }
+  { const d = SETS.fin[0]; await ans(d); const m = mv(d.fen, d.m); await tap(m.from, m.to); if (await txt('fmantra') !== IDEAS.fin[d.idea].name + '. ' + IDEAS.fin[d.idea].mantra) errs.push('all mode mantra after: ' + await txt('fmantra')); }
   await go('fin-' + SETS.fin[0].idea); if (await txt('fmantra') !== IDEAS.fin[SETS.fin[0].idea].mantra) errs.push('idea set mantra');
 
   // no storage: the page still works

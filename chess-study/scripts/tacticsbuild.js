@@ -5,6 +5,7 @@
 // Same checked data as Finish it: Stockfish 1 s top 3 (accept within 3 win%), or tablebase with ≤7 pieces.
 // Texts are built from the stored lines and material counts only, so every claim is one the line shows.
 const fs = require('fs'); const { Game } = require('../src/chess.js'); const S = require('./sf.js');
+const lineFor = require('./drillline.js');
 const d = JSON.parse(fs.readFileSync('analysis/finish_candidates.json', 'utf8')).positions;
 const review = JSON.parse(fs.readFileSync('analysis/finish_review.json', 'utf8'));
 const movedWhy = Object.fromEntries(review.movedToTactics.map(m => [m.key, m.why])), movedMotif = Object.fromEntries(review.movedToTactics.map(m => [m.key, m.motif]));
@@ -55,7 +56,7 @@ const drills = pool.map(c => { const mo = motif(c), me = c.me;
   else { say = lossText ? `${main}. Nothing hangs.` : `${main}. Safe first.`; why = `${note}${lossText ? `After ${c.played} ${lossText}: ${pl}. ` : `After ${c.played}: ${pl}. `}${main} avoids it: ${bl}. ${verdict(c)}`; }
   const wrong = `Your game: ${pl}. ${c.check === 'tablebase' ? 'Tablebase: ' + tbWord(c.tbPlayed) : 'Stockfish: ' + sfWord(c.playedCp)}.`;
   const hint = { shot: 'Look at every check and capture first.', mate: 'Where are the kings? Look for checks on both sides.', threat: 'What does their last move threaten?', race: 'Count both pawns to the queening square.' }[mo];
-  return { id: '', key: c.key.replace('https://www.chess.com/game/live/', ''), idea: mo, fen: c.fen, side: me, m: main, eq, played: c.played, say, why, wrong, hint,
+  return { id: '', key: c.key.replace('https://www.chess.com/game/live/', ''), idea: mo, fen: c.fen, side: me, m: main, eq, line: lineFor(c, main), played: c.played, say, why, wrong, hint,
     link: c.link, moveNo: c.moveNo, check: c.check, onTime: c.onTime }; });
 const order = Object.keys(MOTIFS); drills.sort((a, b) => order.indexOf(a.idea) - order.indexOf(b.idea)); drills.forEach((x, i) => x.id = 't' + i);
 const used = Object.fromEntries(order.filter(k => drills.some(x => x.idea === k)).map(k => [k, MOTIFS[k]]));

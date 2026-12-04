@@ -4,6 +4,7 @@
 // A kept position with no hand-written text stops the build and prints a suggested tag (tag() below) to start from.
 // Accepted moves = the checked equally-good set from finishit.js.
 const fs = require('fs'); const { Game } = require('../src/chess.js');
+const lineFor = require('./drillline.js');
 const d = JSON.parse(fs.readFileSync('analysis/finish_candidates.json', 'utf8'));
 const clean = s => s.replace(/[+#]/g, '');
 const F = 'abcdefgh', sqName = i => F[i & 7] + (8 - (i >> 3)), fileOf = i => i & 7, rankOf = i => 8 - (i >> 3);
@@ -123,7 +124,7 @@ for (const c of kept) { const k = c.key.replace('https://www.chess.com/game/live
   const said = t.say.split('.')[0]; const main = c.accept.find(x => clean(x) === clean(said));
   if (!main) throw new Error(`${k}: "${said}" is not among the checked moves (${c.accept.join(', ')})`);
   const eq = c.accept.filter(s => clean(s) !== clean(main));
-  drills.push({ id: '', key: k, idea: t.idea, fen: c.fen, side: c.me, m: main, eq, played: c.played, say: t.say, why: t.why, wrong: t.wrong, hint: t.hint,
+  drills.push({ id: '', key: k, idea: t.idea, fen: c.fen, side: c.me, m: main, eq, line: lineFor(c, main), played: c.played, say: t.say, why: t.why, wrong: t.wrong, hint: t.hint,
     link: c.link, moveNo: c.moveNo, check: c.check, source: c.sources.join(', '), onTime: c.onTime }); }
 if (missing.length) { console.log('No hand-written text yet for:\n' + missing.join('\n')); process.exit(1); }
 const order = Object.keys(HAND_IDEAS); drills.sort((a, b) => order.indexOf(a.idea) - order.indexOf(b.idea));

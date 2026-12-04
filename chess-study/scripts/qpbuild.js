@@ -3,6 +3,7 @@
 // Only positions with text in scripts/qp-text.js become drills; each must be a kept (technical) position whose
 // structure label matches its plan, and the main move (the one the shown line opens with) must be in the checked set.
 const fs = require('fs');
+const lineFor = require('./drillline.js');
 const d = JSON.parse(fs.readFileSync('analysis/qp_candidates.json', 'utf8'));
 const { PLANS, TEXT } = require('./qp-text.js'); const clean = s => s.replace(/[+#]/g, '');
 const drills = [];
@@ -13,7 +14,7 @@ for (const [k, t] of Object.entries(TEXT)) { const c = d.positions.find(p => p.k
   const said = t.say.split('.')[0]; const main = c.accept.find(x => clean(x) === clean(said));
   if (!main) throw new Error(`${k}: "${said}" is not among the checked moves (${c.accept.join(', ')})`);
   const eq = [...new Set(c.accept.filter(s => clean(s) !== clean(main)))];
-  drills.push({ id: '', key: k, idea: t.idea, fen: c.fen, side: c.me, m: main, eq, played: c.played, say: t.say, why: t.why, wrong: t.wrong, hint: t.hint,
+  drills.push({ id: '', key: k, idea: t.idea, fen: c.fen, side: c.me, m: main, eq, line: lineFor(c, main), played: c.played, say: t.say, why: t.why, wrong: t.wrong, hint: t.hint,
     link: c.link, moveNo: c.moveNo, check: c.check, onTime: c.onTime }); }
 for (const k of Object.keys(PLANS)) if (!drills.some(x => x.idea === k)) throw new Error('plan ' + k + ' has no drills (its page needs one for the board)');
 const order = Object.keys(PLANS); drills.sort((a, b) => order.indexOf(a.idea) - order.indexOf(b.idea)); drills.forEach((x, i) => x.id = 'q' + i);

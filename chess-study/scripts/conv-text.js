@@ -156,4 +156,34 @@ const GROUPS = [
   { name: 'After the trade', sub: 'Minor-piece endings once the rooks are off.', links: [['po-after', 'Play-outs ({n})'], ['rm-trade', 'Trade or keep? ({n})']] },
 ];
 
-module.exports = { IDEAS, HOLD, YES, NO, PUSH, PLAYS, GROUPS };
+
+// Learn pages, one per group. look/rules are functions of the diagnosis report (analysis/convert_report.json), so every
+// number on the page comes from it; convbuild.js fills them in. steps = how to think, three short lines.
+const LEARN = {
+  hold: { name: 'Hold it', mantra: IDEAS.hold.mantra,
+    look: R => `From a worse ending (−0.4 to −3) you scored ${R.bands.worse.record} in ${R.bands.worse.games} games. Here the draw is the goal.`,
+    steps: ['Rook active: behind a passed pawn, or hitting pawns from the side. A passive rook loses slowly.',
+      'King to the right side: in front of their passed pawn, or toward the pawns you can trade.',
+      'Trade pawns, not pieces: every pawn trade brings the draw closer.'],
+    rules: R => [`${R.byBand.worse.tactical} of your errors from worse endings were tactical and ${R.byBand.worse.technical} technical.`, `${R.bands.worse.slippedOnTime} of those losses were on time.`] },
+  slip: { name: 'Spot the slip', mantra: IDEAS.slip.mantra,
+    look: R => `Tactical slips decided ${R.decisive.tactical} of your slipped endings, more than any other kind (technical ${R.decisive.technical}, late rushing ${R.decisive['late rushing']}, overpressing ${R.decisive.overpressing}).`,
+    steps: ['Before you move: what did their last move change? Checks, captures, threats.',
+      'If something changed, answer it first.',
+      'If nothing changed, improve your worst piece. Push only when it gains something now.'],
+    rules: R => [`${R.kinds.tactical.n} tactical errors in all, against ${R.kinds.overpressing.n} from overpressing.`, 'The blunder check (Me → Settings) adds one tap before every move to build the habit.'] },
+  close: { name: 'Close it', mantra: 'See the won position first. Then take away their counterplay.',
+    look: R => `From +1.5 or better you scored ${R.bands.much.record} in ${R.bands.much.games} games: ${R.bands.much.slipped} were not won, ${R.bands.much.slippedOnTime} of them on time.`,
+    steps: ['Picture first: what does the won position look like?',
+      'No counterplay: stop their passed pawns and their checks before you push yours.',
+      'Then go: trade pieces, keep your pawns, and keep an eye on the clock.'],
+    rules: R => [`${R.byBand.much.tactical} of the errors from much better endings were tactical and ${R.byBand.much['late rushing']} came late in long games.`] },
+  after: { name: 'After the trade', mantra: 'Before the rooks come off, picture the ending without them.',
+    look: R => `Rook trades into a minor-piece ending: ${R.trades.games} games, ${R.trades.record}. Of the ${R.trades.slipped} that slipped, ${R.trades.slipAfter} went wrong after the trade and ${R.trades.slipBefore} before it.`,
+    steps: ['Before the trade: picture the minor-piece ending that is left.',
+      'After it: the king goes to the center at once.',
+      'Then the pawns: make a passed pawn, or fix theirs on your bishop\'s colour.'],
+    rules: R => [`On average the game lost ${R.trades.avgAfter} win% after the trade and ${R.trades.avgBefore} before it.`] },
+};
+
+module.exports = { IDEAS, HOLD, YES, NO, PUSH, PLAYS, GROUPS, LEARN };

@@ -3,7 +3,7 @@ eval(fs.readFileSync('src/data.js','utf8')+fs.readFileSync('src/zen-data.js','ut
 const U='file://'+process.cwd()+'/dist/two-pictures.html#';const sl=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const b=await puppeteer.launch({args:['--no-sandbox']});const p=await b.newPage();
 const errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));await p.setViewport({width:390,height:844,deviceScaleFactor:2});
-const pcs=()=>p.evaluate(()=>[...document.querySelectorAll('#lb .sq')].map(s=>{const c=s.querySelector('.pc');return c?s.dataset.i+c.className+c.textContent:''}).join(''));
+const pcs=()=>p.evaluate(()=>[...document.querySelectorAll('#lb .sq')].map(s=>{const c=s.querySelector('.pc');return c?s.dataset.i+c.querySelector('use').getAttribute('href'):''}).join(''));
 const say=()=>p.$eval('#say',e=>e.textContent);
 const go=async h=>{await p.goto('about:blank');await p.goto(U+h);await sl(500);};
 const tap=async(f,t)=>{await p.click(`#lb .sq[data-i="${f}"]`);await p.click(`#lb .sq[data-i="${t}"]`);};
