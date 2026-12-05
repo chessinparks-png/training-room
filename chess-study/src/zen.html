@@ -108,12 +108,28 @@ body.tabbed .tabbar{display:flex;justify-content:center}
 .tabbar a{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:500}
 .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tabbar a[aria-current=page]{color:var(--acc);font-weight:700}
-@media(prefers-reduced-motion:reduce){.sq.good,.sq.no .pc{animation:none}}
+/* Dupont Circle photos (PHOTOS): one a day behind the Today heading, fading into the page; one behind the closing line of a
+   play-out or a set, under the board. Both are washed with the page colour so the words stay easy to read. Never over a board. */
+.hero{position:relative;isolation:isolate;margin:-22px -18px 0;padding:22px 18px 1px}
+.hero.np{padding-top:64px}
+.hero::before,.endnp::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--np) center 45%/cover;opacity:0;transition:opacity .8s}
+.hero::before{-webkit-mask-image:linear-gradient(#000 25%,transparent 96%);mask-image:linear-gradient(#000 25%,transparent 96%)}
+.hero.np::before{opacity:.85}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .8s;background:linear-gradient(color-mix(in srgb,var(--bg) 10%,transparent),color-mix(in srgb,var(--bg) 58%,transparent) 42%,var(--bg))}
+.hero.np::after{opacity:1}
+.endnp{position:relative;isolation:isolate;border-radius:14px;overflow:hidden}
+.endnp.np{margin:16px 0 12px;padding:22px 16px 34px}.endnp.np .say{margin-top:0}
+.endnp::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(100deg,color-mix(in srgb,var(--bg) 88%,transparent),color-mix(in srgb,var(--bg) 68%,transparent) 60%,color-mix(in srgb,var(--bg) 35%,transparent))}
+.endnp.np::before,.endnp.np::after{opacity:1}
+.npc{display:none}.np>.npc{display:block;position:absolute;right:10px;bottom:7px;margin:0;font-size:12px;line-height:1.3;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:2px 8px;border-radius:99px;text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:2px}
+.hero>.npc{bottom:2px;right:18px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero.np::before{opacity:.6}}:root[data-theme=dark] .hero.np::before{opacity:.6}
+@media(prefers-reduced-motion:reduce){.sq.good,.sq.no .pc{animation:none}.hero::before,.endnp::before{transition:none}}
 </style></head><body><!--PIECES--><main>
 <section class="view" id="v-home">
- <p class="kicker">Today</p>
+ <header class="hero" id="thero"><p class="kicker">Today</p>
  <h1>What's the imbalance?</h1>
- <p class="sub">One question before every move. Then find the move that fits it.</p>
+ <p class="sub">One question before every move. Then find the move that fits it.</p><a class="npc" id="tnpc" href="photos/sources.html"></a></header>
  <div class="pic"><div class="mini board" id="m0"></div><p id="tsub"></p>
   <ol class="tlist" id="tlist"></ol>
   <p class="pmv" id="tpo"></p>
@@ -195,7 +211,7 @@ body.tabbed .tabbar{display:flex;justify-content:center}
 <section class="view" id="v-fin">
  <div class="top"><a href="#practice" id="fback">← Practice</a><span id="fname"></span><span class="clock" id="fclock"></span></div>
  <div class="board" id="fb"></div>
- <p class="say" id="fsay"></p><div class="pre" id="fpre"></div><p class="pmv" id="fends"></p><p class="deep" id="fdeep"></p>
+ <div class="endnp" id="fendnp"><p class="say" id="fsay"></p><a class="npc" id="fnpc" href="photos/sources.html"></a></div><div class="pre" id="fpre"></div><p class="pmv" id="fends"></p><p class="deep" id="fdeep"></p>
  <div class="line" id="fline"><button id="flb" aria-label="Back one move">◀</button><p class="pmv" id="flt"></p><button id="flf" aria-label="Forward one move">▶</button></div>
  <p class="mantra" id="fmantra"></p>
  <div class="row"><button id="fn">next</button><button id="fw">why?</button><button id="fh">hint</button><button id="fs">show</button><button id="fa">again</button><button id="ff">fingertips</button></div>
@@ -206,7 +222,7 @@ body.tabbed .tabbar{display:flex;justify-content:center}
  <p class="ppic" id="qpic"></p>
  <div class="board" id="qb"></div>
  <div class="pre" id="qpre"></div>
- <p class="say" id="qsay"></p><p class="deep on" id="qnote"></p>
+ <div class="endnp" id="qendnp"><p class="say" id="qsay"></p><p class="deep on" id="qnote"></p><a class="npc" id="qnpc" href="photos/sources.html"></a></div>
  <div class="row"><button id="qn">next</button><button id="qa">again</button><button id="qr">give up</button></div>
  <a class="fgame" id="qlink" target="_blank" rel="noopener">Open the game ↗</a>
 </section>
@@ -232,6 +248,7 @@ body.tabbed .tabbar{display:flex;justify-content:center}
 <script>/*RM*/</script>
 <script>/*CONV*/</script>
 <script>/*KP*/</script>
+<script>/*PHOTOS*/</script>
 <script>const OMAP=/*OMAP*/;</script>
 <script type="text/plain" id="sfsrc">/*SF*/</script>
 <script>
@@ -239,6 +256,14 @@ body.tabbed .tabbar{display:flex;justify-content:center}
 const G=MiniChess.Game,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>s.replace(/[+#]/g,'');
+/* Dupont Circle photos: PHOTOS[n] for day n (local calendar day), in the order of photos/sources.json; play-outs and
+   sets add a fixed offset from their name so each shows its own. The photo shows only once it has loaded (offline it comes
+   from the service worker's cache); without it the block is plain text, as before. */
+function dayNo(){const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
+function npOf(k){return typeof PHOTOS!=='undefined'&&PHOTOS.length?PHOTOS[((k%PHOTOS.length)+PHOTOS.length)%PHOTOS.length]:null;}
+function npHash(s){return [...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))%9973,7);}
+function npShow(el,cap,p){if(!p){el.classList.remove('np');el.dataset.np='';cap.textContent='';return;}if(el.dataset.np===p.f)return;el.dataset.np=p.f;el.classList.remove('np');cap.textContent='';
+ const im=new Image();im.onload=()=>{if(el.dataset.np!==p.f)return;el.style.setProperty('--np',`url("${p.f}")`);cap.textContent=p.cap;el.classList.add('np');};im.src=p.f;}
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* one board for everything: cburnett SVG pieces (symbols #p-wK … in the page), coordinates on the bottom rank and left file
    of what you see (so they flip with the board); mini boards have no coordinates and no focus */
@@ -351,7 +376,7 @@ function today(fresh){let T=null;try{T=JSON.parse(store.get('tp-today')||'null')
  return T;}
 const doneToday=k=>{const r=rget()[k];return !!r&&r.last>=midnight();};
 /* Today tab: the whole home screen. 5 drills (idea hidden until after the move) and one play-out. */
-function home(){const T=today(),D=T.keys.map(byKey),n={};D.forEach(d=>n[PHASE[d._set]]=(n[PHASE[d._set]]||0)+1);
+function home(){npShow($('thero'),$('tnpc'),npOf(dayNo()));const T=today(),D=T.keys.map(byKey),n={};D.forEach(d=>n[PHASE[d._set]]=(n[PHASE[d._set]]||0)+1);
  const tried=Object.keys(rget()).length,first=T.keys.findIndex(k=>!doneToday(k));
  $('tsub').textContent=(T.done?'Done for today. ':'')+`${D.length} positions from your games: `+['middlegame','endgame','tactics'].filter(k=>n[k]).map(k=>`${n[k]} ${k==='tactics'?(n[k]>1?'tactics':'tactic'):k}`).join(', ')+'. '+
   (tried?'Picked from the ideas you miss most.':'No results yet, so a mix to start. It learns from what you miss.');
@@ -391,7 +416,7 @@ function fnext(){const d=fd();if(d&&!fdone&&fdirty){record(d,false,d._set==='cv'
 function lineAt(d,k){const g2=new G(d.fen);let l=d.lastMove||null;for(let i=0;i<k&&i<d.line.length;i++){const m=g2.moves().find(x=>clean(x.san)===clean(d.line[i]));if(!m)break;const mv=g2.move(m);l=[mv.from,mv.to];}return {g:g2,last:l};}
 function lineText(d,k){const no=+d.moveNo.match(/\d+/)[0],bl=d.side==='b';
  return d.line.map((x,i)=>{const n=no+Math.floor((i+(bl?1:0))/2),pre=(i+(bl?1:0))%2===0?n+'. ':i===0?n+'... ':'';return pre+(i<k?`<b>${esc(x)}</b>`:esc(x));}).join(' ');}
-function frend(){const over=fi>=FS.length,d=over?FS[FS.length-1]:fd();
+function frend(){const over=fi>=FS.length,d=over?FS[FS.length-1]:fd();npShow($('fendnp'),$('fnpc'),over?npOf(dayNo()+1+npHash(fset)):null);
  const show=!over&&fsolved&&fstep>=0&&d.line?lineAt(d,fstep):{g:fg,last:flast};
  draw($('fb'),show.g,{flip:d.side==='b',last:show.last,sel:fsel,hint:fhint,good:fstep<0||fstep===1?fgood:-1,no:fno,tg:fsel>=0&&!fsolved?fg.moves().filter(m=>m.from===fsel).map(m=>m.to):[]});
  $('fname').textContent=(SRC.today||SRC.x||fset==='all'?SRC.title:SRC.trade&&fset==='trade'?'When to trade':SRC.ideas[fset].name)+(over?'':` · ${fi+1}/${FS.length}`);
@@ -494,7 +519,7 @@ function drawRule(g,reps){const f=g.fen().split(' '),k=f.slice(0,4).join(' ');re
 let Q={list:[],i:0,tok:0};
 function cvPlay(){return Q;} /* read by tests/testconvert.js */
 function qstart(grp,i){Q={list:CONV_PLAYS.filter(x=>x.group===grp),grp,i:i||0,tok:Q.tok+1};qload();}
-function qload(){const d=Q.list[Q.i];clearInterval(Q.tick);Object.assign(Q,{d,g:new G(d.fen),last:null,sel:-1,reps:{},my:0,left:60000,over:false,busy:false,bcp:false,bcAll:BC.on(),cp:d.cp,tok:Q.tok+1});
+function qload(){const d=Q.list[Q.i];npShow($("qendnp"),$("qnpc"),null);clearInterval(Q.tick);Object.assign(Q,{d,g:new G(d.fen),last:null,sel:-1,reps:{},my:0,left:60000,over:false,busy:false,bcp:false,bcAll:BC.on(),cp:d.cp,tok:Q.tok+1});
  drawRule(Q.g,Q.reps);$('qname').textContent=POG[Q.grp].name+` · ${Q.i+1}/${Q.list.length}`;
  $('qpic').innerHTML='<b>The picture.</b> '+esc(d.picture);$('qlink').href=d.link;
  $('qnote').textContent=`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.goal==='win'?'Win it':'Hold it'}: ${d.goal==='win'?'mate, a tablebase win, or Stockfish +5':'a draw, or still standing after 20 moves'}. 1 minute + 2 seconds a move.`;
@@ -532,7 +557,7 @@ async function qcheck(mine){const g=Q.g,d=Q.d,win=d.goal==='win';
  if(me==='D'&&!win){qend(true,'Tablebase draw. Held.');return {};}
  qend(false,me==='D'?'The tablebase says draw now. That one got away.':'The tablebase says this is lost now.');return {};}
 function qend(ok,text){if(Q.over)return;Q.over=true;Q.busy=false;clearInterval(Q.tick);$('qsay').textContent=text;
- record({_set:'po',key:Q.d.key},ok,Q.bcAll);$('qnote').textContent=ok?'Nicely done.':'Again, or look at the game.';qrend();}
+ record({_set:'po',key:Q.d.key},ok,Q.bcAll);npShow($('qendnp'),$('qnpc'),npOf(dayNo()+1+npHash(Q.d.key)));$('qnote').textContent=ok?'Nicely done.':'Again, or look at the game.';qrend();}
 $('qn').onclick=()=>{if(Q.i+1<Q.list.length){Q.i++;qload();}else location.hash=$('qback').getAttribute('href');};
 $('qa').onclick=()=>qload();$('qr').onclick=()=>qend(false,'Given up. The picture first, then the moves.');
 /* Today's play-out: the play-out group with the most weight x misses, then the least-seen position */
