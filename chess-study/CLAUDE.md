@@ -34,6 +34,10 @@ casual one-line explanations, calm/minimal design, fingertip speed for blitz.
 | `scripts/conv-text.js` | **Hand-written** Convert it text: Hold it drills, "Did something just change?" yes/no drills (a `note` that opens with the answer), "Push or hold?" drills, one-line play-out pictures, and the Library groups. |
 | `scripts/convdiag.js` + `convreport.js` | Convert it diagnosis: every lasting ending banded by entry eval (much ≥+1.5, slight, equal, worse to −3), slipped games, each real error (shared filter, 1 s) typed late rushing / tactical / overpressing / technical, and what happens around rook trades → `analysis/convert_diag.json`, `analysis/convert_report.json`. |
 | `scripts/convplay.js` | Convert it candidates → `analysis/conv_candidates.json`: play-out starts (2 s re-check, tablebase ≤7), slip positions by the null-move threat test (their last move made a ≥1 pawn threat that was not there before; "no" positions: quiet last move, no threat, good game move), and push-or-hold errors. |
+| `src/kp-data.js` | **Generated** Pawn endings by `scripts/kpbuild.js`: one page per pattern (`#kplan-<k>`: square, opp, key, outside, break, race, trade; triangulation to come, from textbook examples checked with `scripts/kptricheck.js`; mantra, how to think, steppable teaching positions with tablebase-checked lines, numbers from my games), drills (`#kp-<k>`, `#kp-all`). Pattern drills are searched positions (no game link, `composed: true`); game drills are "trade into it or not?" decisions (`trade: true`, `ends` shows both endings) and pawn endings I misplayed. Do not edit. |
+| `scripts/kp-text.js` | **Hand-written** pawn-endings text: `IDEAS` (name, mantra, look, steps), `MODELS` (teaching positions by FEN), `DRILLS` (searched positions by FEN), `GAMES` (game id#ply), `RULES` (lines from the numbers in `kp_games.json`). The first word of `say` is the move. |
+| `scripts/kpsearch.js` + `kp-lib.js` | Pattern search: pawn layouts per theme, king placements sampled, screened with Stockfish (one move keeps a result the second-best does not, and passes a cheap theme test), confirmed with the tablebase (unique best move + the theme test; 8-piece breakthroughs: Stockfish 3 s) → `analysis/kp_patterns.json`. `kp-lib.js`: cached tablebase (`analysis/kp_tb_cache.json`, also what `validate.js` reads offline), opposition, key squares, square of the pawn. |
+| `scripts/kpgames.js` | Pawn endings in my games → `analysis/kp_games.json`: every position where an **even** trade (a piece for a piece, material within a pawn) leads to kings and pawns, best trade vs best keep (Stockfish 2 s with searchmoves, tablebase ≤7; a decision at ≥10 win% or a different tablebase result), and every move I made in a pawn ending (an error: tablebase result lost, or ≥20 win% and the verdict class changed; my move's line stored as `playedLine`). `--trades-only` keeps the pawn-ending results. |
 | `vendor/stockfish/` | Stockfish 10 asm.js (npm `stockfish@10.0.2`, unmodified), its GPL v3 `Copying.txt` and `AUTHORS`. Inlined into `dist/two-pictures.html` as a text block and run as a Web Worker for play-outs, so that page as a whole is GPL v3. |
 | `scripts/annotate.js` | Stockfish over every game (100 ms/position) → `analysis/evals.json`: eval per ply, turning move, eval at endgame entry. Resumable (saves every 5 games, skips done games). |
 | `scripts/tablebase.js` | Lichess tablebase for every ≤7-piece position → `analysis/tablebase_games.json` (+ `tablebase_cache.json`). `--report` rebuilds without network. |
@@ -49,8 +53,8 @@ next to the Training Room; `chess-study/` itself is never published (its sources
 Safari: open `/two-pictures/`, Share → Add to Home Screen. It works offline after one visit (the tablebase needs a connection; Stockfish does not).
 In the cloud container: `apt-get install stockfish` (native, at /usr/games/stockfish), `PUPPETEER_SKIP_DOWNLOAD=1 npm i`,
 and `PUPPETEER_EXECUTABLE_PATH=/opt/pw-browsers/chromium npm test`.
-Rebuild the drills: `npm run rebuild` (finishbuild, tacticsbuild, qpbuild, rmbuild, convbuild, build; no engine).
-Only re-run `node scripts/finishit.js 1000`, `node scripts/qpcollect.js 1000`, `node scripts/rmcollect.js 1000`, `node scripts/rmtrade.js 1000`, `node scripts/rmmodels.js`, `node scripts/convdiag.js 1000` or `node scripts/convplay.js 1000` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
+Rebuild the drills: `npm run rebuild` (finishbuild, tacticsbuild, qpbuild, rmbuild, convbuild, kpbuild, build; no engine; kpbuild asks the tablebase only for positions not in `analysis/kp_tb_cache.json`).
+Only re-run `node scripts/kpsearch.js 800`, `node scripts/kpgames.js 2000`, `node scripts/finishit.js 1000`, `node scripts/qpcollect.js 1000`, `node scripts/rmcollect.js 1000`, `node scripts/rmtrade.js 1000`, `node scripts/rmmodels.js`, `node scripts/convdiag.js 1000` or `node scripts/convplay.js 1000` on purpose: Stockfish at 1 s is not fully deterministic, so lines and the
 top-3 set can shift. `validate.js` then flags every hand-written line or verdict that no longer matches; fix the text.
 `sf.js` reads the last complete MultiPV batch whose lines start with different moves: when the clock stops Stockfish it prints
 a mixed batch, and the old reader once listed a move twice and hid a real top-3 move. `validate.js` fails on any repeated top-3 move.
@@ -60,7 +64,7 @@ Results stay on the device (localStorage, read and written through the `store` t
 `tp-results` = {"<set>:<game id#ply>": {n, ok, last}}, where right means solved first try with no hint or show; a miss, hint, show,
 or skipping after a miss is wrong, and skipping untouched records nothing. `tp-today` = today's picks {date, keys, done}, `tp-imb` = naming the imbalance {n, ok, by: {name: {n, ok}}} (a wrong tap is
 not a drill miss), `tp-bc` = blunder check on, `tp-ftauto` = fingertips quick advance ('0' = off; on by default).
-Today ranks ideas by (misses+1)/(tries+2), takes the weakest idea in each phase (middlegame = Queen's Pawn; endgame = Finish it and Rook + minor; tactics), then the next weakest ideas overall, one drill
+Today ranks ideas by (misses+1)/(tries+2), takes the weakest idea in each phase (middlegame = Queen's Pawn; endgame = Finish it, Rook + minor and Pawn endings; tactics), then the next weakest ideas overall, one drill
 per idea (unseen first, then the lowest right rate, then the longest ago), in a phase-mixed order; the set stays fixed for the day.
 `tests/testtoday.js` covers it.
 
@@ -95,6 +99,11 @@ per idea (unseen first, then the lowest right rate, then the longest ago), in a 
   word must match the eval (winning ≥+3, clearly better ≥+1.2, a little better ≥+0.4, about level, a little worse,
   clearly worse, losing ≤−3; tablebase win/draw/loss). `validate.js` enforces this. No generic filler lines.
 - Design: one centered column, stone/sage palette, Figtree, board is the picture. Mobile first (I use the phone app).
+
+## Pawn endings (from `analysis/kp_games.json`)
+- 34 games reached a pawn ending: 9–4–21. Only 7 real errors inside them (6 games): most pawn endings were decided by the trade into them.
+- 41 moments with an even trade into a pawn ending, 17 clear: keep was right 14 times, trade 3; I got 10. I traded 12 times: 4 clear mistakes, 1 right.
+- Idea weights in Today: the pawn-ending ideas feed in as endgame ideas (`IMB`: square/race/outside/break = passed pawns, opp/key = tempo, trade = trades).
 
 ## What the data says (so far, no engine)
 - Overall 47%; in games reaching a lasting queenless ending (≤2 pieces each) 38%. Level endings 33%,

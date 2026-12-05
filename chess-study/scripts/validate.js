@@ -116,3 +116,39 @@ for(const [name,cand,tfile] of [['finish','../analysis/finish_candidates.json','
   if(c(d.line[0])!==c(d.m)){console.log(k,d.id,'line starts',d.line[0],'not',d.m);lb++;}
   const g=new Game(d.fen);for(const x of d.line){const m=g.moves().find(y=>c(y.san)===c(x));if(!m){console.log(k,d.id,'line not legal at',x);lb++;break;}g.move(m);}}
  console.log('picture material bad',mb,'solution lines',ln,'bad',lb);if(mb||lb)process.exitCode=1;}
+// Pawn endings (src/kp-data.js): drills legal and on the right side; a pattern drill's move is the tablebase's only move
+// that keeps the result (8-piece breakthroughs: Stockfish 3 s at search time); a game drill's move is in the checked set
+// and my game move is not; every teaching and solution line is tablebase-best for the side that keeps its result (offline:
+// analysis/kp_tb_cache.json); every quoted run of 3+ moves is in a stored line; every verdict word matches.
+{const {KP,KP_IDEAS}=require('../src/kp-data.js'),K=require('./kp-lib.js'),P=require('../analysis/kp_patterns.json').positions,G=require('../analysis/kp_games.json'),T=require('./kp-text.js');
+ const c=s=>s.replace(/[+#]/g,''),id=k=>k.split('/').pop();let kb=0;const bad=(...a)=>{console.log('pawn endings',...a);kb++;};
+ const SAN=/^(?:[KQRBN][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|[a-h][1-8](?:=Q)?)[+#]?$/,n={W:'win',D:'draw',L:'loss'};
+ const word=cp=>cp>=300?'winning':cp>=120?'clearly better':cp>=40?'a little better':cp>-40?'about level':cp>-120?'a little worse':cp>-300?'clearly worse':'losing';
+ const runs=txt=>{let cur=[];const r=[];for(const w of txt.split(/(\s+|[,():;])/)){const x=w.replace(/\.$/,'');if(SAN.test(x)){cur.push(c(x));if(w.endsWith('.')){r.push(cur);cur=[];}}else if(!/^\s+$/.test(w)&&w!==''){r.push(cur);cur=[];}}r.push(cur);return r.filter(r=>r.length>=3);};
+ const inLines=(k,txt,L)=>{const ls=L.filter(Boolean).map(l=>' '+l.map(c).join(' ')+' ');for(const r of runs(txt))if(!ls.some(l=>l.includes(' '+r.join(' ')+' ')))bad(k,'quoted line not in the checked lines:',r.join(' '));};
+ const sf=(t,re)=>(t.match(new RegExp(re+' ([a-z ]+?)(?:\\.|,| but)'))||[])[1];
+ const tbLine=(k,fen,line,side)=>{const g=new Game(fen);for(const s of line){const f=g.fen(),m=g.moves().find(x=>c(x.san)===c(s));if(!m){bad(k,'line not legal at',s);return;}
+   if(f.split(' ')[0].replace(/[^a-z]/gi,'').length<=7){const t=K.tb(f,true);if(!t){bad(k,'no cached tablebase answer for',f);return;}const mv=t.moves.find(x=>c(x.san)===c(s));if(!mv||mv.res!==K.best(t)[0].res){bad(k,'line move is not tablebase-best:',s);return;}}g.move(m);}};
+ for(const [k,I] of Object.entries(KP_IDEAS)){if(!I.name||!I.mantra||!I.look||!I.steps.length)bad(k,'idea text missing');
+  for(const [i,M] of I.models.entries()){tbLine(k+' model '+i,M.fen,M.line,M.side);if(new Game(M.fen).turn!==M.side)bad(k,'model side');inLines(k+' model '+i,M.say,[M.line]);}}
+ for(const d of KP){const g=new Game(d.fen),legal=g.moves().map(m=>c(m.san));if(g.turn!==d.side)bad(d.id,'side mismatch');if(!KP_IDEAS[d.idea])bad(d.id,'unknown idea');
+  for(const x of [d.m,...d.eq,...(d.played?[d.played]:[]),...(d.alt||[])])if(!legal.includes(c(x)))bad(d.id,'not legal:',x);
+  if(c(d.line[0])!==c(d.m))bad(d.id,'line does not start with the move');tbLine(d.id,d.fen,d.line,d.side);
+  if(!d.say||!d.why||!d.hint||!d.wrong)bad(d.id,'missing text');if(c(d.say.split('.')[0])!==c(d.m))bad(d.id,'say does not open with the move');
+  if(d.composed){const p=P.find(x=>x.fen===d.fen);if(!p){bad(d.id,'not a searched position');continue;}
+   if(d.link)bad(d.id,'composed drill with a game link');
+   if(p.check==='tablebase'){const t=K.tb(d.fen,true),b=t&&K.best(t);if(!b||b.length!==1||c(b[0].san)!==c(d.m))bad(d.id,'not the one tablebase move');if(!d.why.includes('Tablebase: '+n[p.res]))bad(d.id,'why should say Tablebase:',n[p.res]);}
+   inLines(d.id,d.why,[p.line,d.line]);inLines(d.id,d.wrong,[p.line]);continue;}
+  const p=[...G.trades,...G.pawn].find(x=>x.key===d.key);if(!p){bad(d.id,'not in kp_games.json');continue;}
+  if(!/^https:\/\/www\.chess\.com\/game\//.test(d.link))bad(d.id,'bad link');
+  if(!p.accept.map(c).includes(c(d.m)))bad(d.id,'main move not in the checked set');if(d.played&&[d.m,...d.eq].map(c).includes(c(d.played)))bad(d.id,'game move is accepted');
+  const L=[...(p.lines||[]).map(l=>l.line),p.trade&&p.trade.line,p.keep&&p.keep.line,p.playedLine];inLines(d.id,d.why,L);inLines(d.id,d.wrong,L);
+  if(p.kind==='trade'){const A=p[p.answer],O=p[p.answer==='trade'?'keep':'trade'];if(d.decide!==p.answer)bad(d.id,'decide does not match');
+   if(p.check==='tablebase'){if(!d.why.includes('Tablebase: '+n[A.tb]))bad(d.id,'why should say Tablebase:',n[A.tb]);if(!d.wrong.includes('Tablebase: '+n[O.tb]))bad(d.id,'wrong should say Tablebase:',n[O.tb]);}
+   else{if(sf(d.why,'Stockfish:')!==word(A.cp))bad(d.id,'why says',sf(d.why,'Stockfish:'),'but the better choice is',word(A.cp));if(sf(d.wrong,'Stockfish:')!==word(O.cp))bad(d.id,'wrong says',sf(d.wrong,'Stockfish:'),'but the other choice is',word(O.cp));}
+   if(!d.ends||d.ends.tradeSays!==(p.check==='tablebase'?n[p.trade.tb]:word(p.trade.cp))||d.ends.keepSays!==(p.check==='tablebase'?n[p.keep.tb]:word(p.keep.cp)))bad(d.id,'ending verdicts');
+   if(/You found (this|it)/.test(d.why)!==!!p.gameRight)bad(d.id,'"You found this" does not match the game');continue;}
+  if(!p.error)bad(d.id,'not an error');
+  if(p.check==='tablebase'){if(!d.why.includes('Tablebase: '+n[p.best]))bad(d.id,'why should say Tablebase:',n[p.best]);if(!d.wrong.includes('Tablebase: '+n[p.playedRes]))bad(d.id,'wrong should say Tablebase:',n[p.playedRes]);}
+  else{const l=p.lines.find(x=>c(x.san)===c(d.m));if(sf(d.why,'Stockfish:')!==word(l.cp))bad(d.id,'why says',sf(d.why,'Stockfish:'),'but eval is',word(l.cp));if(sf(d.wrong,'Stockfish:')!==word(p.playedCp))bad(d.id,'wrong says',sf(d.wrong,'Stockfish:'),'but eval is',word(p.playedCp));}}
+ console.log('pawn endings drills',KP.length,'ideas',Object.keys(KP_IDEAS).length,'bad',kb);if(kb)process.exitCode=1;}

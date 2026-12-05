@@ -132,6 +132,7 @@ body.tabbed .tabbar{display:flex;justify-content:center}
  <div class="pic"><div class="mini board" id="m5"></div><h2>Queen's Pawn</h2><p>Your d4 games, moves 15 to 25. What each structure asks for, for both sides.</p><div class="go" id="lqp"></div></div>
  <h2 class="sec" id="L-rm">Ending plans</h2>
  <div class="pic"><div class="mini board" id="m6"></div><h2>Rook + minor</h2><p>Your most common ending. Five imbalances: what each asks for, and a model line from your games.</p><div class="go" id="lrm"></div></div>
+ <div class="pic" id="L-kp"><div class="mini board" id="m8"></div><h2>Pawn endings</h2><p>Kings and pawns only: six patterns, each with a mantra, positions to step through and drills. Then the moments from your games when you could trade into one.</p><div class="go" id="lkp"></div></div>
  <div class="pic" id="L-cv"><div class="mini board" id="m7"></div><h2>Convert it</h2><p>How your endings slipped, and how to think in each case.</p><div class="go" id="lcv"></div></div>
 </section>
 <section class="view" id="v-practice">
@@ -185,7 +186,7 @@ body.tabbed .tabbar{display:flex;justify-content:center}
  <div class="top"><a href="#learn">← Learn</a><span id="pset"></span><span></span></div>
  <h1 id="pname" style="font-size:32px"></h1><p class="sub" id="plook"></p>
  <div class="board view-only" id="pb"></div>
- <div id="pmodel"><p class="say" id="pmsay"></p><p class="pmv" id="pmv"></p>
+ <div id="pmodel"><div class="row" id="pmpick"></div><p class="say" id="pmsay"></p><p class="pmv" id="pmv"></p>
   <div class="row"><button id="pmb">back</button><button id="pmn">next</button><a class="fgame" id="pml" target="_blank" rel="noopener">Open the game ↗</a></div></div>
  <p class="mantra" id="pmantra" style="margin-top:14px"></p>
  <div class="plan" id="pbody"></div>
@@ -230,6 +231,7 @@ body.tabbed .tabbar{display:flex;justify-content:center}
 <script>/*QP*/</script>
 <script>/*RM*/</script>
 <script>/*CONV*/</script>
+<script>/*KP*/</script>
 <script>const OMAP=/*OMAP*/;</script>
 <script type="text/plain" id="sfsrc">/*SF*/</script>
 <script>
@@ -290,15 +292,17 @@ $('bw').onclick=()=>{deep=deep?'':(window._why||'');rend();};
 const SETS={fin:{drills:FINISH,ideas:FINISH_IDEAS,title:'Finish it',clock:false},tac:{drills:TACTICS,ideas:TACTIC_IDEAS,title:'Endgame tactics',clock:true},
  qp:{drills:QP,ideas:QP_PLANS,title:'Queen\'s Pawn plans',clock:false,plan:'plan'},
  rm:{drills:RM,ideas:RM_PLANS,title:'Rook + minor endings',clock:false,plan:'rplan',trade:true},
- cv:{drills:CONV,ideas:CONV_IDEAS,title:'Convert it',clock:false,bc:true}};
+ cv:{drills:CONV,ideas:CONV_IDEAS,title:'Convert it',clock:false,bc:true},
+ kp:{drills:KP,ideas:KP_IDEAS,title:'Pawn endings',clock:false,plan:'kplan'}};
 for(const [pre,S] of Object.entries(SETS))S.drills.forEach(d=>d._set=pre);
-const IDEA=d=>SETS[d._set].ideas[d.idea],PHASE={qp:'middlegame',fin:'endgame',rm:'endgame',cv:'endgame',tac:'tactics'};
+const IDEA=d=>SETS[d._set].ideas[d.idea],PHASE={qp:'middlegame',fin:'endgame',rm:'endgame',cv:'endgame',kp:'endgame',tac:'tactics'};
 /* Silman's first question, for endings: the imbalances, each made of module ideas */
 const IMB={
  activity:{name:'Piece activity',sub:'Rook and king: the more active side wins.',of:['fin:rook','fin:checks','fin:king','fin:push','fin:minor','rm:active']},
- passed:{name:'Passed pawns',sub:'Stop theirs first, then push yours.',of:['fin:rookfirst','fin:stop','fin:runner','fin:break']},
+ tempo:{name:'King and tempo',sub:'Pawn endings: the opposition and key squares.',of:['kp:opp','kp:key']},
+ passed:{name:'Passed pawns',sub:'Stop theirs first, then push yours.',of:['fin:rookfirst','fin:stop','fin:runner','fin:break','kp:square','kp:race','kp:outside','kp:break']},
  material:{name:'Material',sub:'A pawn up: keep a piece on and trade toward the win.',of:['rm:pawnup']},
- trades:{name:'Trades',sub:'Picture the ending before you swap.',of:['fin:trade','fin:keep','rm:rooks']},
+ trades:{name:'Trades',sub:'Picture the ending before you swap.',of:['fin:trade','fin:keep','rm:rooks','kp:trade']},
  minor:{name:'Minor pieces',sub:'Bishop against knight, opposite bishops.',of:['rm:bn','rm:oppb']},
  worse:{name:'Defending',sub:'Worse: active rook, king to the right side, trade pawns.',of:['cv:hold']}};
 const imbKey=d=>Object.keys(IMB).find(k=>IMB[k].of.includes(d._set+':'+d.idea));
@@ -372,14 +376,14 @@ function fstart(set,pre,at){if(pre){spre=pre;SRC=pre==='today'?TODAY:pre==='x'?X
  fi=Math.max(0,Math.min(+at||0,FS.length-1));fmiss=0;clearInterval(ftick);$('fclock').textContent='';
  if(ffast||SRC.clock){ft0=Date.now();ftick=setInterval(()=>{$('fclock').textContent=Math.floor((Date.now()-ft0)/1000)+'s'},250);}
  fload();}
-const gameLine=d=>`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.side==='w'?'White':'Black'} to move.`;
+const gameLine=d=>(d.link?`Your game, move ${d.moveNo.replace(/\.+$/,'')}. ${d.side==='w'?'White':'Black'} to move.`:`${d.side==='w'?'White':'Black'} to move.`)+(d.trade&&d.ends&&d.ends.tradeLabel?' Trade into the pawn ending, or keep pieces on?':'');
 function fload(){const d=fd();fg=new G(d.fen);fsel=-1;flast=d.lastMove||null;fgood=-1;fno=-1;fhint=-1;fsolved=false;fdeep='';fwhy='';fdirty=false;fdone=false;fbc=false;fstep=-1;fmine=null;
  fimb=fblind()&&!(SRC.trade&&fset==='trade')?imbOf(d):null;
  fstage=fimb?'imb':d.ask?'ask':(d._set==='cv'&&BC.on())?'bc':'move';
  fline=fimb?fimb.q:d.ask?d.ask.q:gameLine(d);
  const a=$('flink');a.href=d.link;a.textContent='Open the game ↗';frend();}
 function fend(){clearInterval(ftick);fsolved=true;if(SRC.today){const T=today();T.done=true;store.set('tp-today',JSON.stringify(T));}
- if(ffast||SRC.clock){const sec=Math.round((Date.now()-ft0)/1000),k=({fin:'fbest-',tac:'tbest-',qp:'qbest-',rm:'rbest-'}[spre]||'ybest-')+fset+(ffast?'':'-calm'),b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
+ if(ffast||SRC.clock){const sec=Math.round((Date.now()-ft0)/1000),k=({fin:'fbest-',tac:'tbest-',qp:'qbest-',rm:'rbest-',kp:'kbest-'}[spre]||'ybest-')+fset+(ffast?'':'-calm'),b=+store.get(k)||0;if(!b||sec<b)store.set(k,sec);
   fline=`Done in ${sec}s`+(fmiss?`, ${fmiss} miss${fmiss>1?'es':''}`:'')+'.'+(b?` Best ${Math.min(b,sec)}s.`:'');}
  else fline=SRC.today?'That\'s the set. Again tomorrow.':'That\'s the set.';fi=FS.length;frend();}
 function fnext(){const d=fd();if(d&&!fdone&&fdirty){record(d,false,d._set==='cv'?fbc:undefined);fdone=true;}if(fi+1>=FS.length){fend();return;}fi++;fload();}
@@ -391,15 +395,15 @@ function frend(){const over=fi>=FS.length,d=over?FS[FS.length-1]:fd();
  const show=!over&&fsolved&&fstep>=0&&d.line?lineAt(d,fstep):{g:fg,last:flast};
  draw($('fb'),show.g,{flip:d.side==='b',last:show.last,sel:fsel,hint:fhint,good:fstep<0||fstep===1?fgood:-1,no:fno,tg:fsel>=0&&!fsolved?fg.moves().filter(m=>m.from===fsel).map(m=>m.to):[]});
  $('fname').textContent=(SRC.today||SRC.x||fset==='all'?SRC.title:SRC.trade&&fset==='trade'?'When to trade':SRC.ideas[fset].name)+(over?'':` · ${fi+1}/${FS.length}`);
- $('fsay').textContent=ffast&&!over&&!fsolved?'':fline;const blind=fblind(),I=IDEA(d);$('fmantra').textContent=!blind?I.mantra:(fsolved||over)?(SRC.today||SRC.x?SETS[d._set].title+' · ':'')+I.name+'. '+I.mantra:'';
- const E=!over&&fsolved&&d.ends;$('fends').innerHTML=E?`<b>Trade the rooks:</b> ${esc(E.trade)} (${E.by}: ${E.tradeSays}).<br><b>Keep them:</b> ${esc(E.keep)} (${E.by}: ${E.keepSays}).`:'';$('fends').style.display=E?'':'none';
+ $('fsay').textContent=ffast&&!over&&!fsolved?'':fline;const blind=fblind(),I=IDEA(d);$('fmantra').textContent=!blind?I.mantra:(fsolved||over)?(SRC.today||SRC.x?SETS[d._set].title+' · ':'')+I.name+(/[.?!]$/.test(I.name)?' ':'. ')+I.mantra:'';
+ const E=!over&&fsolved&&d.ends;$('fends').innerHTML=E?`<b>${E.tradeLabel||'Trade the rooks'}:</b> ${esc(E.trade)} (${E.by}: ${E.tradeSays}).<br><b>${E.keepLabel||'Keep them'}:</b> ${esc(E.keep)} (${E.by}: ${E.keepSays}).`:'';$('fends').style.display=E?'':'none';
  fpre(d,over);
  const L=!over&&fsolved&&!ffast&&d.line;$('fline').classList.toggle('on',!!L);
  if(L){$('flt').innerHTML=(fstep<0?`You played ${esc(fmine)}. The line: `:'The line: ')+lineText(d,Math.max(fstep,0));$('flb').disabled=fstep===0;$('flf').disabled=fstep>=d.line.length;}
  $('fdeep').textContent=fdeep;$('fdeep').classList.toggle('on',!!fdeep&&!ffast);$('ff').classList.toggle('on',ffast);
  $('fw').style.display=ffast?'none':'';$('fh').style.display=$('fs').style.display=(ffast||fsolved||over||fstage==='imb'||fstage==='ask')?'none':'';
  $('fn').style.display=over||(ffast&&FT.auto())?'none':'';$('fn').className=fsolved&&!over?'go1':'';$('fn').textContent=fsolved&&!over?'Next':'next';
- $('flink').style.display=over?'none':'';}
+ $('flink').style.display=over||!d.link?'none':'';}
 function fsolve(m,eqNote){const d=fd();if(!fdone){record(d,!fdirty,d._set==='cv'?fbc:undefined);fdone=true;}const mv=fg.move(m);flast=[mv.from,mv.to];fgood=mv.to;fsel=-1;fhint=-1;fsolved=true;fwhy=d.why;
  fmine=mv.san;fstep=eqNote?-1:1;fdeep=ffast?'':d.why;
  fline=d.say+(eqNote?` (${eqNote} works too.)`:'');frend();
@@ -437,13 +441,20 @@ $('fpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
    then their drills. Rook + minor pages also step through one model line from my games (Stockfish-checked).
    Convert it pages: how the endings slipped (numbers from the diagnosis), how to think, and the positions to practise. */
 let PM=null,pmi=0;
-function plan(k,pre){if(pre==='cv')return cplan(k);const S=SETS[pre],P=S.ideas[k],d=S.drills.find(x=>x.idea===k);$('pname').textContent=P.name;$('plook').textContent=P.look;$('pmantra').textContent=P.mantra;
+function plan(k,pre){$('pmpick').innerHTML='';$('pml').style.display='';if(pre==='cv')return cplan(k);if(pre==='kp')return kplan(k);const S=SETS[pre],P=S.ideas[k],d=S.drills.find(x=>x.idea===k);$('pname').textContent=P.name;$('plook').textContent=P.look;$('pmantra').textContent=P.mantra;
  $('pset').textContent=S.title;PM=P.model||null;pmi=0;$('pmodel').style.display=PM?'':'none';
  if(PM){$('pmsay').textContent=PM.say;$('pml').href=PM.link;pmodel();}else draw($('pb'),new G(d.fen),{flip:d.side==='b',still:1});
  const steps=a=>'<ol>'+['What\'s different','Where to play','The dream'].map((t,i)=>`<li><b>${t}.</b> ${esc(a[i])}</li>`).join('')+'</ol>';
  const [s1,s2]=P.sides||['You (White)','Them'];
  $('pbody').innerHTML=`<h2>${esc(s1)}</h2>${steps(P.white)}<h2>${esc(s2)}</h2>${steps(P.black)}<h2>From your games${P.games?` (${P.games})`:''}</h2><ul class="rules">${P.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
  const n=S.drills.filter(x=>x.idea===k).length;$('pgo').href='#'+pre+'-'+k;$('pgo').textContent=`${S.trade?'Your positions':'Find the plan move'} (${n})`;}
+/* pawn endings: the pattern, its teaching positions (tablebase lines; pick one, step through it), how to think, my games */
+function kplan(k){const P=KP_IDEAS[k];$('pname').textContent=P.name;$('plook').textContent=P.look;$('pmantra').textContent=P.mantra;$('pset').textContent='Pawn endings';kpm(P,0);
+ $('pbody').innerHTML=`<h2>How to think</h2><ol>${P.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`+(P.rules.length?`<h2>From your games</h2><ul class="rules">${P.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'');
+ $('pgo').href='#kp-'+k;$('pgo').textContent=`Drills (${KP.filter(d=>d.idea===k).length})`;}
+function kpm(P,i){PM=P.models[i];pmi=0;$('pmodel').style.display='';$('pmsay').textContent=PM.say;$('pml').style.display=PM.link?'':'none';if(PM.link)$('pml').href=PM.link;
+ $('pmpick').innerHTML=P.models.length>1?P.models.map((m,j)=>`<button class="${j===i?'on':''}" data-pm="${j}" aria-pressed="${j===i}">Position ${j+1}</button>`).join(''):'';
+ $('pmpick').onclick=e=>{const b=e.target.closest('[data-pm]');if(b)kpm(P,+b.dataset.pm);};pmodel();}
 const CPG={hold:{po:'hold',drill:'hold'},slip:{drill:'slip',drill2:'push'},close:{po:'close'},after:{po:'after'}};
 function cplan(k){const L=CONV_LEARN[k],c=CPG[k];$('pname').textContent=L.name;$('plook').textContent=L.look;$('pmantra').textContent=L.mantra;$('pset').textContent='Convert it';PM=null;$('pmodel').style.display='none';
  const P=c.po?CONV_PLAYS.filter(x=>x.group===c.po):[],D=c.drill?CONV.filter(x=>x.idea===c.drill):[],first=P[0]||D[0];draw($('pb'),new G(first.fen),{flip:first.side==='b',still:1});
@@ -536,12 +547,13 @@ const pill=(h,t,c)=>`<a class="pill${c?' '+c:''}" href="#${h}">${esc(t)}</a>`;
 function learn(){$('lqp').innerHTML=Object.entries(QP_PLANS).map(([k,v])=>pill('plan-'+k,v.name)).join('');
  $('lrm').innerHTML=Object.entries(RM_PLANS).map(([k,v])=>pill('rplan-'+k,v.name)).join('');
  $('lcv').innerHTML=Object.entries(CONV_LEARN).map(([k,v])=>pill('cplan-'+k,v.name)).join('');
+ $('lkp').innerHTML=Object.entries(KP_IDEAS).map(([k,v])=>pill('kplan-'+k,v.name)).join('');{const m=KP_IDEAS.opp.models[0];draw($('m8'),new G(m.fen),{mini:1,flip:m.side==='b'});}
  const q=QP[0],r=RM_PLANS.active.model,c=CONV_PLAYS.find(x=>x.group==='hold');
  draw($('m5'),new G(q.fen),{mini:1,flip:q.side==='b'});draw($('m6'),new G(r.fen),{mini:1,flip:r.side==='b'});draw($('m7'),new G(c.fen),{mini:1,flip:c.side==='b'});}
 /* Practice tab: everything to solve, by imbalance across modules */
 function practice(){const ideaPills=(pre,keys)=>keys.map(k=>{const S=SETS[pre],n=S.drills.filter(d=>d.idea===k).length;return n?pill(pre+'-'+k,`${S.title.split(' ')[0]==='Rook'?'Rook + minor':S.title}: ${S.ideas[k].name} (${n})`):'';}).join('');
  const nEnd=ALL.filter(d=>d._set!=='qp'&&imbKey(d)).length;
- $('xend').innerHTML=`<div class="go" style="padding-top:0">${pill('x-end',`Mixed: name the imbalance (${nEnd})`,'go1')}</div>`+
+ $('xend').innerHTML=`<div class="go" style="padding-top:0">${pill('x-end',`Mixed: name the imbalance (${nEnd})`,'go1')}${pill('kp-all',`Pawn endings, mixed (${KP.length})`)}</div>`+
   Object.entries(IMB).map(([k,I])=>{const n=ALL.filter(d=>imbKey(d)===k).length,by={};I.of.forEach(x=>{const [p,i]=x.split(':');(by[p]=by[p]||[]).push(i);});
    return `<div class="grp"><b>${esc(I.name)}</b> <span>${esc(I.sub)}</span><div class="go">${pill('x-'+k,`All (${n})`)}${Object.entries(by).map(([p,ks])=>ideaPills(p,ks)).join('')}${k==='trades'?pill('rm-trade',`Trade or keep? (${RM.filter(d=>d.trade).length})`):''}</div></div>`;}).join('');
  $('xtac').innerHTML=`<div class="grp"><b>Endgame tactics</b> <span>Against the clock.</span><div class="go">${pill('tac-all',`All (${TACTICS.length})`)}${Object.entries(TACTIC_IDEAS).map(([k,v])=>pill('tac-'+k,`${v.name} (${TACTICS.filter(d=>d.idea===k).length})`)).join('')}</div></div>`+
@@ -552,7 +564,7 @@ function practice(){const ideaPills=(pre,keys)=>keys.map(k=>{const S=SETS[pre],n
 /* Me tab: progress */
 function me(){const R=rget(),row=(name,n,ok,extra)=>`<div class="prow"><span>${esc(name)}</span><span class="meta">${n?`${ok} of ${n} right`:'no tries yet'}</span><div class="bar"><span style="width:${n?Math.round(ok/n*100):0}%"></span></div>${extra?`<span class="meta" style="grid-column:1/-1;text-align:left">${extra}</span>`:''}</div>`;
  const sum=f=>{let n=0,ok=0;for(const [k,r] of Object.entries(R))if(f(k)){n+=r.n;ok+=r.ok;}return [n,ok];};
- const parts=[['Finish it','fin'],['Rook + minor endings','rm'],['Convert it drills','cv'],['Endgame tactics','tac'],["Queen's Pawn plans",'qp'],['Play-outs','po']].map(([t,p])=>{const [n,ok]=sum(k=>k.startsWith(p+':'));return row(t,n,ok);});
+ const parts=[['Finish it','fin'],['Rook + minor endings','rm'],['Convert it drills','cv'],['Pawn endings','kp'],['Endgame tactics','tac'],["Queen's Pawn plans",'qp'],['Play-outs','po']].map(([t,p])=>{const [n,ok]=sum(k=>k.startsWith(p+':'));return row(t,n,ok);});
  const I=iget();parts.push(row('Naming the imbalance',I.n||0,I.ok||0));
  const st=ideaStats(),weak=Object.entries(st).filter(([,x])=>x.n>=2).map(([k,x])=>({k,r:(x.n-x.miss)/x.n,n:x.n})).sort((a,b)=>a.r-b.r).slice(0,3)
   .map(o=>{const [p,i]=o.k.split(':');return `${SETS[p].ideas[i].name} (${SETS[p].title}): ${Math.round(o.r*100)}%`;});
@@ -606,9 +618,9 @@ function route(){const h=(location.hash||'#home').slice(1);document.querySelecto
  if(ZEN.some(z=>z.id===h)){on('v-lesson');window._why='';start(h);}
  else if(/^po-(close|hold|after)(-\d+)?$/.test(h)){const [,g0,i0]=h.split('-');on('v-play');stop();$('qback').href=lastTab==='home'?'#home':'#practice';$('qback').textContent=lastTab==='home'?'← Today':'← Practice';qstart(g0,Math.min(+i0||0,CONV_PLAYS.filter(x=>x.group===g0).length-1));}
  else if(/^x-(end|activity|passed|material|trades|minor|worse)$/.test(h)){on('v-fin');fstart(h.slice(2),'x');}
- else if(/^(fin|tac|qp|rm|cv)-./.test(h)&&(()=>{const [p,k]=[h.split('-')[0],h.slice(h.indexOf('-')+1)];return k==='all'||(k==='trade'&&SETS[p].trade)||SETS[p].ideas[k];})()){on('v-fin');fstart(h.slice(h.indexOf('-')+1),h.split('-')[0]);}
+ else if(/^(fin|tac|qp|rm|cv|kp)-./.test(h)&&(()=>{const [p,k]=[h.split('-')[0],h.slice(h.indexOf('-')+1)];return k==='all'||(k==='trade'&&SETS[p].trade)||SETS[p].ideas[k];})()){on('v-fin');fstart(h.slice(h.indexOf('-')+1),h.split('-')[0]);}
  else if(h==='today'||h==='today-new'||/^today-at-\d$/.test(h)){if(h==='today-new'){today(true);history.replaceState(null,'','#today');}on('v-fin');fstart('today','today',h.startsWith('today-at-')?+h.slice(9):0);}
- else if(/^[rc]?plan-/.test(h)&&(()=>{const k=h.slice(h.indexOf('-')+1);return h[0]==='c'?CONV_LEARN[k]:SETS[h[0]==='r'?'rm':'qp'].ideas[k];})()){on('v-plan');stop();plan(h.slice(h.indexOf('-')+1),h[0]==='r'?'rm':h[0]==='c'?'cv':'qp');}
+ else if(/^[rck]?plan-/.test(h)&&(()=>{const k=h.slice(h.indexOf('-')+1);return h[0]==='c'?CONV_LEARN[k]:SETS[{r:'rm',k:'kp'}[h[0]]||'qp'].ideas[k];})()){on('v-plan');stop();plan(h.slice(h.indexOf('-')+1),{r:'rm',c:'cv',k:'kp'}[h[0]]||'qp');}
  else if(h==='which'){on('v-which');which();}
  else if(h==='map'){on('v-map');mapList();}
  else if(/^map-\d+$/.test(h)){on('v-mapd');mapDetail(+h.slice(4));}
