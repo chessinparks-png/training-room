@@ -2,9 +2,9 @@
 // the four tabs, "What's the imbalance?" before the move, results kept in localStorage, and idea + mantra hidden until after the move in Today and All modes.
 // Run from the project root after node scripts/build.js.
 const puppeteer = require('puppeteer'); const { Game } = require('../src/chess.js');
-const SETS = { fin: require('../src/finish-data.js').FINISH, tac: require('../src/tactics-data.js').TACTICS, qp: require('../src/qp-data.js').QP, rm: require('../src/rm-data.js').RM, cv: require('../src/conv-data.js').CONV };
-const IDEAS = { fin: require('../src/finish-data.js').FINISH_IDEAS, tac: require('../src/tactics-data.js').TACTIC_IDEAS, qp: require('../src/qp-data.js').QP_PLANS, rm: require('../src/rm-data.js').RM_PLANS, cv: require('../src/conv-data.js').CONV_IDEAS };
-const PHASE = { qp: 'middlegame', fin: 'endgame', rm: 'endgame', cv: 'endgame', tac: 'tactics' };
+const SETS = { fin: require('../src/finish-data.js').FINISH, tac: require('../src/tactics-data.js').TACTICS, qp: require('../src/qp-data.js').QP, rm: require('../src/rm-data.js').RM, cv: require('../src/conv-data.js').CONV, kp: require('../src/kp-data.js').KP };
+const IDEAS = { fin: require('../src/finish-data.js').FINISH_IDEAS, tac: require('../src/tactics-data.js').TACTIC_IDEAS, qp: require('../src/qp-data.js').QP_PLANS, rm: require('../src/rm-data.js').RM_PLANS, cv: require('../src/conv-data.js').CONV_IDEAS, kp: require('../src/kp-data.js').KP_IDEAS };
+const PHASE = { qp: 'middlegame', fin: 'endgame', rm: 'endgame', cv: 'endgame', kp: 'endgame', tac: 'tactics' };
 const byKey = k => { const [s, key] = [k.split(':')[0], k.slice(k.indexOf(':') + 1)]; const d = SETS[s].find(x => x.key === key); return d && { ...d, set: s }; };
 const U = 'file://' + process.cwd() + '/dist/two-pictures.html#'; const sl = ms => new Promise(r => setTimeout(r, ms));
 const c = s => s.replace(/[+#]/g, ''); const mv = (fen, san) => new Game(fen).moves().find(x => c(x.san) === c(san));
