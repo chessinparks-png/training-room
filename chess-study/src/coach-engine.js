@@ -94,12 +94,13 @@
     return { error: 'name-not-found', message: `None of ${list.map((n) => '"' + n + '"').join(', ')} is White ("${headers.White || ''}") or Black ("${headers.Black || ''}").` };
   }
 
-  // Opening name only from the ECOUrl or ECO header; nothing else.
+  // Opening name only from the ECOUrl or ECO header, or from an Opening header when there is no ECO (games made in the app); nothing else.
   function openingName(headers) {
     const url = headers.ECOUrl || '';
     const slug = url.split('?')[0].replace(/\/+$/, '').split('/').pop();
     if (url && slug) return { name: decodeURIComponent(slug).replace(/-/g, ' ').replace(/\bO O O\b/g, 'O-O-O').replace(/\bO O\b/g, 'O-O'), eco: headers.ECO || null, source: 'ECOUrl' };
     if (headers.ECO && headers.ECO !== '?') return { name: headers.ECO, eco: headers.ECO, source: 'ECO' };
+    if (headers.Opening && headers.Opening !== '?') return { name: headers.Opening, eco: null, source: 'Opening' };   // a game made in the app (no ECO code)
     return { name: null, eco: null, source: null };
   }
 
@@ -402,7 +403,7 @@
     return out;
   }
 
-  const api = { DEFAULTS, TAGS, NEUTRAL, STORE_KEY, winPct, splitPgn, parsePgn, findSide, openingName, forcingKind, createEngine,
+  const api = { gameId, DEFAULTS, TAGS, NEUTRAL, STORE_KEY, winPct, splitPgn, parsePgn, findSide, openingName, forcingKind, createEngine,
     browserWorkerFactory, analyzeGame, reviewPgn, createStore, habits, progress, ordered };
   if (typeof module !== 'undefined') module.exports = api; else root.CoachEngine = api;
 })(this);

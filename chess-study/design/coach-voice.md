@@ -46,6 +46,13 @@ most one soft habit ends the card.
 - habit-notice: habit to try: notice the move you hesitated over.
 - habit-plan: habit to try: pick a small plan and name it.
 
+## play summary (one line above the review of a game against maia: the result, the biggest turning point, at most one soft habit)
+- play-won: you won as {side} against maia {rating}.
+- play-lost: you lost as {side} against maia {rating}.
+- play-drew: you drew as {side} against maia {rating}.
+- play-turn: the turning point was move {moveNo}, {played}.
+- play-no-turn: nothing stood out as a turning point.
+
 ## habits section
 - habit-count: {tag} showed up in {count} of your last {games} games.
 - habit-none: no repeats yet. one batch is a small sample.
