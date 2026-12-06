@@ -30,7 +30,7 @@ const loss = (P, i, L, best) => ({ [P[i].key]: { [P[i].uci]: cpFor(50 - L), ...(
   await p.setContent('<!doctype html><title>coach</title><script type="text/plain" id="sfsrc"></script>');
   await p.$eval('#sfsrc', (e, s) => { e.textContent = s; }, fs.readFileSync('vendor/stockfish/stockfish.asm.js', 'utf8'));
   await p.addScriptTag({ path: 'src/chess.js' }); await p.addScriptTag({ path: 'src/coach-engine.js' });
-  // scripted UCI worker: SCRIPT[posKey][uci] = cp for the side to move (unscripted moves 0); HANG[posKey] = answer depths 1-3, then never again
+  // scripted UCI worker: SCRIPT[posKey][uci] = cp for the side to move, or [cp, 'rest of the line'] (unscripted moves 0); HANG[posKey] = answer depths 1-3, then never again
   await p.evaluate(() => {
     window.SCRIPT = {}; window.HANG = {};
     window.FakeWorker = class { constructor() { this.mpv = 1; this.fen = null; }
@@ -42,9 +42,9 @@ const loss = (P, i, L, best) => ({ [P[i].key]: { [P[i].uci]: cpFor(50 - L), ...(
           const g = new MiniChess.Game(this.fen), key = this.fen.split(' ').slice(0, 4).join(' '), sc = SCRIPT[key] || {};
           let ms = g.moves().map((x) => MiniChess.name(x.from) + MiniChess.name(x.to) + (x.promo ? x.promo.toLowerCase() : ''));
           if (sm.length) ms = ms.filter((u) => sm.includes(u));
-          const ranked = ms.map((u) => ({ u, cp: sc[u] !== undefined ? sc[u] : 0 })).sort((a, c) => c.cp - a.cp).slice(0, this.mpv);
+          const ranked = ms.map((u) => { const v = sc[u] !== undefined ? sc[u] : 0; return { u, cp: Array.isArray(v) ? v[0] : v, pv: Array.isArray(v) ? u + ' ' + v[1] : u }; }).sort((a, c) => c.cp - a.cp).slice(0, this.mpv);
           const hang = HANG[key]; const last = hang ? 3 : depth;
-          for (let d = 1; d <= last; d++) ranked.forEach((r, i) => say(`info depth ${d} multipv ${i + 1} score cp ${r.cp} nodes 1 pv ${r.u}`));
+          for (let d = 1; d <= last; d++) ranked.forEach((r, i) => say(`info depth ${d} multipv ${i + 1} score cp ${r.cp} nodes 1 pv ${r.pv}`));
           if (!hang) say('bestmove ' + (ranked[0] ? ranked[0].u : '(none)')); return; }
       }
       terminate() { this.onmessage = null; } };
@@ -73,6 +73,14 @@ const loss = (P, i, L, best) => ({ [P[i].key]: { [P[i].uci]: cpFor(50 - L), ...(
   ok(r.error === 'name-not-found' && !r.turningPoints, 'neither side matches: error object, got ' + JSON.stringify(r).slice(0, 120));
   r = await run(pgn('x', 'y', W_MOVES), { name: 'x' });
   ok(!r.error && r.game.mySide === 'white', 'name is editable');
+  r = await run(pgn('someone', 'LocalChessExpert', B_MOVES));
+  ok(!r.error && r.game.mySide === 'black' && r.game.me === 'localchessexpert', 'default list: second name matches as Black ' + JSON.stringify(r.error || r.game.me));
+  r = await run(pgn('ayanabear', 'localchessexpert', W_MOVES));
+  ok(r.error === 'both-sides-match', 'both sides are my names: error ' + r.error);
+  r = await run(pgn('localchessexpert', 'x', W_MOVES), { names: ['foo', 'LOCALCHESSEXPERT'] });
+  ok(!r.error && r.game.mySide === 'white', 'names list is editable');
+  r = await run(pgn('localchessexpert', 'x', W_MOVES), { names: ['localchess'] });
+  ok(r.error === 'name-not-found', 'no partial matches');
   const op = await p.evaluate(() => [CoachEngine.openingName({ ECO: 'B07' }), CoachEngine.openingName({}), CoachEngine.openingName({ ECOUrl: 'https://www.chess.com/openings/Kings-Indian-Defense-4.e4-d6-5.Nf3-O-O' })]);
   ok(op[0].name === 'B07' && op[0].source === 'ECO' && op[1].name === null && op[2].name === 'Kings Indian Defense 4.e4 d6 5.Nf3 O-O', 'opening from ECO only / none ' + JSON.stringify(op));
 
@@ -90,7 +98,11 @@ const loss = (P, i, L, best) => ({ [P[i].key]: { [P[i].uci]: cpFor(50 - L), ...(
   ok(r.turningPoints.length === 1, 'played in only 1 saved game: still flagged');
   // Jobava London: Nc3 (move 2) and Bf4 (move 3) with huge losses are never flagged
   r = await run(pgn('ayanabear', 'x', W_MOVES), {}, { ...loss(W, idx(W, 2, true), 40), ...loss(W, idx(W, 3, true), 40) });
-  ok(r.turningPoints.length === 0 && r.quietSlips.length === 0 && r.engine.skipped.protected === 2, 'Jobava Nc3/Bf4 never flagged');
+  ok(r.turningPoints.length === 0 && r.quietSlips.length === 0 && r.engine.skipped.protected === 2, 'Jobava Nc3/Bf4 not flagged in the first 12 moves');
+  const J_MOVES = '1. d4 Nf6 2. Nc3 d5 3. Bf4 e6 4. e3 Be7 5. Nf3 O-O 6. Bd3 c5 7. O-O Nc6 8. a3 a6 9. Re1 b5 10. Ne2 Bb7 11. c3 Qb6 12. Ng3 Rfd8 13. h4 Rac8 *';
+  const J = plies(J_MOVES);
+  r = await run(pgn('ayanabear', 'x', J_MOVES), {}, { ...loss(J, idx(J, 3, true), 40), ...loss(J, idx(J, 13, true), 30) });
+  ok(r.turningPoints.length === 1 && r.turningPoints[0].san === 'h4' && r.turningPoints[0].moveNo === 13 && r.engine.skipped.protected === 1, 'Jobava h4 at move 13: normal rules, flagged; Bf4 at move 3 still protected ' + JSON.stringify(r.turningPoints.map((t) => t.moveNo + t.san)));
 
   // 4. cap: five mistakes after move 12 -> 3 turning points by loss, the rest in quiet slips
   const losses = { 13: 14, 15: 30, 16: 18, 17: 25, 19: 13 };
@@ -113,6 +125,17 @@ const loss = (P, i, L, best) => ({ [P[i].key]: { [P[i].uci]: cpFor(50 - L), ...(
   r = await run(pgn('ayanabear', 'x', W_MOVES), {}, { [W[w20].key]: { [W[w20].uci]: cpFor(40), a2a3: cpFor(70) } });
   ok(r.turningPoints[0] && r.turningPoints[0].tryFirst === 'a3', 'try first when best is 10%+ ahead of second');
 
+  // 5b. tags: collinear (the missed best move keeps my last-moved piece on that move's line), switchback, line-up (their reply pins/skewers)
+  const w13 = idx(W, 13, true); // after 12.Bg3 (f4-g3); 13.Bf3 played
+  r = await run(pgn('ayanabear', 'x', W_MOVES), {}, { [W[w13].key]: { [W[w13].uci]: cpFor(35), g3e5: cpFor(55) } });
+  ok(r.turningPoints[0] && r.turningPoints[0].tag === 'collinear' && r.turningPoints[0].evidence.line.join() === 'f4,g3,e5', 'collinear: missed Be5 on the f4-g3 line ' + JSON.stringify(r.turningPoints[0] && [r.turningPoints[0].tag, r.turningPoints[0].evidence]));
+  r = await run(pgn('ayanabear', 'x', W_MOVES), {}, { [W[w13].key]: { [W[w13].uci]: cpFor(35), g3f4: cpFor(55) } });
+  ok(r.turningPoints[0] && r.turningPoints[0].tag === 'switchback', 'switchback: missed Bf4 back to where it came from ' + JSON.stringify(r.turningPoints[0] && r.turningPoints[0].tag));
+  const LU = plies('1. d4 e6 2. Nc3 Bb4 *'), lu = idx(LU, 2, true);
+  r = await run(pgn('ayanabear', 'x', '1. d4 e6 2. Nc3 Bb4 *'), {}, { [LU[lu].key]: { [LU[lu].uci]: [cpFor(20), 'f8b4'] } });
+  ok(r.turningPoints[0] && r.turningPoints[0].tag === 'line-up' && r.turningPoints[0].evidence.line.join() === 'b4,c3,e1', 'line-up: ...Bb4 pins Nc3 to Ke1 ' + JSON.stringify(r.turningPoints[0] && [r.turningPoints[0].tag, r.turningPoints[0].evidence]));
+  ok(await p.evaluate(() => CoachEngine.TAGS.includes('line-up') && CoachEngine.TAGS.includes('collinear')), 'both tags exist');
+
   // 6. timeout survival: one position never answers; the review goes on and uses depths 1-3 from it, the rest at full depth
   const w15 = idx(W, 15, true);
   r = await p.evaluate(async (pg, hk, s) => { SCRIPT = s; HANG = { [hk]: 1 }; const engine = CoachEngine.createEngine(() => new FakeWorker(), { stopGraceMs: 50 });
@@ -131,16 +154,21 @@ const loss = (P, i, L, best) => ({ [P[i].key]: { [P[i].uci]: cpFor(50 - L), ...(
   ok(real.timedOut && real.maxDepth >= 1 && real.maxDepth < 40, 'real Stockfish: stopped at the limit, depth ' + real.maxDepth);
   ok(!real.rep.error && real.rep.engine.judged === 5, 'real Stockfish: 5 moves judged under a 250 ms limit ' + JSON.stringify(real.rep.engine));
 
-  // 7. habits and progress (localStorage, versioned key)
+  // 7. habits and progress (localStorage, versioned key): a tag counts once per game; games in PGN date order, then saved order
   const hb = await p.evaluate(() => { localStorage.clear(); const st = CoachEngine.createStore(localStorage);
-    const mk = (i, tags) => ({ game: { id: 'g' + i, date: '2026.12.0' + i, mySide: 'white', openingKeys: [] }, tags });
-    st.save(mk(0, ['collinear', 'collinear']));           // will fall out of the last 10
-    for (let i = 1; i <= 10; i++) st.save(mk(i, i <= 3 ? ['loose-piece'] : i <= 5 ? ['switchback'] : i === 6 ? ['collinear'] : []));
-    st.save(mk(3, ['loose-piece']));                        // same game again: replaced, not added
-    return { key: CoachEngine.STORE_KEY, raw: JSON.parse(localStorage.getItem(CoachEngine.STORE_KEY)), habits: st.habits(), progress: st.progress() }; });
+    const mk = (i, date, tags, time) => ({ game: { id: 'g' + i, date, time: time || null, mySide: 'white', openingKeys: [] }, tags });
+    const d = (n) => '2026.12.' + String(n).padStart(2, '0');
+    for (let i = 1; i <= 10; i++) st.save(mk(i, d(i + 1), i <= 2 ? ['loose-piece', 'loose-piece'] : i <= 5 ? ['switchback'] : i >= 9 ? ['line-up'] : []));
+    st.save(mk(0, d(1), ['line-up']));                      // saved last but played first: not in the last 10 by date
+    st.save(mk(3, d(4), ['switchback']));                   // same game again: replaced, not added
+    const byDate = st.habits();
+    const same = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => ({ id: 's' + i, date: i === 11 ? '????.??.??' : '2026.12.05', tags: [1, 9, 10].includes(i) ? ['collinear'] : [] })); // s11 undated: oldest, so s1 stays in the last 10
+    return { key: CoachEngine.STORE_KEY, raw: JSON.parse(localStorage.getItem(CoachEngine.STORE_KEY)), habits: byDate, progress: st.progress(),
+      sameDate: CoachEngine.habits(same) }; });
   ok(/v\d+$/.test(hb.key) && hb.raw.version === 1 && hb.raw.games.length === 11, 'store: versioned key, 11 games ' + hb.key);
-  ok(JSON.stringify(hb.habits) === JSON.stringify([{ tag: 'loose-piece', count: 3, games: 10 }]), 'habit: 3 in last 10 only ' + JSON.stringify(hb.habits));
-  ok(hb.progress.length === 2 && hb.progress[0].counts['loose-piece'] === 3 && hb.progress[0].counts.collinear === 3 && hb.progress[1].games === 1 && !hb.progress[1].complete, 'progress per 10 games ' + JSON.stringify(hb.progress));
+  ok(JSON.stringify(hb.habits) === JSON.stringify([{ tag: 'switchback', count: 3, games: 10 }]), 'habit: switchback in 3 games; loose-piece twice in 2 games is not; the 3rd line-up game is older by date ' + JSON.stringify(hb.habits));
+  ok(JSON.stringify(hb.sameDate) === JSON.stringify([{ tag: 'collinear', count: 3, games: 10 }]), 'same date: saved order decides; undated counts as oldest ' + JSON.stringify(hb.sameDate));
+  ok(hb.progress.length === 2 && JSON.stringify(hb.progress[0].counts) === JSON.stringify({ 'line-up': 2, 'loose-piece': 2, switchback: 3 }) && JSON.stringify(hb.progress[1].counts) === JSON.stringify({ 'line-up': 1 }) && !hb.progress[1].complete, 'progress per 10 games by date, games per tag ' + JSON.stringify(hb.progress));
   ok(!JSON.stringify(hb).match(/point|streak|badge/i), 'no points, streaks or badges');
 
   // 8. multi-game PGN split (CRLF, blank lines, comments with clocks), review saves each of my games

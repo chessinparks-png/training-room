@@ -9,7 +9,8 @@
 
   // ---------- settings (every threshold the coach uses, in one place) ----------
   const DEFAULTS = {
-    name: 'ayanabear',
+    names: ['ayanabear', 'localchessexpert'],   // my accounts (editable); opt.name (string or list) also accepted
+    jobavaMoves: 12,                        // Nc3, Bf4, h4 in the Jobava London: protected in the first 12 moves only
     quickDepth: 10, deepDepth: 16,          // pass 1: whole game; pass 2: suspect moves only
     quickTimeMs: 4000, deepTimeMs: 10000,   // hard limit per search; on timeout the deepest finished depth is used
     stopGraceMs: 1500,                      // after 'stop', wait this long for bestmove, then kill the worker
@@ -28,7 +29,7 @@
     habitWindow: 10, habitMin: 3, batchSize: 10,
   };
   const STORE_KEY = 'forcing-coach-v1';
-  const TAGS = ['loose-piece', 'collinear', 'switchback', 'missed-forcing-move', 'allowed-tactic',
+  const TAGS = ['loose-piece', 'line-up', 'collinear', 'switchback', 'missed-forcing-move', 'allowed-tactic',
     'ahead-and-drifted', 'worse-and-collapsed', 'oversight-chain', 'time-trouble'];
   const VAL = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 100 };
 
@@ -81,14 +82,15 @@
   }
 
   // Strict, case-insensitive, whole-name match. No fuzzy matching, no guessing.
-  function findSide(headers, name) {
-    const n = String(name || '').trim().toLowerCase();
+  function findSide(headers, names) {
+    const list = [].concat(names || []).map((n) => String(n).trim()).filter(Boolean), low = list.map((n) => n.toLowerCase());
     const w = String(headers.White || '').trim().toLowerCase(), b = String(headers.Black || '').trim().toLowerCase();
-    if (!n) return { error: 'no-name', message: 'No player name given.' };
-    if (w === n && b === n) return { error: 'both-sides-match', message: `Both players are named "${name}".` };
-    if (w === n) return { side: 'w' };
-    if (b === n) return { side: 'b' };
-    return { error: 'name-not-found', message: `"${name}" is neither White ("${headers.White || ''}") nor Black ("${headers.Black || ''}").` };
+    if (!list.length) return { error: 'no-name', message: 'No player name given.' };
+    const wi = low.indexOf(w), bi = low.indexOf(b);
+    if (wi >= 0 && bi >= 0) return { error: 'both-sides-match', message: `Both players match my names (${list.join(', ')}).` };
+    if (wi >= 0) return { side: 'w', name: list[wi] };
+    if (bi >= 0) return { side: 'b', name: list[bi] };
+    return { error: 'name-not-found', message: `None of ${list.map((n) => '"' + n + '"').join(', ')} is White ("${headers.White || ''}") or Black ("${headers.Black || ''}").` };
   }
 
   // Opening name only from the ECOUrl or ECO header; nothing else.
@@ -227,7 +229,7 @@
     const checks = {
       'loose-piece': () => { if (!reply || !reply.cap || VAL[reply.cap.toUpperCase()] < 3) return false;
         return !after.attacked(reply.to, meW) ? { square: sqName(reply.to), reply: reply.san } : false; },
-      'collinear': () => { if (!reply || !'BRQ'.includes(reply.piece)) return false;
+      'line-up': () => { if (!reply || !'BRQ'.includes(reply.piece)) return false;   // their reply pins or skewers two of my pieces
         const g2 = new Game(after.fen()); g2.move(reply); const b = g2.b, f0 = reply.to & 7, r0 = reply.to >> 3;
         const dirs = { B: [[1, 1], [1, -1], [-1, 1], [-1, -1]], R: [[1, 0], [-1, 0], [0, 1], [0, -1]] };
         const ds = reply.piece === 'Q' ? dirs.B.concat(dirs.R) : dirs[reply.piece];
@@ -237,6 +239,13 @@
           if (hit.length === 2) { const a = VAL[hit[0].p.toUpperCase()], c = VAL[hit[1].p.toUpperCase()];
             if (c > a || (a > c && a >= 3)) return { line: [sqName(reply.to), sqName(hit[0].i), sqName(hit[1].i)], reply: reply.san }; } }
         return false; },
+      // collinear: the missed best move keeps the piece I just moved on the line of that move (on past or back along it)
+      'collinear': () => { const best = findUci(new Game(fen), lines[0].pv[0]); const prev = ctx.prevMine;
+        if (!best || !prev || best.san === move.san || best.from !== prev.to || best.piece !== prev.piece || best.to === prev.from) return false;
+        const F = (i) => i & 7, Rk = (i) => i >> 3, df1 = F(prev.to) - F(prev.from), dr1 = Rk(prev.to) - Rk(prev.from), df2 = F(best.to) - F(best.from), dr2 = Rk(best.to) - Rk(best.from);
+        const straight = (a, c) => a === 0 || c === 0 || Math.abs(a) === Math.abs(c);
+        if (!'BRQ'.includes(best.piece) || !straight(df1, dr1) || df1 * dr2 !== dr1 * df2) return false;
+        return { best: best.san, line: [sqName(prev.from), sqName(prev.to), sqName(best.to)] }; },
       'switchback': () => { const best = findUci(new Game(fen), lines[0].pv[0]); const prev = ctx.prevMine;
         if (!best || !prev || best.from !== prev.to || best.to !== prev.from || best.piece !== prev.piece) return false;
         return best.san !== move.san ? { best: best.san } : false; },
@@ -254,13 +263,13 @@
   async function analyzeGame(pgn, opt) {
     const o = Object.assign({}, DEFAULTS, opt || {});
     const { headers, moves } = parsePgn(pgn);
-    const sideRes = findSide(headers, o.name);
+    const sideRes = findSide(headers, o.name != null ? o.name : o.names);
     if (sideRes.error) return { error: sideRes.error, message: sideRes.message, white: headers.White || null, black: headers.Black || null };
     const side = sideRes.side, id = gameId(headers);
     const opening = openingName(headers);
-    const game = { id, white: headers.White || null, black: headers.Black || null, date: headers.UTCDate || headers.Date || null,
+    const game = { id, white: headers.White || null, black: headers.Black || null, date: headers.UTCDate || headers.Date || null, time: headers.UTCTime || headers.StartTime || null,
       result: headers.Result || null, eco: opening.eco, opening: opening.name, openingSource: opening.source, link: headers.Link || null,
-      timeControl: headers.TimeControl || null, me: o.name, mySide: side === 'w' ? 'white' : 'black' };
+      timeControl: headers.TimeControl || null, me: sideRes.name, mySide: side === 'w' ? 'white' : 'black' };
     // repertoire: my (position, move) pairs in the first 12 moves of other saved games
     const rep = {};
     for (const r of (o.history || [])) if (r.id !== id) for (const k of new Set(r.opening || [])) rep[k] = (rep[k] || 0) + 1;
@@ -301,7 +310,7 @@
       if (bestWin > o.skipAbove || bestWin < o.skipBelow) { skipped.decided++; continue; }
       const sanC = x.san.replace(/[+#]/g, '');
       let prot = null;
-      if (jobava && ['Nc3', 'Bf4', 'h4'].includes(sanC)) prot = 'jobava';
+      if (jobava && x.moveNo <= o.jobavaMoves && ['Nc3', 'Bf4', 'h4'].includes(sanC)) prot = 'jobava';
       else if (x.moveNo <= o.repertoireMoves && (rep[posKey(x.fen) + '|' + sanC] || 0) >= o.repertoireGames) prot = 'repertoire';
       const playedForcing = forcingKind(x.fen, x.move);
       let bar = x.kingPawn ? o.kingPawnMistake : o.mistake;
@@ -347,22 +356,27 @@
       key: STORE_KEY,
       games: () => load().games,
       save(report) { if (!report || report.error) return false; const d = load();
-        const rec = { id: report.game.id, date: report.game.date, side: report.game.mySide, opening: report.game.openingKeys || [], tags: report.tags.slice() };
+        const rec = { id: report.game.id, date: report.game.date, time: report.game.time || null, side: report.game.mySide, opening: report.game.openingKeys || [], tags: report.tags.slice() };
         const i = d.games.findIndex((g) => g.id === rec.id); if (i >= 0) d.games[i] = rec; else d.games.push(rec);
         st.setItem(STORE_KEY, JSON.stringify(d)); return true; },
       habits() { return habits(load().games); },
       progress() { return progress(load().games); },
     };
   }
-  // Habit: the same tag 3+ times in the last 10 saved games (games kept in the order they were saved).
+  // Games in PGN date order (then time); equal or missing dates keep the order they were saved in. Undated games count as oldest.
+  const goodDate = (d) => (d && /^\d{4}\.\d{2}\.\d{2}$/.test(d) ? d : '');
+  function ordered(games) { return games.map((g, i) => ({ g, i, k: goodDate(g.date) + (goodDate(g.date) && g.time ? ' ' + g.time : '') }))
+    .sort((a, b) => (a.k < b.k ? -1 : a.k > b.k ? 1 : a.i - b.i)).map((x) => x.g); }
+  const distinct = (g) => [...new Set(g.tags)];
+  // Habit: a tag in 3+ of my last 10 games (a tag counts once per game).
   function habits(games, o) { o = Object.assign({}, DEFAULTS, o || {});
-    const last = games.slice(-o.habitWindow), n = {};
-    for (const g of last) for (const t of g.tags) n[t] = (n[t] || 0) + 1;
+    const last = ordered(games).slice(-o.habitWindow), n = {};
+    for (const g of last) for (const t of distinct(g)) n[t] = (n[t] || 0) + 1;
     return Object.entries(n).filter(([, c]) => c >= o.habitMin).sort((a, b) => b[1] - a[1]).map(([tag, count]) => ({ tag, count, games: last.length })); }
-  // Progress: tag counts per batch of 10 games. No points, streaks or badges.
-  function progress(games, o) { o = Object.assign({}, DEFAULTS, o || {}); const out = [];
+  // Progress: per batch of 10 games (date order), how many games had each tag. No points, streaks or badges.
+  function progress(games, o) { o = Object.assign({}, DEFAULTS, o || {}); const out = []; games = ordered(games);
     for (let i = 0; i < games.length; i += o.batchSize) { const b = games.slice(i, i + o.batchSize), counts = {};
-      for (const g of b) for (const t of g.tags) counts[t] = (counts[t] || 0) + 1;
+      for (const g of b) for (const t of distinct(g)) counts[t] = (counts[t] || 0) + 1;
       out.push({ from: i + 1, to: i + b.length, games: b.length, complete: b.length === o.batchSize, counts }); }
     return out; }
 
