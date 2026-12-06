@@ -21,8 +21,11 @@ srv.listen(0, async () => {
   if (head.includes(false)) errs.push('home-screen tags ' + head);
   await p.reload(); await sl(300); if (!(await p.evaluate(() => !!navigator.serviceWorker.controller))) errs.push('service worker did not take over');
   // offline: the page, a drill and the map still work
+  await p.evaluate(() => localStorage.setItem('tp-open-at', String(Date.now())));
   await p.setOfflineMode(true); await p.reload(); await sl(400);
-  if (await p.$eval('#v-home h1', e => e.textContent) !== "What's the imbalance?" || (await p.$$('#tlist li')).length !== 5) errs.push('offline home');
+  if (!(await p.$('#v-home .three a[href="#study"]'))) errs.push('offline home');
+  await p.evaluate(() => { location.hash = 'study'; }); await sl(200);
+  if ((await p.$eval('#v-study h1', e => e.textContent)) !== 'what matters most here?' || (await p.$$('#tlist li')).length !== 5) errs.push('offline study');
   await p.evaluate(() => { location.hash = 'fin-all'; }); await sl(200); if ((await p.$$('#fb .sq .pc')).length < 3) errs.push('offline drill');
   await p.evaluate(() => { location.hash = 'map-0'; }); await sl(200); if (!(await p.$eval('#v-mapd', e => e.classList.contains('on')))) errs.push('offline map');
   await p.setOfflineMode(false);

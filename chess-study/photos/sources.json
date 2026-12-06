@@ -1,6 +1,6 @@
 {
- "about": "Dupont Circle chess photos by Elvert Barnes (Flickr user 95413346@N00), shown in the app: one a day behind the Today heading, one behind the closing line of each play-out and set. Picked from the 82 supplied (the 3 by other photographers are left out) for photos where the board or the scene carries the image. Every photo is credited in the app as \"Dupont Circle · photo by elvert barnes\". Licence and owner checked on each Flickr page. The list order is the order of days. Compressed by scripts/photos-prep.js.",
- "credit": "Dupont Circle · photo by elvert barnes",
+ "about": "Dupont Circle chess photos by Elvert Barnes (Flickr user 95413346@N00), shown in the app: one a day behind the home heading, one behind the closing line of each play-out and set. Picked from the 82 supplied (the 3 by other photographers are left out) for photos where the board or the scene carries the image. Every photo is credited in the app as \"dupont circle · photo by elvert barnes\". Licence and owner checked on each Flickr page. The list order is the order of days. Compressed by scripts/photos-prep.js.",
+ "credit": "dupont circle · photo by elvert barnes",
  "photos": [
   {
    "file": "dupont-10832479893.jpg",

@@ -4,9 +4,9 @@
 // Ask notes (Spot the slip) may quote the threat line, which is stored too. Pictures are one line each.
 
 const IDEAS = {
-  hold: { name: 'Hold it', mantra: 'Active rook, king to the right side, trade pawns not pieces.' },
-  slip: { name: 'Spot the slip', mantra: 'Before you move: what did their last move change?' },
-  push: { name: 'Push or hold?', mantra: 'Push when it gains something now. Otherwise improve and wait.' },
+  hold: { name: 'hold it', mantra: 'Active rook, king to the right side, trade pawns not pieces.' },
+  slip: { name: 'spot the slip', mantra: 'Before you move: what did their last move change?' },
+  push: { name: 'push or hold?', mantra: 'Push when it gains something now. Otherwise improve and wait.' },
 };
 
 // Hold it: worse positions from my games where I went wrong; the right move keeps the draw in sight.
@@ -150,8 +150,8 @@ const PLAYS = {
 };
 
 const GROUPS = [
-  { name: 'Hold it', sub: 'Worse: the draw is the goal.', links: [['po-hold', 'Play-outs ({n})'], ['cv-hold', 'Drills ({n})']] },
-  { name: 'Spot the slip', sub: 'Slightly better or level.', links: [['cv-slip', 'Did something change? ({n})'], ['cv-push', 'Push or hold? ({n})']] },
+  { name: 'hold it', sub: 'Worse: the draw is the goal.', links: [['po-hold', 'Play-outs ({n})'], ['cv-hold', 'Drills ({n})']] },
+  { name: 'spot the slip', sub: 'Slightly better or level.', links: [['cv-slip', 'Did something change? ({n})'], ['cv-push', 'Push or hold? ({n})']] },
   { name: 'Close it', sub: '+1.5 and up: win it.', links: [['po-close', 'Play-outs ({n})']] },
   { name: 'After the trade', sub: 'Minor-piece endings once the rooks are off.', links: [['po-after', 'Play-outs ({n})'], ['rm-trade', 'Trade or keep? ({n})']] },
 ];
@@ -160,13 +160,13 @@ const GROUPS = [
 // Learn pages, one per group. look/rules are functions of the diagnosis report (analysis/convert_report.json), so every
 // number on the page comes from it; convbuild.js fills them in. steps = how to think, three short lines.
 const LEARN = {
-  hold: { name: 'Hold it', mantra: IDEAS.hold.mantra,
+  hold: { name: 'hold it', mantra: IDEAS.hold.mantra,
     look: R => `From a worse ending (−0.4 to −3) you scored ${R.bands.worse.record} in ${R.bands.worse.games} games. Here the draw is the goal.`,
     steps: ['Rook active: behind a passed pawn, or hitting pawns from the side. A passive rook loses slowly.',
       'King to the right side: in front of their passed pawn, or toward the pawns you can trade.',
       'Trade pawns, not pieces: every pawn trade brings the draw closer.'],
     rules: R => [`${R.byBand.worse.tactical} of your errors from worse endings were tactical and ${R.byBand.worse.technical} technical.`, `${R.bands.worse.slippedOnTime} of those losses were on time.`] },
-  slip: { name: 'Spot the slip', mantra: IDEAS.slip.mantra,
+  slip: { name: 'spot the slip', mantra: IDEAS.slip.mantra,
     look: R => `Tactical slips decided ${R.decisive.tactical} of your slipped endings, more than any other kind (technical ${R.decisive.technical}, late rushing ${R.decisive['late rushing']}, overpressing ${R.decisive.overpressing}).`,
     steps: ['Before you move: what did their last move change? Checks, captures, threats.',
       'If something changed, answer it first.',

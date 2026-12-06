@@ -1,6 +1,6 @@
 # Dupont Circle photos
 
-Photos of the chess tables at Dupont Circle, Washington, DC, by Elvert Barnes, from Flickr. The app credits each one as "Dupont Circle · photo by elvert barnes". Each photo keeps its Flickr licence (CC BY 2.0 or CC BY-SA 2.0, listed below). The photos are resized to 1080 px wide and recompressed (JPEG quality 60, metadata stripped), with no other changes.
+Photos of the chess tables at Dupont Circle, Washington, DC, by Elvert Barnes, from Flickr. The app credits each one as "dupont circle · photo by elvert barnes". Each photo keeps its Flickr licence (CC BY 2.0 or CC BY-SA 2.0, listed below). The photos are resized to 1080 px wide and recompressed (JPEG quality 60, metadata stripped), with no other changes.
 
 | File | Title on Flickr | Licence | Flickr page |
 |---|---|---|---|
