@@ -403,6 +403,6 @@
   }
 
   const api = { DEFAULTS, TAGS, NEUTRAL, STORE_KEY, winPct, splitPgn, parsePgn, findSide, openingName, forcingKind, createEngine,
-    browserWorkerFactory, analyzeGame, reviewPgn, createStore, habits, progress };
+    browserWorkerFactory, analyzeGame, reviewPgn, createStore, habits, progress, ordered };
   if (typeof module !== 'undefined') module.exports = api; else root.CoachEngine = api;
 })(this);
