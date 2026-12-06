@@ -149,6 +149,15 @@ h3.oh{font-size:14px;font-weight:700;color:var(--mid);margin:26px 0 10px}
 @keyframes breathe{0%,100%{opacity:.3}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.sq.good,.sq.no .pc{animation:none}.endnp::before{transition:none}.loader{animation:none;opacity:.7}}
 
+/* play: a game against Maia */
+#v-vs{overflow-wrap:anywhere;touch-action:manipulation}
+.vs-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;color:var(--mid);user-select:none}.vs-bar b{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs-clk{font:700 20px Montserrat,sans-serif;font-variant-numeric:tabular-nums;color:var(--mid);padding:0 4px;border-bottom:3px solid transparent;flex:none}.vs-clk.on{color:var(--ink);border-bottom-color:var(--gold)}
+#v-vs select{font:400 16px Montserrat,sans-serif;min-height:44px;background:var(--cream);color:var(--ink);border:0;border-radius:8px;padding:0 12px;max-width:100%}
+html[data-theme=dark] #v-vs select{background:#4a341c}
+#v-vs .seg button{flex:1 1 0}
+.vs-promo{display:flex;gap:8px;margin:6px 0}.vs-promo button{flex:1 1 0;background:var(--cream);border-radius:8px;min-height:56px;padding:4px}.vs-promo .pc{width:44px;height:44px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){.vs-clk{transition:none}}
 /* darker warm theme (settings, or review a game): deep brown, cream text, never black; boards keep their cream and tan squares */
 html[data-theme=dark]{--bg:#2b170a;--ink:#fbdcb4;--mid:#d8b88e;--line:#4a341c;color-scheme:dark}
 html[data-theme=dark] button.big,html[data-theme=dark] .seg button.on{background:#4a341c;color:#fbdcb4}
@@ -174,6 +183,7 @@ html[data-theme=dark] .sq.last{box-shadow:inset 0 0 0 999px #3a1d0d55}
 .rv-slips{list-style:none;margin:6px 0 0;padding:0;color:var(--mid);font-size:14px}.rv-slips li{padding:4px 0}
 .rv-hb ul{margin:2px 0 10px;padding-left:18px;color:var(--mid);font-size:14px}.rv-hb p{margin:8px 0 0}
 .rv-close{margin:26px 0 0;font-size:19px;line-height:1.3;text-wrap:balance}
+.rv-top{font-size:19px;line-height:1.35;margin:0 0 4px;text-wrap:balance}.rv-top:empty{display:none}
 .rv-link{display:inline-flex;align-items:center;min-height:44px;color:var(--mid);margin-top:8px}
 </style></head><body><!--PIECES-->
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="enso" viewBox="0 0 100 100"><path fill="currentColor" d="M17.02 34.62L16.58 35.29L16.10 35.94L15.56 36.58L15.00 37.23L14.43 37.88L13.85 38.55L13.29 39.24L12.77 39.96L12.29 40.70L11.88 41.47L11.54 42.26L11.27 43.07L11.06 43.90L10.92 44.74L10.85 45.59L9.77 46.35L9.75 47.22L9.71 48.09L9.67 48.97L9.64 49.84L9.62 50.71L9.64 51.58L9.70 52.45L9.82 53.32L10.00 54.18L10.24 55.02L10.53 55.86L10.87 56.67L11.23 57.48L11.61 58.27L11.99 59.05L12.35 59.83L12.70 60.60L13.03 61.38L13.35 62.15L13.65 62.93L13.95 63.71L14.26 64.48L14.58 65.25L14.93 66.01L15.30 66.76L15.69 67.49L16.10 68.22L16.52 68.93L16.96 69.64L17.39 70.35L17.82 71.06L18.25 71.78L18.68 72.49L19.11 73.22L19.54 73.94L19.99 74.65L20.47 75.34L20.99 76.01L21.54 76.65L22.13 77.25L22.76 77.81L23.42 78.33L24.12 78.81L24.84 79.26L25.56 79.69L26.29 80.11L27.02 80.53L27.73 80.95L28.43 81.39L29.11 81.85L29.79 82.32L30.46 82.80L31.13 83.29L31.80 83.78L32.49 84.26L33.20 84.71L33.92 85.13L34.67 85.51L35.43 85.85L36.21 86.15L37.01 86.41L37.81 86.63L38.63 86.82L39.45 86.98L40.28 87.11L41.10 87.22L41.93 87.30L42.76 87.37L43.58 87.43L44.41 87.46L45.23 87.48L46.05 87.48L46.87 87.47L47.68 87.46L48.50 87.46L49.31 87.45L50.12 87.46L50.93 87.48L51.74 87.52L52.56 87.57L53.38 87.63L54.21 87.68L55.04 87.73L55.88 87.75L56.71 87.75L57.55 87.71L58.39 87.64L59.21 87.51L60.04 87.35L60.85 87.15L61.65 86.92L62.45 86.67L63.24 86.39L64.03 86.10L64.81 85.81L65.59 85.50L66.37 85.18L67.14 84.85L67.90 84.50L68.65 84.13L69.39 83.72L70.11 83.29L70.81 82.82L71.49 82.32L72.15 81.80L72.79 81.26L73.42 80.70L74.04 80.14L74.66 79.59L75.29 79.04L75.92 78.50L76.56 77.97L77.21 77.44L77.86 76.90L78.50 76.36L79.13 75.80L79.73 75.20L80.30 74.58L80.82 73.92L81.30 73.22L81.72 72.49L82.10 71.73L82.44 70.95L82.75 70.16L83.03 69.36L83.31 68.57L83.59 67.78L83.88 67.01L84.19 66.25L84.52 65.50L84.87 64.76L85.24 64.03L85.62 63.30L86.00 62.56L86.37 61.81L86.72 61.06L87.06 60.29L87.37 59.51L87.65 58.72L87.90 57.92L88.13 57.11L88.34 56.29L88.52 55.47L88.68 54.64L88.83 53.81L88.95 52.98L89.06 52.14L89.14 51.29L89.19 50.45L89.23 49.60L89.23 48.75L89.21 47.90L89.17 47.05L89.11 46.21L89.03 45.36L88.94 44.52L88.84 43.67L88.74 42.83L88.62 41.98L88.50 41.13L88.36 40.29L88.21 39.44L88.03 38.60L87.82 37.77L87.58 36.94L87.31 36.13L86.99 35.33L86.63 34.54L86.23 33.78L85.80 33.04L85.35 32.31L84.87 31.59L84.38 30.89L83.89 30.19L83.38 29.50L82.88 28.82L82.38 28.14L81.87 27.47L81.35 26.80L80.83 26.14L80.29 25.49L79.73 24.86L79.15 24.25L78.55 23.66L77.93 23.09L77.29 22.54L76.63 22.02L75.96 21.53L75.27 21.05L74.57 20.60L73.85 20.16L73.14 19.74L72.42 19.33L71.69 18.93L70.97 18.54L70.24 18.16L69.52 17.79L68.79 17.42L68.06 17.06L67.32 16.71L66.59 16.37L65.85 16.03L65.11 15.71L64.36 15.41L63.60 15.12L62.84 14.85L62.07 14.60L61.29 14.37L60.51 14.17L59.72 13.99L58.93 13.83L58.14 13.70L57.34 13.58L56.54 13.50L55.74 13.43L54.94 13.38L54.14 13.36L53.34 13.35L52.54 13.36L51.74 13.39L50.95 13.45L50.16 13.52L49.37 13.60L48.59 13.71L47.81 13.84L47.03 13.98L46.27 14.15L45.50 14.32L44.75 14.52L44.00 14.73L43.25 14.95L42.51 15.19L41.78 15.44L41.05 15.70L40.34 15.97L39.62 16.25L38.91 16.54L38.21 16.84L37.52 17.15L36.83 17.47L36.14 17.80L35.46 18.14L34.79 18.49L34.12 18.84L34.48 19.54L35.14 19.20L35.80 18.88L36.47 18.56L37.15 18.26L37.83 17.97L38.52 17.70L39.21 17.44L39.91 17.19L40.62 16.97L41.33 16.76L42.05 16.57L42.77 16.40L43.50 16.26L44.24 16.15L44.97 16.06L45.71 15.99L46.45 15.94L47.19 15.92L47.93 15.91L48.67 15.93L49.41 15.95L50.15 16.00L50.88 16.07L51.61 16.15L52.34 16.26L53.06 16.40L53.77 16.56L54.48 16.74L55.18 16.95L55.88 17.17L56.57 17.41L57.25 17.66L57.92 17.92L58.59 18.18L59.26 18.44L59.91 18.72L60.57 19.00L61.21 19.30L61.84 19.62L62.46 19.98L63.06 20.36L63.64 20.78L64.19 21.23L64.73 21.70L65.25 22.19L65.75 22.69L66.24 23.19L66.74 23.67L67.23 24.15L67.73 24.61L68.23 25.06L68.74 25.49L69.24 25.93L69.74 26.38L70.21 26.84L70.66 27.33L71.08 27.85L71.47 28.40L71.82 28.98L72.14 29.58L72.44 30.18L72.73 30.78L73.02 31.38L73.32 31.95L73.63 32.51L73.97 33.05L74.33 33.58L74.70 34.09L75.07 34.61L75.44 35.13L75.79 35.66L76.12 36.21L76.41 36.78L76.67 37.36L76.90 37.96L77.11 38.56L77.30 39.17L77.50 39.77L77.69 40.38L77.89 40.98L78.10 41.58L78.31 42.18L78.52 42.78L78.72 43.39L78.90 44.00L79.05 44.62L79.16 45.25L79.23 45.88L79.26 46.52L79.25 47.16L79.21 47.80L79.15 48.44L79.09 49.07L79.03 49.70L78.97 50.33L78.92 50.96L78.89 51.58L78.86 52.21L78.84 52.83L78.81 53.46L78.77 54.09L78.71 54.71L78.63 55.34L78.52 55.96L78.39 56.57L78.23 57.18L78.06 57.79L77.86 58.39L77.65 58.98L77.43 59.57L77.20 60.15L76.96 60.73L76.71 61.31L76.46 61.88L76.20 62.45L75.93 63.02L75.65 63.58L75.37 64.14L75.09 64.71L74.81 65.27L74.53 65.84L74.25 66.41L73.96 66.98L73.67 67.56L73.36 68.13L73.04 68.69L72.69 69.23L72.32 69.77L71.93 70.28L71.50 70.76L71.06 71.23L70.59 71.68L70.11 72.12L69.63 72.55L69.15 72.98L68.67 73.41L68.20 73.86L67.72 74.31L67.26 74.78L66.78 75.24L66.30 75.70L65.79 76.14L65.26 76.55L64.71 76.91L64.13 77.22L63.51 77.48L62.88 77.68L62.22 77.84L61.56 77.94L60.88 78.01L60.21 78.07L59.54 78.11L58.89 78.15L58.24 78.21L57.60 78.27L56.96 78.34L56.33 78.42L55.71 78.50L55.08 78.57L54.45 78.62L53.83 78.66L53.20 78.68L52.57 78.67L51.95 78.65L51.33 78.62L50.71 78.59L50.09 78.56L49.47 78.54L48.85 78.52L48.24 78.50L47.62 78.48L47.00 78.45L46.38 78.41L45.77 78.34L45.16 78.25L44.55 78.13L43.95 77.98L43.35 77.82L42.75 77.66L42.16 77.49L41.56 77.34L40.95 77.21L40.33 77.09L39.71 76.99L39.07 76.89L38.43 76.79L37.80 76.66L37.17 76.50L36.56 76.29L35.98 76.03L35.43 75.71L34.91 75.34L34.41 74.92L33.95 74.48L33.49 74.02L33.05 73.56L32.61 73.10L32.15 72.67L31.69 72.25L31.21 71.86L30.72 71.47L30.22 71.08L29.74 70.68L29.28 70.25L28.86 69.79L28.49 69.28L28.18 68.73L27.93 68.13L27.73 67.50L27.58 66.85L27.46 66.18L27.37 65.52L27.27 64.88L27.15 64.26L27.01 63.67L26.84 63.10L26.63 62.56L26.40 62.03L26.16 61.51L25.92 60.99L25.70 60.47L25.50 59.93L25.33 59.38L25.20 58.82L25.10 58.26L25.02 57.69L24.95 57.12L24.88 56.56L24.79 56.00L24.67 55.45L24.54 54.91L24.38 54.37L24.20 53.83L24.03 53.28L23.87 52.73L23.73 52.17L23.63 51.61L23.57 51.04L23.55 50.47L23.57 49.89L23.61 49.32L23.66 48.75L23.71 48.19L23.75 47.62L22.62 46.92L22.56 46.31L22.43 45.68L22.26 45.04L22.06 44.38L21.86 43.70L21.67 43.01L21.51 42.32L21.38 41.62L21.31 40.91L21.28 40.22L21.31 39.53L21.40 38.86L21.56 38.21L21.79 37.58L22.09 36.99Z"/></symbol></svg>
@@ -182,7 +192,7 @@ html[data-theme=dark] .sq.last{box-shadow:inset 0 0 0 999px #3a1d0d55}
  <div class="band" id="hband"><a class="gear" href="#settings" aria-label="settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a><a class="npc" id="hnpc" href="photos/sources.html"></a></div>
  <ul class="three">
   <li><a href="#study"><span class="hd">study</span><span id="h-study-sub">what matters most, one position at a time.</span></a></li>
-  <li><a href="#play"><span class="hd">play</span><span>soon.</span></a></li>
+  <li><a href="#play"><span class="hd">play</span><span id="h-play-sub">a game against maia, then a look at it together.</span></a></li>
   <li><a href="#library"><span class="hd">library</span><span>everything to read, then to practise.</span></a></li>
  </ul>
 </section>
@@ -196,10 +206,30 @@ html[data-theme=dark] .sq.last{box-shadow:inset 0 0 0 999px #3a1d0d55}
  <div class="row"><a class="go1" id="tstart" href="#today">start</a><a href="#today-new" id="tnew">another set</a></div>
  <a class="rv-link" id="rvlink" href="#review">review a game</a>
 </section>
-<section class="view" id="v-soon">
- <div class="top"><a class="home" href="#home" aria-label="home"><svg viewBox="0 0 100 100"><use href="#enso"/></svg></a></div>
- <h1>play.</h1>
- <p class="sub">soon.</p>
+<section class="view" id="v-vs">
+ <div class="top"><a class="home" href="#home" aria-label="home"><svg viewBox="0 0 100 100"><use href="#enso"/></svg></a><span class="ttl">play</span></div>
+ <div id="vs-setup">
+  <h1>a game against maia.</h1>
+  <p class="sub">a human-like opponent, rated like a person. when it ends, the coach looks at it with you.</p>
+  <h2 class="sec">you play</h2>
+  <div class="seg" id="vs-col"><button data-v="w">white</button><button data-v="b">black</button><button data-v="r">random</button></div>
+  <h2 class="sec">maia's rating</h2>
+  <select id="vs-rate" aria-label="maia rating"></select>
+  <h2 class="sec">time</h2>
+  <div class="seg" id="vs-tc"><button data-v="3+2">3+2</button><button data-v="5+0">5+0</button><button data-v="10+0">10+0</button></div>
+  <p class="rv-note" id="vs-msg" aria-live="polite"></p>
+  <div class="row"><button class="big" id="vs-start">start</button></div>
+ </div>
+ <div id="vs-game" hidden>
+  <div class="vs-bar"><b id="vs-on"></b><span class="vs-clk" id="vs-ck-o"></span></div>
+  <div class="board" id="vs-b"></div>
+  <div class="vs-bar"><b id="vs-me"></b><span class="vs-clk" id="vs-ck-m"></span></div>
+  <p class="say" id="vs-say" aria-live="polite"></p>
+  <div class="vs-promo" id="vs-promo" hidden></div>
+  <div class="vs-stuck" id="vs-stuck" hidden><p class="rv-note" id="vs-stuckmsg"></p><div class="row"><select id="vs-rate2" aria-label="maia rating"></select><button class="big" id="vs-go2">continue</button></div></div>
+  <div class="row" id="vs-ctl"><button id="vs-resign">resign</button><button id="vs-abort">abort</button></div>
+  <div id="vs-end" hidden><p class="rv-note" id="vs-endnote"></p><div class="row"><button class="big go1" id="vs-review">review this game</button><button id="vs-again">play again</button></div></div>
+ </div>
 </section>
 <section class="view" id="v-library">
  <div class="top"><a class="home" href="#home" aria-label="home"><svg viewBox="0 0 100 100"><use href="#enso"/></svg></a></div>
@@ -462,7 +492,7 @@ function today(fresh){let T=null;try{T=JSON.parse(store.get('tp-today')||'null')
  return T;}
 const doneToday=k=>{const r=rget()[k];return !!r&&r.last>=midnight();};
 /* home: a photo, a gear, three plain links — no counters. */
-function home(){npShow($('hband'),$('hnpc'),npOf(dayNo()));}
+function home(){npShow($('hband'),$('hnpc'),npOf(dayNo()));$('h-play-sub').textContent=P&&!P.over?'a game is in progress.':'a game against maia, then a look at it together.';}
 /* study (was Today): 5 drills from the ideas missed most (idea hidden until after the move) and one play-out. */
 function study(){const T=today(),D=T.keys.map(byKey),n={};D.forEach(d=>n[PHASE[d._set]]=(n[PHASE[d._set]]||0)+1);
  const tried=Object.keys(rget()).length,first=T.keys.findIndex(k=>!doneToday(k));
@@ -781,6 +811,8 @@ $('rv-cancel').onclick=()=>{if(RV.cancel)RV.cancel();};
 function reviewOpen(){voiceLoad();rvNames();THEME.apply();}
 function reviewLeave(){if(RV.running&&RV.cancel)RV.cancel();}
 
+const habitKey=(tp,prev)=>prev&&tp.ply-prev.ply<=2?'habit-chain':tp.bestWin>65?'habit-ahead':tp.bestWin<35?'habit-worse':
+ ['collinear','switchback','missed-forcing-move'].includes(tp.tag)?'habit-trust':['loose-piece','line-up','allowed-tactic'].includes(tp.tag)?'habit-notice':'habit-plan';
 /* a card for one turning point: board before my move, what happened, my move vs the better move, at most one soft habit */
 function rvCard(tp,mySide,prev){
  const card=document.createElement('article');card.className='rv-card';
@@ -789,8 +821,7 @@ function rvCard(tp,mySide,prev){
   square:ev.square,line:Array.isArray(ev.line)?(tp.tag==='line-up'?listOf(ev.line):ev.line.join(', ')):'',before:ev.before,after:ev.after,previous:ev.previous,clock:ev.clock!=null?Math.round(ev.clock):''});
  const key=tp.tag==='allowed-tactic'?'allowed-tactic-'+(ev.kind==='mate'?'mate':'material'):tp.tag;
  const what=say(key,slots);
- const hk=prev&&tp.ply-prev.ply<=2?'habit-chain':tp.bestWin>65?'habit-ahead':tp.bestWin<35?'habit-worse':
-  ['collinear','switchback','missed-forcing-move'].includes(tp.tag)?'habit-trust':['loose-piece','line-up','allowed-tactic'].includes(tp.tag)?'habit-notice':'habit-plan';
+ const hk=habitKey(tp,prev);
  const hide=!!tp.tryFirst&&!!tp.best;
  card.innerHTML=`<div class="rv-b board mini view-only" role="img" aria-label="position before ${esc(tp.san)}"></div><div class="rv-t"><h3>move ${tp.moveNo} · ${esc(tp.san)}</h3>`+
   (hide?`<p class="rv-try">${esc(say('try-first'))}</p><button class="rv-show">${esc(say('try-first-button'))}</button><div class="rv-rev" hidden>`:'<div class="rv-rev">')+
@@ -829,7 +860,7 @@ function rvHabits(){
  return h;}
 function rvSkipFor(rep,parsed){
  if(rep&&rep.error)return {'name-not-found':'name-not-found','both-sides-match':'both-sides-match','no-name':'no-name','analysis-failed':'analysis-failed'}[rep.error]||'analysis-failed';return null;}
-async function rvRun(text){
+async function rvRun(text,ctx){
  const out=$('rv-out'),box=$('rv-prog'),pt=$('rv-pt');if(RV.running)return;
  text=String(text||'').replace(/^﻿/,'');
  if(!text.trim()){out.innerHTML='<p class="rv-note">paste a pgn or choose a file first.</p>';return;}
@@ -837,7 +868,7 @@ async function rvRun(text){
  if(!parts.length){out.innerHTML='<p class="rv-note">nothing here reads as a game.</p>';return;}
  await voiceLoad();
  const names=NAMES.get(),opts=Object.assign({},window.__coachOpts||{});
- RV.running=true;out.innerHTML='<div id="rv-sum" class="rv-sum"></div><div id="rv-games"></div><div id="rv-end"></div>';
+ RV.running=true;out.innerHTML='<p id="rv-top" class="rv-top"></p><div id="rv-sum" class="rv-sum"></div><div id="rv-games"></div><div id="rv-end"></div>';
  box.hidden=false;$('rv-go').disabled=true;
  let cancelled=false,eng=null;const cancelP=new Promise(res=>{RV.cancel=()=>{if(cancelled)return;cancelled=true;try{eng&&eng.quit();}catch(e){}res('cancel');};});
  const items=[];let cur={n:0,total:parts.length,mv:0,mvs:0};
@@ -862,9 +893,139 @@ async function rvRun(text){
  finally{try{eng&&eng.quit();}catch(e){}}
  RV.running=false;RV.cancel=null;box.hidden=true;$('rv-go').disabled=false;
  $('rv-sum').innerHTML=rvSummary(items);
+ if(ctx&&ctx.play&&items[0]&&items[0].rep)$('rv-top').textContent=playLine(items[0].rep,ctx.play);
  $('rv-end').innerHTML=(cancelled?'<p class="rv-note">stopped. what finished is above and saved.</p>':'')+rvHabits()+(cancelled?'':`<p class="rv-close">${esc(say('closing'))}</p>`);
  if(!items.length)$('rv-sum').innerHTML='<p class="rv-note">nothing was reviewed.</p>';
 }
+/* play: a full game against Maia (src/maia-engine.js, in the page; its model comes from the service worker's cache offline), then
+   the coach reviews it. All legality, check, mate, stalemate, repetition and the fifty-move count come from chess.js (MiniChess).
+   No Stockfish runs during the game. A test hook, window.__playOpts = {engine:{load,move}, delay:[lo,hi] (ms), scale (game ms per
+   real ms), random}, replaces Maia, the thinking delay and the clock speed (fen: a start position, for testing endings), like the coach's window.__coachOpts. */
+const PO=()=>window.__playOpts||{};
+const PRATES=[1100,1200,1300,1400,1500,1600,1700,1800,1900],PTC={'3+2':[180,2],'5+0':[300,0],'10+0':[600,0]};
+const PS={get(){let o={};try{o=JSON.parse(store.get('tp-play-setup'))||{};}catch(e){}return {c:['w','b','r'].includes(o.c)?o.c:'r',r:PRATES.includes(+o.r)?+o.r:1900,t:PTC[o.t]?o.t:'3+2'};},set(o){store.set('tp-play-setup',JSON.stringify(o));}};
+let P=null,PENDING=null,PIV=null,PRESIGN=0;
+const pnow=()=>performance.now()*(PO().scale||1),ptt=()=>P.frozen!=null?P.frozen:pnow(),prnd=()=>(PO().random||Math.random)();
+const pother=s=>s==='w'?'b':'w',pname=s=>s===P.me?P.myName:'Maia '+P.rating;
+function pengine(){const e=PO().engine;if(e)return Promise.resolve(e);if(window.MaiaEngine)return Promise.resolve(MaiaEngine);
+ return new Promise((ok,no)=>{const s=document.createElement('script');s.src='maia-engine.js';s.onload=()=>window.MaiaEngine?ok(MaiaEngine):no(new Error('no engine'));s.onerror=()=>no(new Error('no engine'));document.head.appendChild(s);});}
+const pfmt=ms=>{ms=Math.max(0,ms);if(ms<10000)return Math.floor(ms/1000)+'.'+Math.floor(ms%1000/100);const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const prunning=s=>!!P&&!P.over&&P.g.turn===s&&P.started[s];
+const prem=s=>P.times[s]-(prunning(s)?ptt()-P.turnAt:0);
+/* position key for repetition: placement, side, castling, and the en passant square only when a pawn can take there */
+function pkey(g){const f=g.fen().split(' '),ep=g.ep>=0&&g.moves().some(m=>m.piece==='P'&&m.to===g.ep)?f[3]:'-';return f[0]+' '+f[1]+' '+f[2]+' '+ep;}
+const mateless=(g,side)=>{const o=[];g.b.forEach((p,i)=>{if(p&&p.toUpperCase()!=='K'&&(p===p.toUpperCase())===(side==='w'))o.push([p.toUpperCase(),i]);});return o.length===0||(o.length===1&&'BN'.includes(o[0][0]));};
+function pinsufficient(g){const o=[];g.b.forEach((p,i)=>{if(p&&p.toUpperCase()!=='K')o.push([p.toUpperCase(),i]);});
+ if(!o.length)return true;if(o.length===1&&'BN'.includes(o[0][0]))return true;
+ return o.every(([p])=>p==='B')&&new Set(o.map(([,i])=>((i&7)+(i>>3))%2)).size===1;}
+function pstatus(){const g=P.g,ms=g.moves();
+ if(!ms.length)return g.inCheck()?{res:g.turn==='w'?'0-1':'1-0',term:'mate'}:{res:'1/2-1/2',term:'stalemate'};
+ if(pinsufficient(g))return {res:'1/2-1/2',term:'material'};
+ if(P.keys[pkey(g)]>=3)return {res:'1/2-1/2',term:'repetition'};
+ if(g.half>=100)return {res:'1/2-1/2',term:'fifty'};
+ return null;}
+const POPEN=[['e4 e5 Nf3 Nc6 Bb5','Ruy Lopez'],['e4 e5 Nf3 Nc6 Bc4','Italian Game'],['e4 e5 Nf3 Nc6 d4','Scotch Game'],['e4 e5 Nf3 Nf6',"Petrov's Defense"],['e4 e5 f4',"King's Gambit"],['e4 e5 Nc3','Vienna Game'],['e4 e5',"King's Pawn Game"],
+ ['e4 c5','Sicilian Defense'],['e4 e6','French Defense'],['e4 c6','Caro-Kann Defense'],['e4 d5','Scandinavian Defense'],['e4',"King's Pawn Opening"],['d4 d5 c4',"Queen's Gambit"],['d4 d5 Bf4','London System'],['d4 Nf6 Bf4','London System'],
+ ['d4 Nf6','Indian Defense'],['d4 d5',"Queen's Pawn Game"],['d4',"Queen's Pawn Opening"],['c4','English Opening'],['Nf3','Zukertort Opening']];
+function popening(sans){const s=sans.slice(0,12).map(x=>x.replace(/[+#]/g,'')).join(' ');let best=null;
+ for(const [k,n] of POPEN)if((s===k||s.startsWith(k+' '))&&(!best||k.length>best[0].length))best=[k,n];return best?best[1]:null;}
+const pdate=d=>d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+const pclk=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+function ppgn(res,term){const me=P.me==='w',d=new Date(),W=me?P.myName:'Maia '+P.rating,B=me?'Maia '+P.rating:P.myName;
+ const win=res==='1-0'?'w':res==='0-1'?'b':null,nm=s=>s===P.me?P.myName:'Maia '+P.rating;
+ const T={mate:`${win&&nm(win)} won by checkmate`,resign:`${win&&nm(win)} won by resignation`,time:`${win&&nm(win)} won on time`,stalemate:'Game drawn by stalemate',material:'Game drawn by insufficient material',
+  repetition:'Game drawn by repetition',fifty:'Game drawn by the fifty-move rule',timemat:'Game drawn: time ran out against insufficient material'}[term];
+ const q=s=>String(s).replace(/"/g,"'"),op=popening(P.sans);
+ const H=[['Event','Game vs Maia '+P.rating],['Site','Two Pictures'],['Date',pdate(d)],['StartTime',String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')],['Round','-'],
+  ['White',W],['Black',B],['Result',res],['TimeControl',P.tcPgn],['Termination',T],...(op?[['Opening',op]]:[]),...(P.startFen?[['SetUp','1'],['FEN',P.startFen]]:[])];
+ let mt='';P.sans.forEach((s,i)=>{mt+=(i%2?'':(i/2+1)+'. ')+s+` {[%clk ${pclk(P.clks[i])}]} `;});
+ return {headers:Object.fromEntries(H),text:H.map(([k,v])=>`[${k} "${q(v)}"]`).join('\n')+'\n\n'+mt+res+'\n'};}
+function pfinish(res,term){if(P.over)return;
+ if(prunning(P.g.turn))P.times[P.g.turn]=Math.max(0,P.times[P.g.turn]-(ptt()-P.turnAt));
+ P.over=true;P.sel=-1;P.pend=null;P.stuck=false;P.tok++;clearInterval(PIV);PIV=null;
+ const won=(res==='1-0')===(P.me==='w')&&res!=='1/2-1/2',lost=res!=='1/2-1/2'&&!won;
+ P.line={mate:won?'checkmate. you won.':'checkmate. maia won.',resign:'you resigned.',time:won?'maia ran out of time. you won.':'you lost on time.',stalemate:'draw by stalemate.',material:'draw by insufficient material.',
+  repetition:'draw by repetition.',fifty:'draw by the fifty-move rule.',timemat:'time ran out, but there is not enough material to mate. a draw.'}[term];
+ const pg=ppgn(res,term);P.pgn=pg.text;P.res=res;P.term=term;
+ try{const id=CoachEngine.gameId(pg.headers);
+  CoachEngine.createStore().save({game:{id,date:pg.headers.Date,time:pg.headers.StartTime,mySide:P.me==='w'?'white':'black',openingKeys:[]},tags:[]});
+  LABELS.put(id,`vs maia ${P.rating}, ${pg.headers.Date}`);P.id=id;store.set('tp-play-last',P.pgn);}catch(e){}
+ prender();}
+function pflag(s){if(!P||P.over)return;const opp=pother(s);P.times[s]=0;
+ if(mateless(P.g,opp)){pfinish('1/2-1/2','timemat');return;}
+ pfinish(s==='w'?'0-1':'1-0','time');}
+function ptick(){if(!P||P.over)return;if(!P.stuck)for(const s of ['w','b'])if(prunning(s)&&prem(s)<=0){pflag(s);return;}pclocks();}
+function pclocks(){if(!P)return;const m=P.me,o=pother(m);
+ $('vs-ck-m').textContent=pfmt(prem(m));$('vs-ck-o').textContent=pfmt(prem(o));
+ $('vs-ck-m').classList.toggle('on',prunning(m));$('vs-ck-o').classList.toggle('on',prunning(o));}
+function pmove(m){if(!P||P.over)return;const side=P.g.turn,t=ptt();
+ if(P.started[side]&&P.times[side]-(t-P.turnAt)<=0){pflag(side);return;}
+ if(P.started[side])P.times[side]=P.times[side]-(t-P.turnAt)+P.inc;else P.started[side]=true;
+ P.fens.push(P.g.fen());
+ const mv=P.g.move({from:m.from,to:m.to,promo:m.promo});if(!mv)return;
+ P.sans.push(mv.san);P.clks.push(P.times[side]);P.last=[mv.from,mv.to];P.turnAt=t;P.sel=-1;P.pend=null;PRESIGN=0;
+ const k=pkey(P.g);P.keys[k]=(P.keys[k]||0)+1;
+ const st=pstatus();if(st){pfinish(st.res,st.term);return;}
+ prender();if(P.g.turn!==P.me)maiaTurn();}
+/* Maia's move: sampled from its own distribution, always given the earlier positions (so en passant and repetition are encoded
+   right), then a short human-like pause: 0.3-1.5 s, shorter as its clock runs low. A failure pauses both clocks and offers another rating. */
+function pdelay(){const o=PO().delay;if(o)return o[0]+prnd()*(o[1]-o[0]);const c=prem(pother(P.me)),hi=c<30000?300+1200*Math.max(0,c)/30000:1500;return 300+prnd()*(hi-300);}
+async function maiaTurn(){const tok=P.tok,fen=P.g.fen(),t0=performance.now();let u=null;
+ try{const e=await pengine();u=await e.move(fen,{temperature:1,history:P.fens.slice(-7),random:PO().random});}catch(e){u=null;window.__playErr=String(e&&e.message||e);}
+ if(!P||P.tok!==tok||P.over)return;
+ const m=u&&P.g.moves().find(x=>MiniChess.name(x.from)+MiniChess.name(x.to)+(x.promo?x.promo.toLowerCase():'')===u);
+ if(!m){window.__playErr='no legal move for '+u;pstuck();return;}
+ const w=pdelay()-(performance.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));
+ if(!P||P.tok!==tok||P.over||P.stuck)return;pmove(m);}
+function pstuck(){P.stuck=true;P.frozen=pnow();$('vs-rate2').value=String(P.rating);$('vs-stuckmsg').textContent='maia stopped answering. both clocks are paused. pick a rating to carry on.';prender();}
+async function presume(){const r=+$('vs-rate2').value,b=$('vs-go2');b.disabled=true;$('vs-stuckmsg').textContent='loading maia '+r+'…';
+ try{await (await pengine()).load(r);}catch(e){b.disabled=false;$('vs-stuckmsg').textContent=`maia ${r} is not available here right now. pick another rating.`;return;}
+ b.disabled=false;P.rating=r;P.stuck=false;P.turnAt+=pnow()-P.frozen;P.frozen=null;prender();if(P.g.turn!==P.me)maiaTurn();}
+async function pstart(){const s=PS.get(),b=$('vs-start'),msg=$('vs-msg');b.disabled=true;msg.textContent='loading maia '+s.r+'…';
+ try{await (await pengine()).load(s.r);}catch(e){b.disabled=false;msg.textContent=`maia ${s.r} is not available right now. it may not be downloaded yet and you may be offline. pick another rating.`;return;}
+ b.disabled=false;msg.textContent='';
+ const me=s.c==='r'?(prnd()<.5?'w':'b'):s.c,[base,inc]=PTC[s.t],g=new G(PO().fen||undefined);
+ clearInterval(PIV);if(P)P.tok++;
+ P={me,startFen:PO().fen||'',rating:s.r,myName:NAMES.get()[0]||'me',base:base*1000,inc:inc*1000,tcPgn:inc?`${base}+${inc}`:`${base}+0`,g,fens:[],sans:[],clks:[],keys:{},times:{w:base*1000,b:base*1000},started:{w:false,b:false},
+  turnAt:pnow(),frozen:null,over:false,tok:(P?P.tok:0)+1,sel:-1,last:null,pend:null,stuck:false,line:'',res:null};
+ P.keys[pkey(g)]=1;PIV=setInterval(ptick,100);prender();if(me==='b')maiaTurn();}
+function pabort(){if(!P||P.over||P.sans.length>=2)return;P.tok++;clearInterval(PIV);PIV=null;P=null;playOpen();}
+function presign(){if(!P||P.over)return;if(!PRESIGN||Date.now()-PRESIGN>3500){PRESIGN=Date.now();prender();setTimeout(()=>{if(PRESIGN&&Date.now()-PRESIGN>=3500){PRESIGN=0;prender();}},3600);return;}
+ PRESIGN=0;pfinish(P.me==='w'?'0-1':'1-0','resign');}
+function prender(){if(!P)return;$('vs-setup').hidden=true;$('vs-game').hidden=false;const o=P.over,mine=!o&&!P.stuck&&P.g.turn===P.me;
+ draw($('vs-b'),P.g,{flip:P.me==='b',last:P.last,sel:P.sel,tg:mine&&P.sel>=0?P.g.moves().filter(m=>m.from===P.sel).map(m=>m.to):[]});
+ $('vs-on').textContent='maia '+P.rating;$('vs-me').textContent=P.myName.toLowerCase();
+ $('vs-say').textContent=o?P.line:P.stuck?'paused.':P.pend?'choose a piece.':mine?(P.g.inCheck()?'check. your move.':'your move.'):(P.g.inCheck()?'check. maia is thinking…':'maia is thinking…');
+ const pr=$('vs-promo');pr.hidden=!P.pend;
+ if(P.pend){const c=P.me==='w'?'w':'b';pr.innerHTML=['Q','R','B','N'].map(k=>`<button data-k="${k}" aria-label="${{Q:'queen',R:'rook',B:'bishop',N:'knight'}[k]}"><svg class="pc" viewBox="0 0 45 45"><use href="#p-${c}${k}"/></svg></button>`).join('');}
+ $('vs-stuck').hidden=!P.stuck||o;$('vs-ctl').hidden=o;$('vs-abort').hidden=P.sans.length>=2;
+ $('vs-resign').textContent=PRESIGN?'tap again to resign':'resign';
+ $('vs-end').hidden=!o;$('vs-endnote').textContent=o?`vs maia ${P.rating} · saved with your games`:'';
+ pclocks();}
+$('vs-b').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b||!P||P.over||P.stuck||P.g.turn!==P.me)return;
+ const i=+b.dataset.i,g=P.g,p=g.b[i],mine=!!p&&(p===p.toUpperCase())===(P.me==='w');P.pend=null;
+ if(P.sel>=0&&i!==P.sel){const ms=g.moves().filter(x=>x.from===P.sel&&x.to===i);
+  if(ms.length){if(ms[0].promo){P.pend={from:P.sel,to:i};prender();return;}pmove(ms[0]);return;}}
+ P.sel=mine&&i!==P.sel?i:-1;prender();});
+$('vs-promo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!P||!P.pend)return;
+ const m=P.g.moves().find(x=>x.from===P.pend.from&&x.to===P.pend.to&&x.promo===b.dataset.k);if(m)pmove(m);});
+$('vs-start').onclick=pstart;$('vs-abort').onclick=pabort;$('vs-resign').onclick=presign;$('vs-go2').onclick=presume;
+$('vs-again').onclick=()=>{P=null;playOpen();};
+$('vs-review').onclick=()=>{if(!P||!P.pgn)return;PENDING={text:P.pgn,play:{rating:P.rating,side:P.me==='w'?'white':'black'}};$('rv-text').value=P.pgn;if(location.hash==='#review')route();else location.hash='#review';};
+for(const [id,key,attr] of [['vs-col','c','v'],['vs-tc','t','v']])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=PS.get();s[key]=b.dataset[attr];PS.set(s);psetup();});
+$('vs-rate').addEventListener('change',()=>{const s=PS.get();s.r=+$('vs-rate').value;PS.set(s);$('vs-msg').textContent='';});
+function psetup(){const s=PS.get();
+ for(const [id,key] of [['vs-col','c'],['vs-tc','t']])$(id).querySelectorAll('button').forEach(b=>{const on=b.dataset.v===s[key];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+ $('vs-rate').value=String(s.r);}
+function playOpen(){if(!$('vs-rate').options.length){const o=PRATES.map(r=>`<option value="${r}">${r}</option>`).join('');$('vs-rate').innerHTML=o;$('vs-rate2').innerHTML=o;}
+ psetup();$('vs-setup').hidden=!!P;$('vs-game').hidden=!P;if(P)prender();else $('vs-msg').textContent='';}
+/* the coach's one-line summary of a game against Maia: the result, the single biggest turning point, at most one soft habit */
+function playLine(rep,play){const g=rep.game,w=resWords(g.result,play.side),tps=rep.turningPoints||[];
+ const out=[say('play-'+(w==='won'?'won':w==='lost'?'lost':'drew'),{side:play.side,rating:play.rating})];
+ if(tps.length){let bi=0;tps.forEach((t,i)=>{if(t.loss>tps[bi].loss)bi=i;});const tp=tps[bi];
+  out.push(say('play-turn',{moveNo:tp.moveNo,played:tp.san}),say(habitKey(tp,tps[bi-1])));}
+ else out.push(say('play-no-turn'));
+ return out.filter(Boolean).join(' ');}
 /* routing: home (the triad), study, play, library (+ its group pages), settings, progress, games, plus the views
    those open (lessons, plans, drills, play-outs, the opening map, which picture?). One tap home from anywhere:
    the ensō, top left. */
@@ -880,8 +1041,8 @@ function route(){const h=(location.hash||'#home').slice(1);document.querySelecto
  else if(h==='map'){on('v-map');stop();mapList();}
  else if(/^map-\d+$/.test(h)){on('v-mapd');stop();mapDetail(+h.slice(4));}
  else if(h==='study'||h.startsWith('study-')){on('v-study');stop();study();}
- else if(h==='review'){on('v-review');stop();reviewOpen();}
- else if(h==='play'){on('v-soon');stop();}
+ else if(h==='review'){on('v-review');stop();reviewOpen();if(PENDING){const x=PENDING;PENDING=null;rvRun(x.text,x);}}
+ else if(h==='play'){on('v-vs');stop();playOpen();}
  else if(h==='library'){on('v-library');stop();library();}
  else if(h.startsWith('library-')){const k=h.slice(8);if(!(k==='qp'||IMB[k])){location.hash='#library';return;}on('v-libraryd');stop();libraryDetail(k);}
  else if(h==='settings'){on('v-settings');stop();bcRender();}
