@@ -1,13 +1,15 @@
 // Maia spike (src/maia-engine.js): Maia 1900 runs in the installed app with onnxruntime-web (wasm), every move it returns
 // is legal (50 positions: start, openings, middlegames, endgames, both colours, castling, en passant, promotions), the
 // start position gets plausible first moves, per-move time at normal and 4x throttled CPU, only the chosen model is
-// fetched, and after one visit it loads and plays offline from the service worker's cache (a model never used online).
+// fetched, and the service worker precaches only the runtime and the 1900 model; another rating's model is cached the first time it is selected,
+// and then loads and plays offline (a rating never selected online is not available offline).
 // Serves dist/app like testpwa.js. Run from the project root after node scripts/build.js.
 const http = require('http'), fs = require('fs'), path = require('path'), puppeteer = require('puppeteer');
 const { Game, name, sq } = require('../src/chess.js');
 const root = path.resolve('dist/app'), T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.txt': 'text/plain', '.md': 'text/plain' };
 const sl = ms => new Promise(r => setTimeout(r, ms));
-const srv = http.createServer((q, s) => { let u = decodeURIComponent(q.url.split('?')[0]); if (!u.startsWith('/two-pictures/')) { s.writeHead(404); return s.end(); }
+let down = false; // "offline": the server drops every connection (page.setOfflineMode alone does not stop the service worker's own fetches)
+const srv = http.createServer((q, s) => { if (down) return q.socket.destroy(); let u = decodeURIComponent(q.url.split('?')[0]); if (!u.startsWith('/two-pictures/')) { s.writeHead(404); return s.end(); }
   const f = path.join(root, u.slice(14) || 'index.html'); if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); }
   s.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); });
 
@@ -43,8 +45,10 @@ srv.listen(0, async () => {
   await p.goto(base); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await sl(300);
   if (!(await p.evaluate(() => !!navigator.serviceWorker.controller))) errs.push('service worker did not take over');
   const cached = await p.evaluate(async () => { const ks = await caches.keys(), c = await caches.open(ks.find(k => k.startsWith('two-pictures-'))); return (await c.keys()).map(r => new URL(r.url).pathname.replace(/^.*\/two-pictures\//, '')); });
-  for (const f of ['maia-engine.js', 'ort/ort.wasm.min.js', 'ort/ort-wasm-simd-threaded.mjs', 'ort/ort-wasm-simd-threaded.wasm', ...[1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900].map(r => `models/maia-${r}.onnx`)])
+  for (const f of ['maia-engine.js', 'ort/ort.wasm.min.js', 'ort/ort-wasm-simd-threaded.mjs', 'ort/ort-wasm-simd-threaded.wasm', 'models/maia-1900.onnx'])
     if (!cached.includes(f)) errs.push('not precached: ' + f);
+  const extra = cached.filter(f => /^models\/maia-\d+\.onnx$/.test(f) && f !== 'models/maia-1900.onnx');
+  if (extra.length) errs.push('other models precached: ' + extra.join(', '));
 
   // load 1900: only that model is fetched
   await p.addScriptTag({ url: base + 'maia-engine.js' });
@@ -59,9 +63,9 @@ srv.listen(0, async () => {
   // 50 positions: the fixed ones, then middlegames from Maia playing itself
   const fens = FIXED.slice(), moveOk = (fen, u) => new Game(fen).moves().some(m => name(m.from) + name(m.to) + (m.promo ? m.promo.toLowerCase() : '') === u);
   for (let game = 0; fens.length < 50; game++) {
-    const g = new Game(); for (let ply = 0; ply < 40 && fens.length < 50; ply++) {
+    const g = new Game(), hist = []; for (let ply = 0; ply < 40 && fens.length < 50; ply++) {
       const fen = g.fen(); if (ply >= 12 && ply % 2 === game % 2) fens.push(fen);
-      const u = await p.evaluate(f => MaiaEngine.move(f, { temperature: 1 }), fen); if (!u) break;
+      const u = await p.evaluate((f, h) => MaiaEngine.move(f, { temperature: 1, history: h }), fen, hist.slice(-7)); if (!u) break; hist.push(fen);
       if (!moveOk(fen, u)) { errs.push('illegal in self-play ' + fen + ' ' + u); break; }
       g.move({ from: sq(u.slice(0, 2)), to: sq(u.slice(2, 4)), promo: u[4] && u[4].toUpperCase() });
     }
@@ -99,13 +103,20 @@ srv.listen(0, async () => {
   await p.emulateCPUThrottling(1);
   rep.push(`4x throttled CPU, 20 moves: per move ${st(slow)}`);
 
-  // offline: reload with no network, load a rating that was never loaded online, play
-  await p.setOfflineMode(true); await p.reload(); await sl(300);
+  // another rating is cached the first time it is selected: load 1100 once online, then go offline, reload, and it still works;
+  // 1300 was never selected, so it is not there offline (the engine says so with an error, it does not hang)
+  await p.evaluate(async f => { await MaiaEngine.load(1100); await MaiaEngine.move(f); }, fens[0]);
+  await sl(500);
+  down = true; await p.setOfflineMode(true); await p.reload(); await sl(300);
   await p.addScriptTag({ url: base + 'maia-engine.js' });
   const off = await p.evaluate(async fs => { await MaiaEngine.load(1100); const o = []; for (const f of fs) o.push(await MaiaEngine.move(f)); return { o, r: MaiaEngine.rating }; }, fens.slice(0, 10)).catch(e => ({ err: e.message }));
   if (off.err) errs.push('offline: ' + off.err);
-  else { off.o.forEach((u, i) => { if (!moveOk(fens[i], u)) errs.push('offline illegal ' + fens[i] + ' ' + u); }); if (off.r !== 1100) errs.push('offline rating ' + off.r); rep.push('offline: Maia 1100 loaded from the cache, 10/10 moves legal'); }
-  await p.setOfflineMode(false);
+  else { off.o.forEach((u, i) => { if (!moveOk(fens[i], u)) errs.push('offline illegal ' + fens[i] + ' ' + u); }); if (off.r !== 1100) errs.push('offline rating ' + off.r); rep.push('offline: Maia 1100 (selected once online) loaded from the cache, 10/10 moves legal'); }
+  const never = await p.evaluate(async () => { try { await MaiaEngine.load(1300); return 'loaded'; } catch (e) { return 'error'; } });
+  if (never !== 'error') errs.push('offline: 1300 was never selected online but ' + never);
+  else rep.push('offline: Maia 1300 (never selected) fails with an error, as designed');
+  if (await p.evaluate(() => MaiaEngine.rating) !== 1100) errs.push('a failed load changed the loaded rating');
+  down = false; await p.setOfflineMode(false);
 
   console.log(rep.join('\n')); console.log(errs.join('\n') || 'no errors (Maia: legal moves, plausible openings, offline)');
   await b.close(); srv.close(); if (errs.length) process.exitCode = 1;

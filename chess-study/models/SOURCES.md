@@ -1,8 +1,12 @@
 # Maia models and the ONNX runtime: sources and licences
 
 Vendored for `src/maia-engine.js` (spike: Maia plays offline in the app). Nothing is loaded from a CDN at runtime.
-`scripts/build.js` copies these files to `dist/app/models/` and `dist/app/ort/`, and the service worker precaches them all;
-the engine fetches only the model for the rating asked for.
+`scripts/build.js` copies these files to `dist/app/models/` and `dist/app/ort/`. The service worker precaches the runtime and the
+1900 model only; each other rating's model is fetched and cached the first time it is selected (cache `tp-maia-models`, kept across
+app updates), so it plays offline afterwards. The engine fetches only the model for the rating asked for.
+
+> **Note: the onnxruntime `LICENSE` and `ThirdPartyNotices.txt` files are still to be added** to `vendor/onnxruntime-web/` (and shipped
+> with the app's licences). See the To do under Runtime below.
 
 ## Models (`models/`): GPL-3.0-or-later
 
