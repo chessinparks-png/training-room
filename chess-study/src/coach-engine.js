@@ -31,6 +31,7 @@
   const STORE_KEY = 'forcing-coach-v1';
   const TAGS = ['loose-piece', 'line-up', 'collinear', 'switchback', 'missed-forcing-move', 'allowed-tactic',
     'ahead-and-drifted', 'worse-and-collapsed', 'oversight-chain', 'time-trouble'];
+  const NEUTRAL = 'better-move-existed';   // used when no tag above is proven; carries no evidence and is not a habit
   const VAL = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 100 };
 
   const winPct = (cp) => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
@@ -250,14 +251,24 @@
         if (!best || !prev || best.from !== prev.to || best.to !== prev.from || best.piece !== prev.piece) return false;
         return best.san !== move.san ? { best: best.san } : false; },
       'missed-forcing-move': () => (ctx.rec.forcing && !ctx.playedForcing) ? { best: ctx.rec.san, kind: ctx.rec.forcing } : false,
-      'allowed-tactic': () => (reply && (reply.cap || /[+#]$/.test(reply.san))) ? { reply: reply.san } : false,
+      // allowed-tactic: the engine's line after my move shows them winning material (net loss for me within 3 plies: their reply,
+      // my answer, their follow-up) or a forced mate. A plain trade or recapture nets 0 and does not count.
+      'allowed-tactic': () => { const pv = played.pv || [];
+        if (played.mate != null && played.mate < 0) return { reply: reply ? reply.san : null, kind: 'mate' };
+        if (!reply) return false;
+        const g3 = new Game(after.fen()), mat = (g) => { let n = 0; for (const p of g.b) if (p && p.toUpperCase() !== 'K') n += (isWhite(p) === meW ? 1 : -1) * VAL[p.toUpperCase()]; return n; };
+        const before = mat(g3), sans = []; let ended = false;
+        for (let i = 1; i <= 3 && pv[i]; i++) { const m = findUci(g3, pv[i]); if (!m) return false; g3.move(m); sans.push(m.san); if (m.san.endsWith('#')) { ended = true; break; } }
+        if (ended) return /#$/.test(sans[sans.length - 1]) && sans.length % 2 === 1 ? { reply: reply.san, kind: 'mate', line: sans } : false;
+        if (sans.length < 3) return false;                  // the line stops early: not confirmed
+        const lost = before - mat(g3); return lost >= 1 ? { reply: reply.san, kind: 'material', lost, line: sans } : false; },
       'ahead-and-drifted': () => ctx.bestWin >= o.aheadWin && t.playedWin < ctx.bestWin ? { before: r1(ctx.bestWin), after: r1(t.playedWin) } : false,
       'worse-and-collapsed': () => ctx.bestWin <= o.worseWin ? { before: r1(ctx.bestWin), after: r1(t.playedWin) } : false,
       'oversight-chain': () => ctx.chainPrev ? { previous: ctx.chainPrev } : false,
       'time-trouble': () => ctx.clockLeft != null && ctx.base && (ctx.clockLeft < o.timeTroubleSec || ctx.clockLeft < ctx.base * o.timeTroubleFrac) ? { clock: ctx.clockLeft } : false,
     };
     for (const tag of TAGS) { const ev = checks[tag](); if (ev) return { tag, evidence: ev }; }
-    return { tag: null, evidence: null };
+    return { tag: NEUTRAL, evidence: null };
   }
 
   async function analyzeGame(pgn, opt) {
@@ -371,7 +382,7 @@
   // Habit: a tag in 3+ of my last 10 games (a tag counts once per game).
   function habits(games, o) { o = Object.assign({}, DEFAULTS, o || {});
     const last = ordered(games).slice(-o.habitWindow), n = {};
-    for (const g of last) for (const t of distinct(g)) n[t] = (n[t] || 0) + 1;
+    for (const g of last) for (const t of distinct(g)) if (t !== NEUTRAL) n[t] = (n[t] || 0) + 1;   // the neutral tag is never a habit
     return Object.entries(n).filter(([, c]) => c >= o.habitMin).sort((a, b) => b[1] - a[1]).map(([tag, count]) => ({ tag, count, games: last.length })); }
   // Progress: per batch of 10 games (date order), how many games had each tag. No points, streaks or badges.
   function progress(games, o) { o = Object.assign({}, DEFAULTS, o || {}); const out = []; games = ordered(games);
@@ -391,7 +402,7 @@
     return out;
   }
 
-  const api = { DEFAULTS, TAGS, STORE_KEY, winPct, splitPgn, parsePgn, findSide, openingName, forcingKind, createEngine,
+  const api = { DEFAULTS, TAGS, NEUTRAL, STORE_KEY, winPct, splitPgn, parsePgn, findSide, openingName, forcingKind, createEngine,
     browserWorkerFactory, analyzeGame, reviewPgn, createStore, habits, progress };
   if (typeof module !== 'undefined') module.exports = api; else root.CoachEngine = api;
 })(this);

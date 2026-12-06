@@ -136,6 +136,24 @@ const loss = (P, i, L, best) => ({ [P[i].key]: { [P[i].uci]: cpFor(50 - L), ...(
   ok(r.turningPoints[0] && r.turningPoints[0].tag === 'line-up' && r.turningPoints[0].evidence.line.join() === 'b4,c3,e1', 'line-up: ...Bb4 pins Nc3 to Ke1 ' + JSON.stringify(r.turningPoints[0] && [r.turningPoints[0].tag, r.turningPoints[0].evidence]));
   ok(await p.evaluate(() => CoachEngine.TAGS.includes('line-up') && CoachEngine.TAGS.includes('collinear')), 'both tags exist');
 
+  // 5c. allowed-tactic is proven only by the engine's line: their reply wins material (net loss for me within 3 plies) or mates. A trade is not a tactic.
+  const AT_MOVES = '1. e4 e5 2. Nf3 Nc6 3. Bc4 *', AT = plies(AT_MOVES), at3 = idx(AT, 3, true);
+  const atRun = (line) => run(pgn('ayanabear', 'x', AT_MOVES), {}, { [AT[at3].key]: { [AT[at3].uci]: [cpFor(20), line] } });
+  r = await atRun('c6d4 c2c3 d4f3');
+  ok(r.turningPoints[0] && r.turningPoints[0].tag === 'allowed-tactic' && r.turningPoints[0].evidence.kind === 'material' && r.turningPoints[0].evidence.lost === 3, 'allowed-tactic: a piece lost within 3 plies ' + JSON.stringify(r.turningPoints[0] && [r.turningPoints[0].tag, r.turningPoints[0].evidence]));
+  r = await atRun('c6d4 f3d4 e5d4');
+  ok(r.turningPoints[0] && r.turningPoints[0].tag === 'better-move-existed' && r.turningPoints[0].evidence === null, 'a plain trade is not allowed-tactic: neutral tag, no evidence ' + JSON.stringify(r.turningPoints[0] && [r.turningPoints[0].tag, r.turningPoints[0].evidence]));
+  r = await atRun('c6d4');
+  ok(r.turningPoints[0] && r.turningPoints[0].tag === 'better-move-existed', 'a line that stops early is not confirmed: neutral tag');
+  r = await atRun('f8c5 d2d3 c5f2');   // their reply, a quiet move, then a pawn is taken with check: material
+  ok(r.turningPoints[0] && r.turningPoints[0].tag === 'allowed-tactic', 'a pawn won within 3 plies counts ' + JSON.stringify(r.turningPoints[0] && r.turningPoints[0].tag));
+  const MT_FEN = '3r2k1/5ppp/8/8/8/8/R4PPP/6K1 w - - 0 30', MT_KEY = MT_FEN.split(' ').slice(0, 4).join(' ');   // 30. Ra3? Rd1#
+  r = await run(`[White "ayanabear"]\n[Black "x"]\n[SetUp "1"]\n[FEN "${MT_FEN}"]\n\n30. Ra3 *`, {}, { [MT_KEY]: { a2a3: [cpFor(20), 'd8d1'], a2a1: cpFor(60) } });
+  ok(r.turningPoints[0] && r.turningPoints[0].tag === 'allowed-tactic' && r.turningPoints[0].evidence.kind === 'mate', 'allowed-tactic: forced mate in their line ' + JSON.stringify(r.turningPoints[0] && [r.turningPoints[0].tag, r.turningPoints[0].evidence]) + JSON.stringify(r.error));
+  const neu = await p.evaluate(() => { const st = CoachEngine.createStore(); const mk = (i) => ({ game: { id: 'n' + i, date: '2026.12.0' + i, mySide: 'white', openingKeys: [] }, tags: ['better-move-existed'] });
+    for (let i = 1; i <= 4; i++) st.save(mk(i)); return { habits: st.habits(), neutral: CoachEngine.NEUTRAL, counts: st.progress()[0].counts }; });
+  ok(neu.neutral === 'better-move-existed' && neu.habits.length === 0 && neu.counts['better-move-existed'] === 4, 'neutral tag: counted per batch, never a habit ' + JSON.stringify(neu));
+
   // 6. timeout survival: one position never answers; the review goes on and uses depths 1-3 from it, the rest at full depth
   const w15 = idx(W, 15, true);
   r = await p.evaluate(async (pg, hk, s) => { SCRIPT = s; HANG = { [hk]: 1 }; const engine = CoachEngine.createEngine(() => new FakeWorker(), { stopGraceMs: 50 });
