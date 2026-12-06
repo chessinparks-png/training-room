@@ -2,15 +2,15 @@
 // 20 drills (hold 7, slip 9, push 4), 21 play-outs (close 8, hold 7, after 6).
 const CONV_IDEAS = {
  "hold": {
-  "name": "Hold it",
+  "name": "hold it",
   "mantra": "Active rook, king to the right side, trade pawns not pieces."
  },
  "slip": {
-  "name": "Spot the slip",
+  "name": "spot the slip",
   "mantra": "Before you move: what did their last move change?"
  },
  "push": {
-  "name": "Push or hold?",
+  "name": "push or hold?",
   "mantra": "Push when it gains something now. Otherwise improve and wait."
  }
 };
@@ -650,7 +650,7 @@ const CONV = [
   "wrong": "gxf5 Rfxf5 Rxf5 Rxf5. A pair of rooks comes off and their rook gets active. Stockfish: about level.",
   "hint": "Which of their pawns can your rook attack?",
   "ask": {
-   "q": "Push or hold?",
+   "q": "push or hold?",
    "opts": [
     "Push",
     "Hold"
@@ -689,7 +689,7 @@ const CONV = [
   "wrong": "Re1 Kd5 Bb2 Rg2. Too slow: their king and rook get active first. Stockfish: a little better.",
   "hint": "What stands between your bishop and g7?",
   "ask": {
-   "q": "Push or hold?",
+   "q": "push or hold?",
    "opts": [
     "Push",
     "Hold"
@@ -728,7 +728,7 @@ const CONV = [
   "wrong": "a3 Kd5 Rc7 Kd6. Their king comes over toward your g-pawn. Stockfish: about level.",
   "hint": "What keeps your g-pawn from queening?",
   "ask": {
-   "q": "Push or hold?",
+   "q": "push or hold?",
    "opts": [
     "Push",
     "Hold"
@@ -769,7 +769,7 @@ const CONV = [
   "wrong": "Ra8 h2 Ra1 g3. One tempo late: the pawns are too far. Stockfish: a little worse.",
   "hint": "Count how fast their pawns are.",
   "ask": {
-   "q": "Push or hold?",
+   "q": "push or hold?",
    "opts": [
     "Push",
     "Hold"
@@ -1333,10 +1333,10 @@ const CONV_PLAYS = [
   "result": "L"
  }
 ];
-const CONV_GROUPS = [{"name":"Hold it","sub":"Worse: the draw is the goal.","links":[["po-hold","Play-outs ({n})"],["cv-hold","Drills ({n})"]]},{"name":"Spot the slip","sub":"Slightly better or level.","links":[["cv-slip","Did something change? ({n})"],["cv-push","Push or hold? ({n})"]]},{"name":"Close it","sub":"+1.5 and up: win it.","links":[["po-close","Play-outs ({n})"]]},{"name":"After the trade","sub":"Minor-piece endings once the rooks are off.","links":[["po-after","Play-outs ({n})"],["rm-trade","Trade or keep? ({n})"]]}];
+const CONV_GROUPS = [{"name":"hold it","sub":"Worse: the draw is the goal.","links":[["po-hold","Play-outs ({n})"],["cv-hold","Drills ({n})"]]},{"name":"spot the slip","sub":"Slightly better or level.","links":[["cv-slip","Did something change? ({n})"],["cv-push","Push or hold? ({n})"]]},{"name":"Close it","sub":"+1.5 and up: win it.","links":[["po-close","Play-outs ({n})"]]},{"name":"After the trade","sub":"Minor-piece endings once the rooks are off.","links":[["po-after","Play-outs ({n})"],["rm-trade","Trade or keep? ({n})"]]}];
 const CONV_LEARN = {
  "hold": {
-  "name": "Hold it",
+  "name": "hold it",
   "mantra": "Active rook, king to the right side, trade pawns not pieces.",
   "look": "From a worse ending (−0.4 to −3) you scored 12–5–58 in 75 games. Here the draw is the goal.",
   "steps": [
@@ -1350,7 +1350,7 @@ const CONV_LEARN = {
   ]
  },
  "slip": {
-  "name": "Spot the slip",
+  "name": "spot the slip",
   "mantra": "Before you move: what did their last move change?",
   "look": "Tactical slips decided 53 of your slipped endings, more than any other kind (technical 28, late rushing 15, overpressing 4).",
   "steps": [

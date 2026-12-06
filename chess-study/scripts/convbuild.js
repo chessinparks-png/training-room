@@ -36,7 +36,7 @@ for (const [k, t] of Object.entries(T.PUSH)) { const c = C.pushes.find(p => id(p
   const side = c.answer === 'push' ? c.pushAccept : c.holdAccept, other = c.answer === 'push' ? c.holdAccept : c.pushAccept;
   if (other.length) throw new Error(k + ': both a push and a quiet move are accepted, so the question has no clean answer');
   if (!new RegExp('^' + (c.answer === 'push' ? 'Push' : 'Hold') + '\\.').test(t.note)) throw new Error(k + ': the note must start with the answer');
-  add(k, c, t, 'push', { accept: side, ask: { q: 'Push or hold?', opts: ['Push', 'Hold'], right: c.answer === 'push' ? 0 : 1, note: t.note } }); }
+  add(k, c, t, 'push', { accept: side, ask: { q: 'push or hold?', opts: ['Push', 'Hold'], right: c.answer === 'push' ? 0 : 1, note: t.note } }); }
 const order = Object.keys(T.IDEAS); drills.sort((a, b) => order.indexOf(a.idea) - order.indexOf(b.idea)); drills.forEach((x, i) => x.id = 'c' + i);
 const plays = [];
 for (const [grp, P] of Object.entries(T.PLAYS)) for (const [k, pic] of Object.entries(P)) { const c = C.plays.find(p => p.group === grp && id(p) === k);
