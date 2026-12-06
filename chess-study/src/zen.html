@@ -941,6 +941,7 @@ function ppgn(res,term){const me=P.me==='w',d=new Date(),W=me?P.myName:'Maia '+P
  let mt='';P.sans.forEach((s,i)=>{mt+=(i%2?'':(i/2+1)+'. ')+s+` {[%clk ${pclk(P.clks[i])}]} `;});
  return {headers:Object.fromEntries(H),text:H.map(([k,v])=>`[${k} "${q(v)}"]`).join('\n')+'\n\n'+mt+res+'\n'};}
 function pfinish(res,term){if(P.over)return;
+ if(prunning(P.g.turn))P.times[P.g.turn]=Math.max(0,P.times[P.g.turn]-(ptt()-P.turnAt));
  P.over=true;P.sel=-1;P.pend=null;P.stuck=false;P.tok++;clearInterval(PIV);PIV=null;
  const won=(res==='1-0')===(P.me==='w')&&res!=='1/2-1/2',lost=res!=='1/2-1/2'&&!won;
  P.line={mate:won?'checkmate. you won.':'checkmate. maia won.',resign:'you resigned.',time:won?'maia ran out of time. you won.':'you lost on time.',stalemate:'draw by stalemate.',material:'draw by insufficient material.',
@@ -950,7 +951,7 @@ function pfinish(res,term){if(P.over)return;
   CoachEngine.createStore().save({game:{id,date:pg.headers.Date,time:pg.headers.StartTime,mySide:P.me==='w'?'white':'black',openingKeys:[]},tags:[]});
   LABELS.put(id,`vs maia ${P.rating}, ${pg.headers.Date}`);P.id=id;store.set('tp-play-last',P.pgn);}catch(e){}
  prender();}
-function pflag(s){if(!P||P.over)return;const opp=pother(s);
+function pflag(s){if(!P||P.over)return;const opp=pother(s);P.times[s]=0;
  if(mateless(P.g,opp)){pfinish('1/2-1/2','timemat');return;}
  pfinish(s==='w'?'0-1':'1-0','time');}
 function ptick(){if(!P||P.over)return;if(!P.stuck)for(const s of ['w','b'])if(prunning(s)&&prem(s)<=0){pflag(s);return;}pclocks();}
@@ -970,10 +971,10 @@ function pmove(m){if(!P||P.over)return;const side=P.g.turn,t=ptt();
    right), then a short human-like pause: 0.3-1.5 s, shorter as its clock runs low. A failure pauses both clocks and offers another rating. */
 function pdelay(){const o=PO().delay;if(o)return o[0]+prnd()*(o[1]-o[0]);const c=prem(pother(P.me)),hi=c<30000?300+1200*Math.max(0,c)/30000:1500;return 300+prnd()*(hi-300);}
 async function maiaTurn(){const tok=P.tok,fen=P.g.fen(),t0=performance.now();let u=null;
- try{const e=await pengine();u=await e.move(fen,{temperature:1,history:P.fens.slice(-7),random:PO().random});}catch(e){u=null;}
+ try{const e=await pengine();u=await e.move(fen,{temperature:1,history:P.fens.slice(-7),random:PO().random});}catch(e){u=null;window.__playErr=String(e&&e.message||e);}
  if(!P||P.tok!==tok||P.over)return;
  const m=u&&P.g.moves().find(x=>MiniChess.name(x.from)+MiniChess.name(x.to)+(x.promo?x.promo.toLowerCase():'')===u);
- if(!m){pstuck();return;}
+ if(!m){window.__playErr='no legal move for '+u;pstuck();return;}
  const w=pdelay()-(performance.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));
  if(!P||P.tok!==tok||P.over||P.stuck)return;pmove(m);}
 function pstuck(){P.stuck=true;P.frozen=pnow();$('vs-rate2').value=String(P.rating);$('vs-stuckmsg').textContent='maia stopped answering. both clocks are paused. pick a rating to carry on.';prender();}
@@ -1040,7 +1041,7 @@ function route(){const h=(location.hash||'#home').slice(1);document.querySelecto
  else if(h==='map'){on('v-map');stop();mapList();}
  else if(/^map-\d+$/.test(h)){on('v-mapd');stop();mapDetail(+h.slice(4));}
  else if(h==='study'||h.startsWith('study-')){on('v-study');stop();study();}
- else if(h==='review'){on('v-review');stop();reviewOpen();if(PENDING){const x=PENDING;PENDING=null;rvRun(x.text,x.play);}}
+ else if(h==='review'){on('v-review');stop();reviewOpen();if(PENDING){const x=PENDING;PENDING=null;rvRun(x.text,x);}}
  else if(h==='play'){on('v-vs');stop();playOpen();}
  else if(h==='library'){on('v-library');stop();library();}
  else if(h.startsWith('library-')){const k=h.slice(8);if(!(k==='qp'||IMB[k])){location.hash='#library';return;}on('v-libraryd');stop();libraryDetail(k);}
