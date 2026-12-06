@@ -849,7 +849,7 @@ async function rvRun(text){
    let parsed={headers:{},moves:[]};try{parsed=CoachEngine.parsePgn(parts[i]);}catch(e){}
    const h=parsed.headers||{},who=(h.White||h.Black)?`${String(h.White||'?').toLowerCase()} vs ${String(h.Black||'?').toLowerCase()}`:'';
    cur={n:i+1,total:parts.length,mv:0,mvs:Math.ceil(parsed.moves.length/2)};show();
-   if(!parsed.moves.length){items.push({n:i+1,who,skip:(h.White||h.Black)?'no-moves':'bad-pgn'});}
+   if(!parsed.moves.length||!(h.White||h.Black)){items.push({n:i+1,who,skip:(h.White||h.Black)?'no-moves':'bad-pgn'});}
    else{
     let rep;try{rep=await Promise.race([CoachEngine.analyzeGame(parts[i],Object.assign({engine:wrapped,names,history:CoachEngine.createStore().games()},opts)),cancelP]);}catch(e){rep={error:'analysis-failed'};}
     if(rep==='cancel')break;
