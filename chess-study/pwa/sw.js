@@ -4,7 +4,7 @@
 // The tablebase (online, 7 pieces or fewer) is never cached. VERSION is filled in by scripts/build.js, so every build
 // installs a fresh cache and drops the old one.
 const VERSION = '/*VERSION*/', NAME = 'two-pictures-' + VERSION, STALL_MS = 4000;
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', /*PHOTOS*/];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'coach-engine.js', 'coach-voice.md', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', /*PHOTOS*/];
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 self.addEventListener('install', e => { e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('two-pictures-') && k !== NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
